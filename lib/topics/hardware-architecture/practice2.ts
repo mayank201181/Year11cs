@@ -321,7 +321,7 @@ export const morePapers: Paper[] = [
         question:
           "An aerospace firm replicates a vintage metal turbine bracket by scanning the original and printing a prototype. **Describe** how a **3D scanner** captures the geometry, how a **3D printer** constructs the object using **additive manufacturing**, and **distinguish** direct from binder 3D printing.",
         modelAnswer:
-          "A 3D scanner sweeps lasers, X-rays, or white light across multiple angles to measure (x, y, z) coordinates across the bracket's surface, generating a digital 3D CAD model. Software slices that CAD model into thin horizontal layers (around 0.1 mm), and the 3D printer builds the solid part layer-by-layer (additive manufacturing). Direct 3D printing extrudes heated material such as molten plastic filament, whereas binder 3D printing joins layers of fine powder together using glue or a laser.",
+          "A 3D scanner sweeps lasers, X-rays, or white light across multiple angles to measure (x, y, z) coordinates across the bracket's surface, generating a digital 3D CAD model. Software slices that CAD model into thin horizontal layers (around 0.1 mm), and the 3D printer builds the solid part layer-by-layer (additive manufacturing). Direct 3D printing extrudes heated material such as molten plastic filament, whereas binder 3D printing joins layers of fine powder together by spraying a liquid binding agent (glue) onto each layer.",
         markScheme: [
           {
             point: "3D scanner uses lasers, X-rays, or white light across multiple angles to record (x, y, z) coordinates.",
@@ -336,13 +336,13 @@ export const morePapers: Paper[] = [
             keywords: ["layer-by-layer", "layer by layer"],
           },
           {
-            point: "Direct 3D printing deposits heated plastic filament whereas binder 3D printing fuses powder layers with glue or a laser.",
+            point: "Direct 3D printing deposits heated plastic filament whereas binder 3D printing bonds powder layers with a liquid binding agent (glue).",
             keywords: ["filament", "powder", "glue"],
           },
         ],
         hints: [
           "Start with the scanner's `(x, y, z)` coordinates and the digital **`CAD`** file handed to the printer.",
-          "Explain **layer-by-layer** construction (`0.1 mm` slices), then contrast **heated filament** (`direct`) vs **powder + glue/laser** (`binder`).",
+          "Explain **layer-by-layer** construction (`0.1 mm` slices), then contrast **heated filament** (`direct`) vs **powder + liquid binding agent/glue** (`binder`).",
         ],
         commonError:
           "Confusing 3D scanners with 2D flatbed `OCR` scanners, or describing 3D printing as carving away a solid block (subtractive) instead of building layer-by-layer.",

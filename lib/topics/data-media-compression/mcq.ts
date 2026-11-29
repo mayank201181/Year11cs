@@ -47,7 +47,7 @@ export const mcqPapers: Paper[] = [
           "Why did global computing move beyond ASCII?",
         ],
         explanation:
-          "Unicode uses `16` to `32` bits (`2–4` bytes; `1–4` in UTF-8) to encode millions/billions of characters across all world scripts and emojis, at the cost of larger storage per character than 7/8-bit ASCII.",
+          "Unicode uses `16` to `32` bits (`2–4` bytes; `1–4` in UTF-8) to encode over a million possible characters across all world scripts and emojis, at the cost of larger storage per character than 7/8-bit ASCII.",
       },
       {
         id: "data-media-compression-m1-q04",
@@ -463,7 +463,7 @@ export const mcqPapers: Paper[] = [
           "Compute `(512 × 256 × 1) ÷ 1024` using `512 ÷ 1024 = 0.5`.",
         ],
         explanation:
-          "Since `2⁸ = 256`, each pixel uses `8 bits = 1 byte`. `KiB = (512 × 256) ÷ 1024 = 0.5 × 256 = 128 KiB` (`1,024 KiB` forgot `÷ 8`, and `32,768 KiB` multiplied by `256` instead of `8` bits!).",
+          "Since `2⁸ = 256`, each pixel uses `8 bits = 1 byte`. `KiB = (512 × 256) ÷ 1024 = 0.5 × 256 = 128 KiB` (`1,024 KiB` forgot `÷ 8`, and `32,768 KiB` used `256` bytes per pixel instead of `1` byte!).",
       },
       {
         id: "data-media-compression-m2-q09",
@@ -997,7 +997,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 2,
         hints: ["Calculate {{2^16}} (recall {{2^8 = 256}} and `256 × 256`)."],
         explanation:
-          "16-bit Unicode provides {{2^16 = 65536}} distinct character codes. `128` ({{2^7}}) is 7-bit Standard ASCII, `256` ({{2^8}}) is 8-bit Extended ASCII, and `4,294,967,296` ({{2^32}}) is 32-bit Unicode.",
+          "16-bit Unicode provides {{2^16 = 65536}} distinct character codes. `128` ({{2^7}}) is 7-bit Standard ASCII, `256` ({{2^8}}) is 8-bit Extended ASCII, and `4,294,967,296` ({{2^32}}) is the number of patterns a 32-bit code can form (Unicode itself defines about 1.1 million code points).",
       },
       {
         id: "data-media-compression-m4-q02",
@@ -1669,12 +1669,12 @@ export const mcqPapers: Paper[] = [
         kind: "mcq",
         difficulty: "warmup",
         guideRef: "text-ascii-unicode",
-        question: "Approximately how many distinct characters can **32-bit Unicode** (`UTF-32`) represent?",
+        question: "Approximately how many distinct binary codes can a **32-bit** character code (the width used by `UTF-32`) provide?",
         options: ["About 65,500", "About 32 million", "About 16.7 million", "About 4.3 billion"],
         answerIndex: 3,
         hints: ["Estimate {{2^32}} (recall {{2^10}} ≈ `1,000`, so {{2^30}} ≈ `1 billion`, multiplied by {{2^2 = 4}})."],
         explanation:
-          "32-bit Unicode provides {{2^32 = 4294967296}} (approximately **`4.3 billion`**) character codes. `65,536` (~65,500) is `16`-bit Unicode, and `16.7 million` is `24`-bit ({{2^24}}).",
+          "A 32-bit code provides {{2^32 = 4294967296}} (approximately **`4.3 billion`**) binary codes, although Unicode itself defines only about 1.1 million code points. `65,536` (~65,500) is `16`-bit Unicode, and `16.7 million` is `24`-bit ({{2^24}}).",
       },
       {
         id: "data-media-compression-m6-q02",

@@ -1254,7 +1254,7 @@ export const practice: TopicPractice = {
       difficulty: "challenge",
       guideRef: "primary-secondary-storage",
       question:
-        "A media archive stores `64` uncompressed studio master albums (`512 MiB` each) plus `2048` high-resolution booklet scans (`8 MiB` each). What is the **minimum number of single-layer `25 GiB` Blu-ray discs** needed to archive all files? (Use CIE IEC `1 GiB = 1024 MiB`, and remember you cannot buy a fraction of a disc!) Give your answer as a single integer.",
+        "A media archive stores `64` uncompressed studio master albums (`512 MiB` each) plus `1024` high-resolution booklet scans (`8 MiB` each). What is the **minimum number of single-layer `25 GiB` Blu-ray discs** needed to archive all files? (Use CIE IEC `1 GiB = 1024 MiB`, and remember you cannot buy a fraction of a disc!) Give your answer as a single integer.",
       answer: { type: "number", value: 2 },
       traps: [
         {
@@ -1268,13 +1268,13 @@ export const practice: TopicPractice = {
       ],
       hints: [
         "Albums in GiB: `64 × 512 MiB = 32,768 MiB ÷ 1024 = 32 GiB`.",
-        "Scans in GiB: `2048 × 8 MiB = 16,384 MiB ÷ 1024 = 16 GiB`.",
-        "Total = `32 + 16 = 48 GiB`. How many `25 GiB` discs are needed to hold `48 GiB`?",
+        "Scans in GiB: `1024 × 8 MiB = 8,192 MiB ÷ 1024 = 8 GiB`.",
+        "Total = `32 + 8 = 40 GiB`. How many `25 GiB` discs are needed to hold `40 GiB`?",
       ],
       solution: [
         "Albums = `(64 × 512) ÷ 1024 = 32 GiB`.",
-        "Booklet scans = `(2048 × 8) ÷ 1024 = 16 GiB`.",
-        "Total = `32 + 16 = 48 GiB`. One `25 GiB` Blu-ray is too small (`48 > 25`), while `2` discs hold `50 GiB ≥ 48 GiB`, so **`2`** discs are required.",
+        "Booklet scans = `(1024 × 8) ÷ 1024 = 8 GiB`.",
+        "Total = `32 + 8 = 40 GiB`. One `25 GiB` Blu-ray is too small (`40 > 25`), while `2` discs hold `50 GiB ≥ 40 GiB`, so **`2`** discs are required.",
       ],
     },
     {

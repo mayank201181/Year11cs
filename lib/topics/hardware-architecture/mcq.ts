@@ -242,7 +242,7 @@ export const mcqPapers: Paper[] = [
         difficulty: "warmup",
         guideRef: "primary-secondary-storage",
         question:
-          "Why can a single-layer **Blu-ray** disc (`~25 GiB`) store roughly five times as much data as a single-layer **DVD** (`~4.7 GiB`) of the exact same physical diameter?",
+          "Why can a single-layer **Blu-ray** disc (`~25 GB`) store roughly five times as much data as a single-layer **DVD** (`~4.7 GB`) of the exact same physical diameter?",
         options: [
           "Blu-ray uses a shorter-wavelength blue-violet laser (405 nm) instead of a red laser (650 nm), allowing smaller, more tightly packed pits and lands.",
           "Blu-ray stores binary charges inside microscopic floating-gate NAND transistors embedded within the polycarbonate plastic disc.",
@@ -884,7 +884,7 @@ export const mcqPapers: Paper[] = [
         difficulty: "challenge",
         guideRef: "von-neumann-fde",
         question:
-          "During execution of a conditional branch instruction `JMP 400` stored at address `212`, `PC` was incremented to `213` during the **Fetch** stage. If the branch condition is **TRUE**, what happens during the **Execute** stage?",
+          "During execution of a conditional jump instruction (jump to address `400` if a condition is met) stored at address `212`, `PC` was incremented to `213` during the **Fetch** stage. If the branch condition is **TRUE**, what happens during the **Execute** stage?",
         options: [
           "`MAR` automatically increments `213` to `214` and discards the target address `400` without branching.",
           "The bidirectional Data Bus becomes unidirectional so the literal operand `400` can be added directly into `ACC`.",
@@ -1461,7 +1461,7 @@ export const mcqPapers: Paper[] = [
         options: [
           "Subtractive carving — direct 3D printing uses a red laser to cut away blocks while binder 3D printing sprays inkjet photos.",
           "Electrostatic fusing — direct 3D printing melts powdered toner with fuser rollers while binder 3D printing tilts micro-mirrors.",
-          "Additive manufacturing — direct 3D printing extrudes heated material (such as plastic filament), whereas binder 3D printing joins powder layers with glue or a laser.",
+          "Additive manufacturing — direct 3D printing extrudes heated material (such as plastic filament), whereas binder 3D printing joins powder layers with a liquid binding agent (glue).",
           "Magnetic layering — direct 3D printing aligns iron-oxide platters while binder 3D printing traps electrons inside floating gates.",
         ],
         answerIndex: 2,
@@ -1470,7 +1470,7 @@ export const mcqPapers: Paper[] = [
           "Think about *filament extrusion* (direct) vs *bonding powder layers* (binder).",
         ],
         explanation:
-          "**3D printing** is **additive manufacturing** (`0.1 mm` slices built layer-by-layer): **direct 3D printing** deposits heated material (such as plastic filament), whereas **binder 3D printing** binds powder layers using glue or a laser. Students often confuse additive 3D printing with *subtractive* cutting or laser-printer toner fusing.",
+          "**3D printing** is **additive manufacturing** (`0.1 mm` slices built layer-by-layer): **direct 3D printing** deposits heated material (such as plastic filament), whereas **binder 3D printing** binds powder layers using a liquid binding agent (glue). Students often confuse additive 3D printing with *subtractive* cutting or laser-printer toner fusing.",
       },
       {
         id: "hardware-architecture-m4-q10",
@@ -1583,20 +1583,20 @@ export const mcqPapers: Paper[] = [
         difficulty: "challenge",
         guideRef: "primary-secondary-storage",
         question:
-          "A documentary film crew records `48` raw video clips, each `512 MiB` in size. What is the **exact total size in GiB**, and what is the **smallest single-disc CIE 0478 optical format** that can hold all `48` clips on one disc? (Use `1 GiB = 1024 MiB`.)",
+          "A documentary film crew records `40` raw video clips, each `512 MiB` in size. What is the **exact total size in GiB**, and what is the **smallest single-disc CIE 0478 optical format** that can hold all `40` clips on one disc? (Use `1 GiB = 1024 MiB`.)",
         options: [
-          "`24 GiB` — fits onto one single-layer `25 GiB` Blu-ray disc.",
-          "`24.576 GiB` — requires one dual-layer `50 GiB` Blu-ray disc.",
-          "`48 GiB` — requires one dual-layer `50 GiB` Blu-ray disc.",
-          "`12 GiB` — fits onto one dual-layer `8.5 GiB` DVD.",
+          "`20 GiB` — fits onto one single-layer `25 GiB` Blu-ray disc.",
+          "`20.48 GiB` — requires one dual-layer `50 GiB` Blu-ray disc.",
+          "`40 GiB` — requires one dual-layer `50 GiB` Blu-ray disc.",
+          "`10 GiB` — fits onto one dual-layer `8.5 GiB` DVD.",
         ],
         answerIndex: 0,
         hints: [
           "Notice `512 MiB` is exactly half of `1 GiB` (`1024 MiB`).",
-          "Multiply `48 × 512 ÷ 1024`, then compare the result in `GiB` against `700 MiB` CD, `4.7 / 8.5 GiB` DVD, and `25 / 50 GiB` Blu-ray.",
+          "Multiply `40 × 512 ÷ 1024`, then compare the result in `GiB` against `700 MiB` CD, `4.7 / 8.5 GiB` DVD, and `25 / 50 GiB` Blu-ray.",
         ],
         explanation:
-          "Total size = `48 × 512 MiB = 24,576 MiB`. Dividing by `1024` (`1 GiB = 1024 MiB`) gives **`24 GiB`**, which fits neatly onto **one single-layer `25 GiB` Blu-ray disc**. A common trap is dividing `24,576` by `1000` (`24.576`) or miscalculating `48 × 512` as `48 GiB`.",
+          "Total size = `40 × 512 MiB = 20,480 MiB`. Dividing by `1024` (`1 GiB = 1024 MiB`) gives **`20 GiB`**, which fits neatly onto **one single-layer `25 GiB` Blu-ray disc**. A common trap is dividing `20,480` by `1000` (`20.48`) or miscalculating `40 × 512` as `40 GiB`.",
       },
       {
         id: "hardware-architecture-m4-q16",
@@ -1833,7 +1833,7 @@ export const mcqPapers: Paper[] = [
           "Methane (`CH₄`), `CO₂`, and `O₂` levels in mines are measured by which named sensor?",
         ],
         explanation:
-          "An **infra-red sensor** (active or passive) detects approaching customers at **automatic supermarket doors**, and a **gas sensor** monitors **methane (`CO₂`/`O₂`) levels in mines**. Students frequently lose marks by writing vague non-CIE labels like 'movement sensor' or 'air sensor', or confusing **gas** with **humidity**.",
+          "An **infra-red sensor** (active or passive) detects approaching customers at **automatic supermarket doors**, and a **gas sensor** monitors **methane levels (and other gases such as `CO₂`/`O₂`) in mines**. Students frequently lose marks by writing vague non-CIE labels like 'movement sensor' or 'air sensor', or confusing **gas** with **humidity**.",
       },
       {
         id: "hardware-architecture-m5-q07",

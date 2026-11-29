@@ -525,7 +525,7 @@ export const practice: TopicPractice = {
           markScheme: [
             {
               point: "First clause written as (G AND V).",
-              keywords: ["g and v"],
+              keywords: ["g and v", "v and g", "v and (g or"],
             },
             {
               point: "Second clause combines V with NOT T, joined via OR: (G AND V) OR (V AND (NOT T)) or V AND (G OR NOT T).",
@@ -938,7 +938,7 @@ export const practice: TopicPractice = {
             },
             {
               point: "Groups NOT B first and combines with C inside brackets before OR-ing with A: A OR ((NOT B) AND C).",
-              keywords: ["inner bracket", "middle bracket", "surround"],
+              keywords: ["inner bracket", "middle bracket", "surround", "a or ((not b) and c)", "a or (not b and c)"],
             },
             {
               point: "Explains that brackets prevent ambiguity and map directly to physical gate stages.",

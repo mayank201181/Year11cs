@@ -306,7 +306,7 @@ export const practice: TopicPractice = {
           guideRef: "transmission-methods",
           question:
             "Give the technical term for the problem in **parallel** data transmission where bits sent simultaneously along separate wires travel at slightly different speeds and arrive **out of synchronisation** over longer cables.",
-          answer: { type: "text", accept: ["data skew", "skew", "bit skew", "clock skew"], display: "Data skew" },
+          answer: { type: "text", accept: ["data skew", "skew", "bit skew"], display: "Data skew" },
           traps: [
             {
               spec: { type: "text", accept: ["crosstalk", "cross-talk", "cross talk"] },

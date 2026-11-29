@@ -48,7 +48,7 @@ export const mcqPapers: Paper[] = [
           "Divide `4096 KiB` by `64 KiB` per packet.",
         ],
         explanation:
-          "`4 MiB = 4 × 1024 = 4096 KiB`. Dividing by `64 KiB` gives `4096 ÷ 64 = 64` packets. Getting `62` or `40` comes from dividing by `1000` instead of `1024`.",
+          "`4 MiB = 4 × 1024 = 4096 KiB`. Dividing by `64 KiB` gives `4096 ÷ 64 = 64` packets. Getting `62` comes from using `1 MiB = 1000 KiB` instead of `1024 KiB` (`4000 ÷ 64 ≈ 62`).",
       },
       {
         id: "data-transmission-m1-q04",
@@ -817,7 +817,7 @@ export const mcqPapers: Paper[] = [
         difficulty: "challenge",
         guideRef: "transmission-methods",
         question:
-          "Modern external interfaces like **USB 3** and **PCIe / SATA** switched from wide parallel ribbon cables to **serial** lanes, yet achieve *higher* real-world transfer speeds than old parallel cables. Why?",
+          "Modern interfaces like **USB 3** and **PCIe / SATA** switched from wide parallel ribbon cables to **serial** lanes, yet achieve *higher* real-world transfer speeds than old parallel cables. Why?",
         options: [
           "Eliminating inter-wire data skew allows serial links to be clocked at vastly higher frequencies without bits overlapping neighbour bytes",
           "Serial cables transmit 64 bits simultaneously side-by-side down a single copper conductor at a fixed 1 Hz clock rate",
@@ -2055,7 +2055,7 @@ export const mcqPapers: Paper[] = [
           "Serial transmission, simplex one-way direction, spanning up to 5 metres passively",
           "Serial transmission, half-duplex direction, routed dynamically across Internet routers",
           "Parallel transmission, simplex one-way direction, suffering severe skew across kilometres",
-          "Parallel transmission, bidirectional/full-duplex transfer, operating over very short PCB distances of millimetres",
+          "Parallel transmission, bidirectional (half-duplex) transfer, operating over very short PCB distances of millimetres",
         ],
         answerIndex: 3,
         hints: [
@@ -2063,7 +2063,7 @@ export const mcqPapers: Paper[] = [
           "An internal `32`-bit data bus consists of `32` parallel copper tracks etched millimetres apart on the motherboard.",
         ],
         explanation:
-          "An internal `32`-bit CPU–RAM data bus sends `32` bits simultaneously (**parallel**), supports reading and writing (**bidirectional / full-duplex**), and works reliably because traces are only **millimetres** long so skew is negligible. Calling a CPU–RAM data bus **simplex** forgets that the CPU must both read and write memory!",
+          "An internal `32`-bit CPU–RAM data bus sends `32` bits simultaneously (**parallel**), supports reading and writing (**bidirectional, taking turns between reads and writes**), and works reliably because traces are only **millimetres** long so skew is negligible. Calling a CPU–RAM data bus **simplex** forgets that the CPU must both read and write memory!",
       },
       {
         id: "data-transmission-m6-q08",

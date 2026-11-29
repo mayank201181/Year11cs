@@ -71,7 +71,7 @@ export const mcqPapers: Paper[] = [
           "Remember `A = 10`, so `B = 11`. Calculate `3 × 16 + 11`.",
         ],
         explanation:
-          "`3 × 16 + 11 = 48 + 11 = 59` (or via nibbles: `0011 1011₂ = 32 + 16 + 8 + 2 + 1 = 59`). Getting `60` mistakes `B` for `12` (`C`), while `43` forgets to multiply `3` by `16` instead of `10`.",
+          "`3 × 16 + 11 = 48 + 11 = 59` (or via nibbles: `0011 1011₂ = 32 + 16 + 8 + 2 + 1 = 59`). Getting `60` mistakes `B` for `12` (`C`), while `43` (`2B₁₆`) gets the first digit wrong (`2 × 16 + 11`).",
       },
       {
         id: "number-systems-m1-q06",
@@ -123,7 +123,7 @@ export const mcqPapers: Paper[] = [
           "Check in denary: `00110111 = 55` and `01001011 = 75`.",
         ],
         explanation:
-          "`55 + 75 = 130`, and `130 = 128 + 2 = 10000010`. Carries ripple all the way from bit 0 (`1+1=10₂`) up into bit 7 (`128`); forgetting to propagate carries produces `01111110`.",
+          "`55 + 75 = 130`, and `130 = 128 + 2 = 10000010`. Carries ripple all the way from bit 0 (`1+1=10₂`) up into bit 7 (`128`); `01111110` (`126`) is not the true sum, which needs every carry propagated.",
       },
       {
         id: "number-systems-m1-q09",
@@ -202,7 +202,7 @@ export const mcqPapers: Paper[] = [
           "Check by flipping all bits (`00101100`) and adding `1`.",
         ],
         explanation:
-          "`−128 + 64 + 16 + 2 + 1 = −128 + 83 = −45` (check: invert `11010011` → `00101100`, `+1 = 00101101 = 45`, so `−45`). `−46` forgets the `+1` step, and `211` ignores Two's Complement completely.",
+          "`−128 + 64 + 16 + 2 + 1 = −128 + 83 = −45` (check: invert `11010011` → `00101100`, `+1 = 00101101 = 45`, so `−45`). `−46` is an arithmetic slip (forgetting the `+1` step would give `−44`), and `211` ignores Two's Complement completely.",
       },
       {
         id: "number-systems-m1-q14",
@@ -407,7 +407,7 @@ export const mcqPapers: Paper[] = [
           "Denary check: `01101110 = 110` and `01011011 = 91`.",
         ],
         explanation:
-          "`110 + 91 = 201`, and `201 = 128 + 64 + 8 + 1 = 11001001`. Dropping the carry in the `8`s column (`1+1+1 = 11₂`) falsely produces `11000001` (`193`).",
+          "`110 + 91 = 201`, and `201 = 128 + 64 + 8 + 1 = 11001001`. Writing `0` instead of `1` in the `8`s column (`1+1+1 = 11₂`) falsely produces `11000001` (`193`).",
       },
       {
         id: "number-systems-m2-q07",
@@ -532,7 +532,7 @@ export const mcqPapers: Paper[] = [
           "Add the positive bits (`8 + 4 + 2 = 14`) to `−128`.",
         ],
         explanation:
-          "`−128 + 8 + 4 + 2 = −128 + 14 = −114`. Choosing `−14` falls for the sign-and-magnitude trap (treating the MSB as a `−` symbol instead of `−128`), and `−115` forgets `+1` when inverting.",
+          "`−128 + 8 + 4 + 2 = −128 + 14 = −114`. Choosing `−14` falls for the sign-and-magnitude trap (treating the MSB as a `−` symbol instead of `−128`), and `−115` is an off-by-one slip (forgetting `+1` after inverting would give `−113`).",
       },
       {
         id: "number-systems-m2-q15",
@@ -1090,7 +1090,7 @@ export const mcqPapers: Paper[] = [
           "Check in denary: `89 + 61 = 150`.",
         ],
         explanation:
-          "`89 + 61 = 150 = 128 + 16 + 4 + 2 = 10010110`. Dropping the `1 + 1 + 1 = 11₂` sum bit in column 4 gives `10000110` (`134`), while forgetting the carry into bit 7 gives `01110110` (`118`).",
+          "`89 + 61 = 150 = 128 + 16 + 4 + 2 = 10010110`. Dropping the `1 + 1 + 1 = 11₂` sum bit in column 4 gives `10000110` (`134`), while `01110110` (`118`) mishandles the carry chain (forgetting the carry into bit 7 would give `00010110`).",
       },
       {
         id: "number-systems-m4-q09",
@@ -1234,7 +1234,7 @@ export const mcqPapers: Paper[] = [
           "Compute `−128 + (32 + 16 + 2 + 1)` and cross-check by flipping bits and adding `1`.",
         ],
         explanation:
-          "`−128 + 32 + 16 + 2 + 1 = −128 + 51 = −77` (flip check: `01001100 + 1 = 01001101 = 77` → `−77`). Choosing `−51` falls for sign-and-magnitude, `−78` forgets `+1`, and `179` treats the byte as unsigned.",
+          "`−128 + 32 + 16 + 2 + 1 = −128 + 51 = −77` (flip check: `01001100 + 1 = 01001101 = 77` → `−77`). Choosing `−51` falls for sign-and-magnitude, `−78` is an off-by-one slip (forgetting `+1` would give `−76`), and `179` treats the byte as unsigned.",
       },
       {
         id: "number-systems-m4-q18",
@@ -1399,7 +1399,7 @@ export const mcqPapers: Paper[] = [
           "Check in denary: `62 + 107 = 169`.",
         ],
         explanation:
-          "`62 + 107 = 169 = 128 + 32 + 8 + 1 = 10101001`. Writing `0` instead of `1` for `1 + 1 + 1` in bit 3 gives `10100001` (`161`), while forgetting the carry into bit 1 gives `10101011`.",
+          "`62 + 107 = 169 = 128 + 32 + 8 + 1 = 10101001`. Writing `0` instead of `1` for `1 + 1 + 1` in bit 3 gives `10100001` (`161`), while writing `1` instead of `0` in bit 1 (`1 + 1 = 10₂`) gives `10101011`.",
       },
       {
         id: "number-systems-m5-q08",
@@ -1876,7 +1876,7 @@ export const mcqPapers: Paper[] = [
           "Verify by inverting `10011101` (`01100010 = 98`) and adding `1`.",
         ],
         explanation:
-          "`−128 + 16 + 8 + 4 + 1 = −128 + 29 = −99` (flip+1 check: `01100010 + 1 = 01100011 = 99` → `−99`). Picking `−100` forgets `+1`, `−29` uses sign-and-magnitude, and `157` reads the byte as unsigned.",
+          "`−128 + 16 + 8 + 4 + 1 = −128 + 29 = −99` (flip+1 check: `01100010 + 1 = 01100011 = 99` → `−99`). Picking `−100` is an off-by-one slip (forgetting `+1` would give `−98`), `−29` uses sign-and-magnitude, and `157` reads the byte as unsigned.",
       },
       {
         id: "number-systems-m6-q17",
@@ -1906,7 +1906,7 @@ export const mcqPapers: Paper[] = [
           "Sum Two's Complement weights: `−128 + 16 + 8 + 2`.",
         ],
         explanation:
-          "`9A₁₆ = 10011010₂`, giving `−128 + 16 + 8 + 2 = −128 + 26 = −102` (or unsigned `154 − 256 = −102`). Choosing `154` reads `9A` as unsigned, `−26` falls for sign-and-magnitude, and `−103` omits `+1` after inverting.",
+          "`9A₁₆ = 10011010₂`, giving `−128 + 16 + 8 + 2 = −128 + 26 = −102` (or unsigned `154 − 256 = −102`). Choosing `154` reads `9A` as unsigned, `−26` falls for sign-and-magnitude, and `−103` is an off-by-one slip (omitting `+1` after inverting would give `−101`).",
       },
       {
         id: "number-systems-m6-q19",

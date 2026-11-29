@@ -83,7 +83,7 @@ export const mcqPapers: Paper[] = [
           "Does `REPEAT ... UNTIL` stop when the condition is `TRUE` or `FALSE`?",
         ],
         explanation:
-          "On the first pass, `N` becomes `12 − 5 = 7`. Then `UNTIL N < 10` tests `7 < 10`, which is `TRUE`, so the loop stops immediately and outputs `7`. Thinking `12` never enters the loop confuses `REPEAT..UNTIL` with `WHILE`, and getting `2` loops while `TRUE` instead of stopping on `TRUE`.",
+          "On the first pass, `N` becomes `12 − 5 = 7`. Then `UNTIL N < 10` tests `7 < 10`, which is `TRUE`, so the loop stops immediately and outputs `7`. Thinking `12` never enters the loop confuses `REPEAT..UNTIL` with `WHILE`, and getting `2` runs one extra pass after `UNTIL N < 10` is already `TRUE`.",
       },
       {
         id: "python-arrays-sql-m1-q06",
@@ -442,7 +442,7 @@ export const mcqPapers: Paper[] = [
           "Check both `AND` vs `OR` and whether `11` and `18` themselves are included!",
         ],
         explanation:
-          "Valid ages satisfy **both** `Age >= 11` **and** `Age <= 18`, so `UNTIL Age >= 11 AND Age <= 18` terminates as soon as a valid age in `11..18` is entered. Using `OR` is always `TRUE` for every number, and using `>` / `<` rejects the extreme valid values `11` and `18`.",
+          "Valid ages satisfy **both** `Age >= 11` **and** `Age <= 18`, so `UNTIL Age >= 11 AND Age <= 18` terminates as soon as a valid age in `11..18` is entered. `UNTIL Age >= 11 OR Age <= 18` is `TRUE` for every number, `UNTIL Age < 11 OR Age > 18` stops on an invalid age, and using `>` / `<` rejects the extreme valid values `11` and `18`.",
       },
       {
         id: "python-arrays-sql-m2-q05",

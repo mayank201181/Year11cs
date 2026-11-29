@@ -283,7 +283,7 @@ export const guide: TopicGuide = {
             "For (a): Data is both read from RAM and written to RAM simultaneously/bi-directionally over millimetres on a PCB where `32` tracks are etched side-by-side without significant skew → **Full-duplex** (or bidirectional) **parallel** transmission.",
             "For (b): Video calls send and receive audio/video at the exact same time (**Full-duplex**), and over `50 km` parallel wires would suffer severe data skew and cable cost → **Serial** transmission.",
           ],
-          answer: "(a) **Parallel** (bidirectional / full-duplex); (b) **Full-duplex serial**.",
+          answer: "(a) **Parallel** (bidirectional, taking turns between reads and writes); (b) **Full-duplex serial**.",
           yourTurn: {
             question:
               "Two security guards communicate using walkie-talkies where one guard must hold 'Push-to-Talk' and say 'Over' before the other can reply. Which direction mode of data transmission is this (`Simplex`, `Half-duplex`, or `Full-duplex`)?",

@@ -905,7 +905,7 @@ export const mcqPapers: Paper[] = [
         difficulty: "core",
         guideRef: "flowcharts-pseudocode",
         question:
-          "A flowchart starts with `N ← 1`, enters a process box `OUTPUT N`, then `N ← N + 2`, and hits a diamond `N > 7?` whose `No` arrow loops back to `OUTPUT N` and `Yes` arrow goes to `STOP`. What sequence of numbers is output?",
+          "A flowchart starts with `N ← 1`, enters an output box `OUTPUT N`, then `N ← N + 2`, and hits a diamond `N > 7?` whose `No` arrow loops back to `OUTPUT N` and `Yes` arrow goes to `STOP`. What sequence of numbers is output?",
         options: [
           "`3, 5, 7, 9`",
           "`1, 3, 5, 7, 9`",

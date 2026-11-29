@@ -754,7 +754,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 2,
         hints: [
           "Look at the specific actions listed: organising directory trees, copying/moving documents, and controlling folder permissions.",
-          "Match these actions to the CIE 6-point Operating System checklist.",
+          "Match these actions to the CIE list of Operating System functions.",
         ],
         explanation:
           "**File management** creates, names, saves, copies, moves, and deletes files/folders, maintains directory trees, and enforces file access permissions. A frequent distractor trap is picking **virtual memory paging**, which belongs to **memory management** rather than file organisation.",
@@ -820,7 +820,7 @@ export const mcqPapers: Paper[] = [
           "What happens to an automated guessing script if the account locks after just five misses?",
         ],
         explanation:
-          "A **brute-force attack** uses automated trial-and-error software to test huge numbers of password combinations rapidly; **account lockout** after a few failed attempts stops it cold (alongside strong passwords and 2FA). Students often confuse this with **packet sniffing** (which requires encryption) or **DDoS** (which floods server bandwidth).",
+          "A **brute-force attack** uses automated trial-and-error software to test huge numbers of password combinations rapidly; **account lockout** after a few failed attempts stops it cold (alongside strong passwords and 2FA). Students often confuse this with **packet sniffing** (which is countered by encryption) or **DDoS** (which floods server bandwidth).",
       },
       {
         id: "software-security-ai-m2-q20",
@@ -1712,7 +1712,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 2,
         hints: [
           "Look closely at what is being controlled: individual logins, passwords, personal folders, access levels, and updates.",
-          "Match this to the CIE 6-point Operating System checklist.",
+          "Match this to the CIE list of Operating System functions.",
         ],
         explanation:
           "**User account and security management** is the OS function that handles separate user accounts, passwords, personal folders, access levels, firewall settings, and system updates. Students sometimes confuse it with **file management** alone, which focuses on naming/moving files and directory trees rather than logins and account security.",
@@ -2199,7 +2199,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 3,
         hints: [
           "Look at the exact tasks mentioned: allocating/deallocating RAM blocks and managing virtual memory paging.",
-          "Match this directly to the 6-point Operating System checklist.",
+          "Match this directly to the CIE list of Operating System functions.",
         ],
         explanation:
           "**Memory management** tracks every primary memory address, allocates and deallocates RAM blocks to running programs, isolates each process's address space, and manages **virtual memory paging** when RAM fills up. Students occasionally pick **file management** because virtual memory uses disk space, but paging is strictly a **memory management** duty.",

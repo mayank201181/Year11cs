@@ -360,15 +360,15 @@ export const morePapers: Paper[] = [
           "Mention how Unicode maps its first `128` code points (`U+0000` to `U+007F`).",
         ],
         modelAnswer:
-          "Standard 7-bit ASCII only offers 2^7 = 128 unique codes, which covers basic English letters, digits, punctuation, and control codes but leaves no room for non-Latin scripts or emojis. Unicode solves this by using 16 to 32 bits per character (1 to 4 bytes in UTF-8), providing 65,536 to roughly 4.3 billion code points across every world language and emoji. For backward compatibility, Unicode's first 128 code points (U+0000 to U+007F) match Standard ASCII identically.",
+          "Standard 7-bit ASCII only offers 2^7 = 128 unique codes, which covers basic English letters, digits, punctuation, and control codes but leaves no room for non-Latin scripts or emojis. Unicode solves this by using 16 to 32 bits per character (1 to 4 bytes in UTF-8), providing 65,536 or more codes (over a million code points in total) across every world language and emoji. For backward compatibility, Unicode's first 128 code points (U+0000 to U+007F) match Standard ASCII identically.",
         markScheme: [
           {
             point: "7-bit Standard ASCII only provides `128` (`2⁷`) character codes, insufficient for non-Latin scripts and emojis.",
             keywords: ["128", "2^7"],
           },
           {
-            point: "Unicode uses `16` to `32` bits per character (up to `65,536` or `~4.3 billion` codes) to cover all world languages and emojis.",
-            keywords: ["16", "32", "billion", "65,536"],
+            point: "Unicode uses `16` to `32` bits per character (`65,536` or more codes; over a million code points in total) to cover all world languages and emojis.",
+            keywords: ["16", "32", "million", "65,536"],
           },
           {
             point: "Unicode maintains backward compatibility because its first `128` code points (`U+0000`–`U+007F`) match ASCII identically.",

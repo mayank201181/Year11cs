@@ -617,7 +617,7 @@ export const morePapers: Paper[] = [
           "1. Error 1 (polarity): M is not inverted even though dry soil is M = 0; on row (1, 0, 0) (wet soil, dry weather, timer OFF), (1 AND 1) OR 0 = 1 wrongly waters wet soil outside the timer window.\n2. Error 2 (wrong final operator): OR T is used instead of AND T; on row (1, 1, 1) (wet soil, raining, timer ON), (1 AND 0) OR 1 = 1 wrongly opens the valve during heavy rain on wet soil.\n3. Corrected expression: X = ((NOT M) AND (NOT R)) AND T (equivalently X = (M NOR R) AND T).\n4. Only row (0, 0, 1) (dry soil, no rain, timer ON) satisfies all three conditions to give X = 1.",
         markScheme: [
           {
-            point: "Error 1: missing NOT on M (soil dry is M = 0), illustrated with a concrete failing row such as (1, 0, 0) or (0, 0, 1).",
+            point: "Error 1: missing NOT on M (soil dry is M = 0), illustrated with a concrete failing row such as (1, 0, 0) or (1, 0, 1).",
             keywords: ["not inverted", "missing not", "(1, 0, 0)", "wet soil"],
           },
           {

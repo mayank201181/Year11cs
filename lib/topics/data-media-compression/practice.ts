@@ -221,7 +221,7 @@ export const practice: TopicPractice = {
             "Compare world language/emoji support against bits per character.",
           ],
           modelAnswer:
-            "A character set is a defined list of characters recognized by a computer where each character is assigned a unique binary code. Unicode's benefit is that it supports millions of characters across all world languages and emojis, whereas its drawback is that it requires more bits per character (16–32 bits vs 8 bits), producing larger text files.",
+            "A character set is a defined list of characters recognized by a computer where each character is assigned a unique binary code. Unicode's benefit is that it supports over a million possible characters across all world languages and emojis, whereas its drawback is that it requires more bits per character (16–32 bits vs 8 bits), producing larger text files.",
           markScheme: [
             { point: "List of characters recognized by computer, each mapped to a unique binary code.", keywords: ["unique binary", "binary code", "binary number", "binary value"] },
             { point: "Benefit: represents all world languages / non-Latin scripts / emojis (far more characters).", keywords: ["language", "emoji", "more characters", "world", "international"] },

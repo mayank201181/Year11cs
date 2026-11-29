@@ -2054,7 +2054,7 @@ export const mcqPapers: Paper[] = [
         difficulty: "warmup",
         guideRef: "universal-xor-gates",
         question:
-          "Why are modern solid-state drives (SSDs) built from **NAND Flash** technology, and why do chip designers prize `NAND` logic gates in silicon fabrication?",
+          "Why do chip designers prize `NAND` logic gates in silicon fabrication?",
         options: [
           "Because NAND is the only 1-input logic gate that can invert binary voltages",
           "Because NAND gates output 1 only when both inputs are 1, saving battery power",
@@ -2064,10 +2064,10 @@ export const mcqPapers: Paper[] = [
         answerIndex: 2,
         hints: [
           "Think about what **universal gate** means for constructing `NOT`, `AND`, `OR`, and `XOR` in silicon.",
-          "Repeating one identical transistor cell across a wafer simplifies manufacturing and powers dense NAND Flash SSD arrays.",
+          "Repeating one identical gate design across a chip simplifies manufacturing.",
         ],
         explanation:
-          "`NAND` is a **universal gate**: every other Boolean gate can be constructed from `NAND` gates alone, allowing manufacturers to fabricate dense, cost-effective chips (including NAND Flash SSDs) from one repeated structure. `NOT` (not `NAND`) is the 1-input gate, and `AND` (not `NAND`) outputs `1` only on `(1, 1)`.",
+          "`NAND` is a **universal gate**: every other Boolean gate can be constructed from `NAND` gates alone, allowing manufacturers to build whole circuits from one repeated, well-optimised structure. (NAND Flash memory is named after the NAND-like series arrangement of its memory cells, not because of gate universality.) `NOT` (not `NAND`) is the 1-input gate, and `AND` (not `NAND`) outputs `1` only on `(1, 1)`.",
       },
       {
         id: "logic-gates-m6-q03",

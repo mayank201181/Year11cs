@@ -44,7 +44,7 @@ export const practice: TopicPractice = {
         "It stands for Interrupt Service R______.",
       ],
       solution: [
-        "After finishing the current FDE cycle and pushing registers onto the RAM stack, the CPU loads the **Interrupt Service Routine (ISR)** into the Program Counter.",
+        "After finishing the current FDE cycle and pushing registers onto the RAM stack, the CPU loads the start address of the **Interrupt Service Routine (ISR)** into the Program Counter.",
       ],
       commonError: "Confusing CPU register names (like CIR or MAR) with the Interrupt Service Routine (ISR).",
     },
