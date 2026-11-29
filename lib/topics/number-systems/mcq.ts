@@ -239,6 +239,83 @@ export const mcqPapers: Paper[] = [
         explanation:
           "In Two's Complement, `−128 + 127 = −1` (and flipping `11111111` gives `00000000`, `+1 = 1` → `−1`). In unsigned binary, all 8 positive weights sum to `255`.",
       },
+      {
+        id: "number-systems-m1-q16",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "A 16-bit unsigned register stores integers from `0` up to `65535`. How many **distinct values** can this register represent in total?",
+        options: ["65535", "32768", "16384", "65536"],
+        answerIndex: 3,
+        hints: ["Remember to include `0` when counting from `0` to `65535` inclusive ({{2^16}} total patterns)."],
+        explanation:
+          "A 16-bit unsigned register has {{2^16 = 65536}} distinct bit patterns (`0` through `65535` inclusive). Choosing `65535` gives the largest value rather than the total count, forgetting to include `0`.",
+      },
+      {
+        id: "number-systems-m1-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A hardware status log records the 8-bit byte `01101110`. What is this byte written in **hexadecimal** (without any prefix)?",
+        options: ["6E", "6D", "6F", "7E"],
+        answerIndex: 0,
+        hints: [
+          "Split `01101110` into two 4-bit nibbles: `0110` and `1110`.",
+          "Evaluate each nibble with weights `8, 4, 2, 1` and recall `A=10, B=11, C=12, D=13, E=14, F=15`.",
+        ],
+        explanation:
+          "Upper nibble `0110 = 4 + 2 = 6`; lower nibble `1110 = 8 + 4 + 2 = 14 = E`, giving `6E`. Choosing `6D` miscounts `14` as `D` (`13`), while `6F` confuses `1110` with `1111` (`15 = F`).",
+      },
+      {
+        id: "number-systems-m1-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "What is the exact 8-bit binary sum of the unsigned integers `10011011` (`155`) and `01011100` (`92`)?",
+        options: ["11100111", "11111111", "11110111", "11010111"],
+        answerIndex: 2,
+        hints: [
+          "Add column-by-column from right to left; note bit 3 (`1+1=0` carry `1`) feeds into bit 4 (`1+1+1=1` carry `1`).",
+          "Check in denary: `155 + 92 = 247`, which is `255 − 8`.",
+        ],
+        explanation:
+          "`155 + 92 = 247`, and `247 = 255 − 8 = 11110111` (bit 3 is `0` with carry `1`, bit 4 is `1+1+1=1` carry `1`, bit 5 is `0+0+1=1`). Forgetting the carry into bit 4 gives `11100111` (`231`), while writing `1` in bit 3 gives `11111111`.",
+      },
+      {
+        id: "number-systems-m1-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register stores `00001011` (`11`). After a **logical left shift of 3 places**, what **denary** value does the register hold?",
+        options: ["66", "44", "33", "88"],
+        answerIndex: 3,
+        hints: [
+          "Shifting `00001011` left by `3` places drops three leading `0`s and pads `000` on the right (`01011000`).",
+          "A logical left shift of `3` places multiplies by {{2^3 = 8}}, not `2 × 3`.",
+        ],
+        explanation:
+          "`00001011` << 3 = `01011000 = 64 + 16 + 8 = 88` (since `11 × 2³ = 11 × 8 = 88`, with no overflow). Choosing `66` falls for the classic `2 × 3 = 6` trap instead of {{2^3 = 8}}.",
+      },
+      {
+        id: "number-systems-m1-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "To decode the 8-bit Two's Complement byte `11001010`, a student inverts every bit to get `00110101` (`53`) and immediately writes `−53`. What mistake did the student make, and what is the true denary value?",
+        options: [
+          "They should have subtracted `1` after inverting the bits, so the true value is `−52`",
+          "They forgot to add `1` after inverting the bits, so the true value is `−54`",
+          "They should not have inverted any bits at all, so the true value is `+202`",
+          "They weighted the MSB as `−128` instead of `−64`, so the true value is `−74`",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Inverting all bits alone only computes One's Complement — what step completes Two's Complement?",
+          "Cross-check with place values: `−128 + 64 + 8 + 2`.",
+        ],
+        explanation:
+          "Inverting `11001010` gives `00110101` (`53`), and adding `1` produces `00110110` (`54`), so the true signed value is `−54` (confirmed by `−128 + 64 + 8 + 2 = −54`). Stopping after bit inversion without adding `1` makes every negative answer off by `1`; treating it as `+202` ignores Two's Complement altogether.",
+      },
     ],
   },
   {
@@ -476,6 +553,86 @@ export const mcqPapers: Paper[] = [
         ],
         explanation:
           "`11101100 + 00100101 = (1)00010001`. Discarding the carry-out leaves `00010001 = 16 + 1 = +17`, demonstrating why Two's Complement lets hardware use one standard binary adder for both addition and subtraction!",
+      },
+      {
+        id: "number-systems-m2-q16",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "An IPv6 address is displayed as eight colon-separated groups of `4` hexadecimal digits, such as `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. How many **hexadecimal digits** appear in total, and how many **bits** does each 4-digit group represent?",
+        options: [
+          "16 hexadecimal digits; 8 bits per group",
+          "32 hexadecimal digits; 16 bits per group",
+          "32 hexadecimal digits; 8 bits per group",
+          "64 hexadecimal digits; 16 bits per group",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Multiply `8` groups × `4` hex digits per group for the total hex digits.",
+          "Remember that each single hexadecimal digit represents `4` binary bits.",
+        ],
+        explanation:
+          "`8 × 4 = 32` hexadecimal digits in total, and each 4-digit group holds `4 × 4 = 16` bits (`8 × 16 = 128` bits overall). Choosing `8` bits per group mistakenly assumes `2` bits per hex digit instead of `4`.",
+      },
+      {
+        id: "number-systems-m2-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Convert the hexadecimal byte `9D` into an **8-bit unsigned binary** string.",
+        options: ["10011100", "10011011", "10101101", "10011101"],
+        answerIndex: 3,
+        hints: [
+          "Expand `9` (`8 + 1`) into a 4-bit nibble and `D` (`13 = 8 + 4 + 1`) into a 4-bit nibble.",
+          "Check `A=10, B=11, C=12, D=13` carefully.",
+        ],
+        explanation:
+          "`9 = 1001` and `D = 13 = 1101`, giving the 8-bit byte `10011101`. Selecting `10011100` (`9C`) confuses `D` (`13`) with `C` (`12`), and `10101101` (`AD`) misreads `9` as `10`.",
+      },
+      {
+        id: "number-systems-m2-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "In an 8-bit unsigned addition, one operand is `10110100` (`180`). What is the **smallest** unsigned denary integer you can add to `180` that will trigger an **overflow error**?",
+        options: ["76", "75", "77", "128"],
+        answerIndex: 0,
+        hints: [
+          "What is the maximum unsigned sum that still fits inside an 8-bit register?",
+          "An overflow occurs as soon as the sum reaches `256` (`> 255`).",
+        ],
+        explanation:
+          "Because an 8-bit unsigned register holds up to `255`, `180 + 75 = 255` (`11111111`) fits cleanly without overflow, whereas `180 + 76 = 256` generates a 9th bit and triggers overflow. Picking `75` forgets that `255` itself does not overflow.",
+      },
+      {
+        id: "number-systems-m2-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit register initially holds `11000011` (`195`). What 8-bit binary pattern is stored after a **logical right shift of 3 places**?",
+        options: ["11111000", "00110000", "00011000", "00011001"],
+        answerIndex: 2,
+        hints: [
+          "Discard the rightmost `3` bits (`011`) and pad three `0`s at the leftmost MSB end.",
+          "Logical shifts ALWAYS pad with `0`s and truncate any fractional remainder.",
+        ],
+        explanation:
+          "Dropping `011` on the right and padding `000` on the left produces `00011000` (`24`, since `195 ÷ 8 = 24.375`, truncated to `24`). Padding `111` (`11111000`) wrongly applies a sign-extending arithmetic shift instead of a logical shift, and `00011001` (`25`) wrongly rounds up.",
+      },
+      {
+        id: "number-systems-m2-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "A debugger displays an 8-bit **Two's Complement** register in hexadecimal as `B7`. What **signed denary** integer is stored in that register?",
+        options: ["183", "−55", "−72", "−73"],
+        answerIndex: 3,
+        hints: [
+          "Expand `B7` into 8 binary bits (`B = 11 = 1011`, `7 = 0111` → `10110111`).",
+          "Apply Two's Complement place values: `−128 + 32 + 16 + 4 + 2 + 1`.",
+        ],
+        explanation:
+          "`B7₁₆ = 10110111₂`. Using Two's Complement weights: `−128 + 32 + 16 + 4 + 2 + 1 = −128 + 55 = −73` (check: invert `10110111` → `01001000` + `1` = `01001001` = `73` → `−73`). Choosing `183` interprets `B7` as unsigned, `−55` treats the MSB as a minus sign instead of `−128`, and `−72` forgets `+1`.",
       },
     ],
   },
@@ -725,6 +882,1071 @@ export const mcqPapers: Paper[] = [
         ],
         explanation:
           "In 8-bit Two's Complement the maximum positive value is `+127`. Adding `+80 + +70 = +150 > +127` carries a `1` into bit 7 (the `−128` sign column), corrupting the sign so two positive numbers appear to sum to `−106`!",
+      },
+      {
+        id: "number-systems-m3-q16",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A web designer edits an HTML colour `#2A00FF` (`#RRGGBB`) by **doubling** the denary intensity of the **red** channel. What is the new 2-digit hexadecimal value of the red channel?",
+        options: ["4A", "4E", "52", "54"],
+        answerIndex: 3,
+        hints: [
+          "Convert red `2A₁₆` into denary (`2 × 16 + 10`) or binary (`00101010`).",
+          "Double the value (`42 × 2 = 84`) and convert `84` back into hexadecimal (`84 ÷ 16`).",
+        ],
+        explanation:
+          "Red `2A₁₆ = 2 × 16 + 10 = 42`. Doubling gives `84 = 5 × 16 + 4 = 54₁₆` (or in binary, `00101010` << 1 = `01010100 = 54₁₆`). Picking `4A` mistakenly doubled only the left digit `2` without doubling `A` (`10 × 2 = 20`, which carries `1` into the `16`s column).",
+      },
+      {
+        id: "number-systems-m3-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Why can a 16-bit binary word be converted directly into 4 hexadecimal digits by splitting it into four independent 4-bit nibbles with zero carry spillover between groups?",
+        options: [
+          "Because hexadecimal uses base-10 digits plus letters A to E to match ASCII codes",
+          "Because 16 equals {{2^4}}, so each group of 4 bits maps cleanly onto one hex digit (`0–F`)",
+          "Because CPU registers physically store nibbles inside base-16 hardware switches",
+          "Because dividing any binary register by 4 eliminates overflow errors automatically",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Compare the base of hexadecimal (`16`) with powers of `2`.",
+          "How many values can `4` binary bits represent (`0000` to `1111`)?",
+        ],
+        explanation:
+          "Because {{16 = 2^4}}, factoring out powers of `16` separates every 4-bit block (`0000`–`1111` = `0`–`15` = `0`–`F`) cleanly with no carry across nibble boundaries. Hardware switches remain strictly binary (`2` states), never base-16.",
+      },
+      {
+        id: "number-systems-m3-q18",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "binary-addition-overflow",
+        question: "When two 8-bit unsigned binary numbers are added column-by-column from bit 0 to bit 7, what is the **maximum** number of columns that can produce a carry of `1` to the next column left (including an overflow carry out of bit 7)?",
+        options: ["8", "7", "9", "4"],
+        answerIndex: 0,
+        hints: [
+          "Test `11111111 + 00000001` from bit 0 up through bit 7.",
+          "Count every column (`0, 1, 2, 3, 4, 5, 6, 7`) that outputs a carry of `1`.",
+        ],
+        explanation:
+          "In `11111111 + 00000001 = (1)00000000` (or `11111111 + 11111111`), all **8** columns (`0` through `7`) generate a carry of `1`, with bit 7 producing the overflow carry-out. Choosing `7` forgets the carry-out from bit 7, while `9` confuses the 9th output bit with an input column.",
+      },
+      {
+        id: "number-systems-m3-q19",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register holds an integer `N`. Performing a **logical right shift of 2 places** produces an **exact** division by `4` with no loss of precision. What MUST be true about the two rightmost bits (bits `1` and `0`) of `N`?",
+        options: [
+          "Both bits must be `11` so that padding zeros preserves accuracy",
+          "Bit `1` must be `1` and bit `0` must be `0` so the integer is even",
+          "At least one of the two bits must be `1` to prevent underflow",
+          "Both bits must be `00` so that no `1`-bit is discarded off the LSB end",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Which two bits fall off the register during a logical right shift of `2` places?",
+          "Precision is lost whenever a non-zero (`1`) bit is shifted off the right end.",
+        ],
+        explanation:
+          "A right shift of `2` places discards bits `1` and `0`. No fractional part is truncated only when both discarded bits are `00` (meaning `N` is an exact multiple of `4`). If bit `1` were `1` and bit `0` were `0`, the number would be even yet still lose `0.5` on `÷ 4`.",
+      },
+      {
+        id: "number-systems-m3-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "Using the **Rightmost-`1` Shortcut** to convert `+40` (`00101000`) into `−40` in 8-bit Two's Complement, which bits are copied unchanged and which are flipped?",
+        options: [
+          "Copy the rightmost three `0`s unchanged and flip bit `3` upwards, giving `11010000`",
+          "Flip only the leftmost bit (MSB) and keep all other bits unchanged, giving `10101000`",
+          "Copy `1000` from the right unchanged and flip `0010` to `1101`, giving `11011000`",
+          "Flip all eight bits without keeping any bit unchanged, giving `11010111`",
+        ],
+        answerIndex: 2,
+        hints: [
+          "The Rightmost-`1` Shortcut copies bits from the LSB up to and **including** the first `1`.",
+          "Verify your final byte with Two's Complement weights: `−128 + 64 + 16 + 8`.",
+        ],
+        explanation:
+          "Starting from the right of `00101000`, copy up to and including the first `1` (`1000`), then flip the remaining left bits (`0010` → `1101`) to obtain `11011000` (`−128 + 64 + 16 + 8 = −40`). Flipping bit `3` as well gives `11010000` (`−48`), while flipping all 8 bits stops at One's Complement (`−41`).",
+      },
+    ],
+  },
+  {
+    id: "number-systems-m4",
+    title: "MCQ Paper 4",
+    questions: [
+      {
+        id: "number-systems-m4-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "What is the unsigned denary value of the 8-bit binary integer `11010110`?",
+        options: ["212", "214", "222", "206"],
+        answerIndex: 1,
+        hints: ["Add the active column weights from `128, 64, 32, 16, 8, 4, 2, 1`."],
+        explanation:
+          "`11010110₂ = 128 + 64 + 16 + 4 + 2 = 214`. Selecting `222` mistakenly includes the `8`s column (which holds `0`), while `212` overlooks the `2`s column.",
+      },
+      {
+        id: "number-systems-m4-q02",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "Which 8-bit unsigned binary string represents the denary integer `119`?",
+        options: ["01101111", "01111011", "11110111", "01110111"],
+        answerIndex: 3,
+        hints: ["Notice `119 = 127 − 8`, or subtract greedily from `64, 32, 16, 8, 4, 2, 1`."],
+        explanation:
+          "`119 = 64 + 32 + 16 + 4 + 2 + 1 = 01110111` (all bits from `64` down except `8`). `01111011` turns off `4` instead of `8` (`123`), and `01101111` turns off `16` (`111`).",
+      },
+      {
+        id: "number-systems-m4-q03",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "Convert the hexadecimal value `7C` into an **8-bit** binary byte.",
+        options: ["01111100", "01111011", "01111101", "1111100"],
+        answerIndex: 0,
+        hints: ["Expand `7` into `0111` (keeping the leading zero) and `C` (`12`) into `1100`."],
+        explanation:
+          "`7 = 0111` and `C = 12 = 1100`, giving `01111100`. Dropping the leading zero gives only 7 bits (`1111100`), while `01111011` (`7B`) confuses `C` (`12`) with `B` (`11`).",
+      },
+      {
+        id: "number-systems-m4-q04",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Convert the denary number `189` into 2-digit hexadecimal.",
+        options: ["BC", "AD", "BD", "CD"],
+        answerIndex: 2,
+        hints: [
+          "Divide `189` by `16`: `11 × 16 = 176`, with remainder `13`.",
+          "Convert quotient `11` and remainder `13` into hex letters (`A=10, B=11, C=12, D=13`).",
+        ],
+        explanation:
+          "`189 = 11 × 16 + 13 = BD₁₆` (verified in binary: `1011 1101₂ = 128 + 32 + 16 + 8 + 4 + 1 = 189`). Picking `BC` (`188`) misreads `13` as `C` (`12`), and `CD` (`205`) misreads `11` as `C`.",
+      },
+      {
+        id: "number-systems-m4-q05",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "An HTML colour code is written as `#4B90E2` (`#RRGGBB`). What is the denary intensity of the **green** channel?",
+        options: ["90", "144", "75", "226"],
+        answerIndex: 1,
+        hints: [
+          "In `#RRGGBB`, the middle two hex digits (`90`) represent Green.",
+          "Convert `90₁₆` to denary using base-16 place values (`9 × 16 + 0`), NOT base-10!",
+        ],
+        explanation:
+          "The green pair is `90₁₆ = 9 × 16 + 0 = 144`. Choosing `90` falls for reading hexadecimal digits as base-10, while `75` (`4B₁₆`) and `226` (`E2₁₆`) convert the red or blue channel instead.",
+      },
+      {
+        id: "number-systems-m4-q06",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A crash report displays the Windows stop code `0xC0000005`, which contains `8` hexadecimal digits after `0x`. How many **binary bits** are represented by those `8` hexadecimal digits?",
+        options: ["32 bits", "16 bits", "64 bits", "8 bits"],
+        answerIndex: 0,
+        hints: [
+          "Each single hexadecimal digit corresponds to `1` nibble (`4` bits).",
+          "Multiply `8` hexadecimal digits by `4` bits per digit.",
+        ],
+        explanation:
+          "`8` hex digits × `4` bits per hex digit = `32` bits (`4` bytes). Picking `8 bits` confuses one hex digit with one bit, while `64 bits` multiplies by `8` bits per byte instead of `4` bits per hex digit.",
+      },
+      {
+        id: "number-systems-m4-q07",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "binary-addition-overflow",
+        question: "In binary column addition (with carry-in `0`), what is written in the current column and carried to the next column left when adding `1 + 1`?",
+        options: [
+          "Write `2` in the column and carry `0`",
+          "Write `1` in the column and carry `1`",
+          "Write `1` in the column and carry `0`",
+          "Write `0` in the column and carry `1`",
+        ],
+        answerIndex: 3,
+        hints: ["`1 + 1 = 2₁₀`, which is written as `10` in base-2."],
+        explanation:
+          "`1 + 1 = 2₁₀ = 10₂`, so you write `0` in the current column and carry `1` to the next column left. Writing `1` carry `1` is the rule for `1 + 1 + 1 = 11₂`, and `2` is never a valid binary digit.",
+      },
+      {
+        id: "number-systems-m4-q08",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Add the two unsigned 8-bit binary numbers `01011001` (`89`) and `00111101` (`61`). What is the exact 8-bit binary sum?",
+        options: ["10000110", "10010100", "10010110", "01110110"],
+        answerIndex: 2,
+        hints: [
+          "Track carries from bit 0 (`1+1=0` carry `1`) and bits `3..6` (`1+1` ripples up into bit 7).",
+          "Check in denary: `89 + 61 = 150`.",
+        ],
+        explanation:
+          "`89 + 61 = 150 = 128 + 16 + 4 + 2 = 10010110`. Dropping the `1 + 1 + 1 = 11₂` sum bit in column 4 gives `10000110` (`134`), while forgetting the carry into bit 7 gives `01110110` (`118`).",
+      },
+      {
+        id: "number-systems-m4-q09",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Unsigned 8-bit registers hold `11001010` (`202`) and `01100101` (`101`) and are added in an 8-bit ALU. Which statement correctly describes the 8-bit register contents and overflow status?",
+        options: [
+          "Register holds `11111111` and overflow occurs",
+          "Register holds `00101111` and overflow occurs",
+          "Register holds `00101111` and no overflow occurs",
+          "Register holds `01001111` and overflow occurs",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Calculate `202 + 101 = 303`: does `303` fit inside an 8-bit unsigned register (`max 255`)?",
+          "Subtract the lost 9th bit (`303 − 256 = 47`) to find the lower 8 bits left in the register.",
+        ],
+        explanation:
+          "`11001010 + 01100101 = 1 00101111₂` (`303 > 255`), so **overflow occurs** and the lower 8 bits `00101111` (`47`) remain inside the register. Standard ALU registers wrap around modulo `256` rather than clamping to `11111111`.",
+      },
+      {
+        id: "number-systems-m4-q10",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "binary-addition-overflow",
+        question: "Two unsigned 8-bit integers are added together and cause an overflow (carry-out `1`), leaving `00001101` (`13`) inside the 8-bit register. If one of the original integers was `10110100` (`180`), what was the other original integer in denary?",
+        options: ["89", "76", "167", "90"],
+        answerIndex: 0,
+        hints: [
+          "Reconstruct the full 9-bit sum by restoring the lost `256` carry-out bit: `256 + 13`.",
+          "Subtract the known operand `180` from that true 9-bit sum.",
+        ],
+        explanation:
+          "With carry-out `1` and register remainder `13`, the true 9-bit sum was `256 + 13 = 269`. Therefore the missing operand is `269 − 180 = 89` (`01011001`). Picking `167` ignores the overflowed `256` bit (`180 − 13`), while `76` computes `256 − 180` forgetting the `13`.",
+      },
+      {
+        id: "number-systems-m4-q11",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register stores `00010110` (`22`). What is its new 8-bit binary pattern after a **logical left shift of 1 place**?",
+        options: ["00001011", "01011000", "00101100", "00101101"],
+        answerIndex: 2,
+        hints: ["Discard the leftmost `0` and pad a single `0` at the rightmost LSB end."],
+        explanation:
+          "Shifting `00010110` (`22`) left by `1` place gives `00101100` (`44 = 22 × 2`). `00001011` (`11`) shifted right instead of left, and `00101101` wrongly padded the LSB with `1` instead of `0`.",
+      },
+      {
+        id: "number-systems-m4-q12",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit register holds `01010000` (`80`). Which single logical shift operation transforms it into `00000101` (`5`)?",
+        options: [
+          "Logical right shift of 8 places",
+          "Logical left shift of 4 places",
+          "Logical right shift of 3 places",
+          "Logical right shift of 4 places",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Notice the value decreased from `80` to `5` (`80 ÷ 5 = 16`).",
+          "Write `16` as a power of `2` ({{16 = 2^4}}) — count how many places the `1`-bits moved right.",
+        ],
+        explanation:
+          "Moving `01010000` right by `4` places drops the four trailing `0`s and pads `0000` on the left, giving `00000101` (`80 ÷ 2⁴ = 80 ÷ 16 = 5`). Choosing `8 places` mistakenly divides `16` by `2` instead of solving {{2^n = 16}}.",
+      },
+      {
+        id: "number-systems-m4-q13",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit integer `00110101` (`53`) undergoes a **logical right shift of 2 places**. What is the resulting denary value and how much fractional accuracy is lost?",
+        options: [
+          "`13`, with `0.5` lost from the MSB end",
+          "`13`, with `0.25` lost from the LSB end",
+          "`14`, because `13.25` rounds up in binary",
+          "`13`, with `0.75` lost from the LSB end",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Drop the rightmost two bits (`01`) from `00110101` to obtain `00001101`.",
+          "Compare the exact quotient `53 ÷ 4 = 13.25` against the truncated integer.",
+        ],
+        explanation:
+          "`00110101` >> 2 = `00001101 = 13`. Because the rightmost two bits `01₂` (`1`) fell off the **LSB** end during division by `4`, `1 ÷ 4 = 0.25` was truncated (right shifts never round up and never lose fractions from the MSB).",
+      },
+      {
+        id: "number-systems-m4-q14",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "Which 8-bit unsigned binary value will cause an **overflow error** if subjected to a **logical left shift of 2 places**?",
+        options: ["01000001", "00111111", "00101010", "00011111"],
+        answerIndex: 0,
+        hints: [
+          "Shifting left by `2` places discards the two leftmost bits (bits `7` and `6`).",
+          "Overflow happens if either of those two leftmost bits is a `1` (meaning value `≥ 64`).",
+        ],
+        explanation:
+          "`01000001` (`65`) has a `1` in bit 6 (`64`s column), so shifting left by `2` places pushes that `1`-bit out of the MSB (`65 × 4 = 260 > 255`). By contrast, `00111111` (`63`) has two leading `0`s and shifts cleanly to `11111100` (`252 ≤ 255`) despite containing more `1`-bits!",
+      },
+      {
+        id: "number-systems-m4-q15",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "logical-shifts",
+        question: "A microcontroller computes `10 × N` for unsigned `N = 00001101` (`13`) using shifts and addition: `(N << 3) + (N << 1)`. What 8-bit binary result is stored?",
+        options: ["01111010", "10000100", "01101010", "10000010"],
+        answerIndex: 3,
+        hints: [
+          "Compute `N << 3 = 01101000` (`13 × 8 = 104`) and `N << 1 = 00011010` (`13 × 2 = 26`).",
+          "Add `01101000 + 00011010` (and check `104 + 26 = 130` in denary).",
+        ],
+        explanation:
+          "`01101000` (`104`) + `00011010` (`26`) = `10000010` (`128 + 2 = 130 = 10 × 13`). Forgetting the carry ripple from bit 3 (`1+1=10₂`) all the way into bit 7 produces wrong patterns like `01111010` (`122`).",
+      },
+      {
+        id: "number-systems-m4-q16",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "twos-complement",
+        question: "What is the place value (weight) of the **most significant bit (MSB)** in an 8-bit Two's Complement signed integer?",
+        options: ["+128", "−127", "−128", "−256"],
+        answerIndex: 2,
+        hints: ["Only the leftmost column changes sign compared with unsigned 8-bit binary weights (`128, 64, 32, 16, 8, 4, 2, 1`)."],
+        explanation:
+          "In 8-bit Two's Complement, the 8 column weights are `−128, +64, +32, +16, +8, +4, +2, +1`, so the MSB has weight `−128`. Choosing `+128` applies unsigned binary, while `−127` confuses the MSB weight with the positive ceiling `+127`.",
+      },
+      {
+        id: "number-systems-m4-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Convert the 8-bit Two's Complement binary integer `10110011` into denary.",
+        options: ["−77", "−78", "−51", "179"],
+        answerIndex: 0,
+        hints: [
+          "The MSB is `1` (`−128`), and the active positive columns are `32, 16, 2, 1`.",
+          "Compute `−128 + (32 + 16 + 2 + 1)` and cross-check by flipping bits and adding `1`.",
+        ],
+        explanation:
+          "`−128 + 32 + 16 + 2 + 1 = −128 + 51 = −77` (flip check: `01001100 + 1 = 01001101 = 77` → `−77`). Choosing `−51` falls for sign-and-magnitude, `−78` forgets `+1`, and `179` treats the byte as unsigned.",
+      },
+      {
+        id: "number-systems-m4-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Which 8-bit Two's Complement binary pattern represents the denary integer `−88`?",
+        options: ["10100111", "10101000", "11011000", "01011000"],
+        answerIndex: 1,
+        hints: [
+          "Using place values: `−128 + 40 = −88`, and `40 = 32 + 8`.",
+          "Or write `+88 = 01011000`, invert all bits (`10100111`), and add `1`.",
+        ],
+        explanation:
+          "`+88 = 01011000` → invert to `10100111` → add `1` = `10101000` (check: `−128 + 32 + 8 = −88`). `10100111` (`−89`) forgets the `+1` step, while `11011000` (`−40`) simply sets the MSB of `+88` to `1`.",
+      },
+      {
+        id: "number-systems-m4-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Which denary integer **cannot** be stored in an 8-bit Two's Complement register?",
+        options: ["−128", "0", "+127", "+128"],
+        answerIndex: 3,
+        hints: [
+          "Recall the exact 8-bit Two's Complement range: `−128` (`10000000`) to `+127` (`01111111`).",
+          "Check what value `10000000` actually represents in Two's Complement.",
+        ],
+        explanation:
+          "Because positive numbers must have MSB `0`, the largest positive integer is `01111111 = +127`, so **`+128` cannot be stored** in 8-bit Two's Complement (`10000000` represents `−128`, not `+128`).",
+      },
+      {
+        id: "number-systems-m4-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "An 8-bit ALU adds the Two's Complement integers `11110100` (`−12`) and `11101011` (`−21`), discarding the 9th carry-out bit. What 8-bit pattern and signed denary value are produced?",
+        options: [
+          "`11011110` (−34)",
+          "`11100001` (−31)",
+          "`11011111` (−33)",
+          "`00100001` (+33)",
+        ],
+        answerIndex: 2,
+        hints: [
+          "Compute `−12 + (−21) = −33` (safely inside `−128..+127`).",
+          "Add `11110100 + 11101011` column-by-column and discard the carry out of bit 7.",
+        ],
+        explanation:
+          "`11110100 + 11101011 = (1)11011111`. Discarding the 9th carry bit leaves `11011111` (`−128 + 64 + 16 + 8 + 4 + 2 + 1 = −128 + 95 = −33`). Picking `11011110` (`−34`) misses the LSB `1`, and `00100001` (`+33`) forgets the negative sign.",
+      },
+    ],
+  },
+  {
+    id: "number-systems-m5",
+    title: "MCQ Paper 5",
+    questions: [
+      {
+        id: "number-systems-m5-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "Convert the hexadecimal byte `A6` into denary.",
+        options: ["106", "182", "166", "150"],
+        answerIndex: 2,
+        hints: ["Remember `A = 10` sits in the `16`s column, so compute `10 × 16 + 6`."],
+        explanation:
+          "`A6₁₆ = 10 × 16 + 6 = 160 + 6 = 166` (binary check: `1010 0110₂ = 128 + 32 + 4 + 2 = 166`). Picking `106` multiplies `10` by `10` instead of `16`, while `182` mistakes `A` for `11`.",
+      },
+      {
+        id: "number-systems-m5-q02",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "Which 3-digit hexadecimal value is equivalent to the 12-bit binary pattern `010111011011`?",
+        options: ["5DB", "5CB", "5DC", "6DB"],
+        answerIndex: 0,
+        hints: ["Split `010111011011` into three 4-bit nibbles: `0101`, `1101`, and `1011`."],
+        explanation:
+          "`0101 = 5`, `1101 = 13 = D`, and `1011 = 11 = B`, giving `5DB`. Choosing `5CB` confuses `1101` (`13 = D`) with `1100` (`12 = C`), and `5DC` confuses `1011` (`11 = B`) with `C`.",
+      },
+      {
+        id: "number-systems-m5-q03",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Convert the denary integer `219` into an **8-bit unsigned binary** string.",
+        options: ["11011101", "11101011", "11010111", "11011011"],
+        answerIndex: 3,
+        hints: [
+          "Subtract from `255`: `255 − 219 = 36 = 32 + 4`, so turn off the `32` and `4` columns!",
+          "Verify by summing `128 + 64 + 16 + 8 + 2 + 1`.",
+        ],
+        explanation:
+          "`219 = 128 + 64 + 16 + 8 + 2 + 1 = 11011011`. `11010111` (`215`) turns off `8` instead of `4`, while `11011101` (`221`) turns off `2` instead of `4`.",
+      },
+      {
+        id: "number-systems-m5-q04",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A 16-bit memory offset is stored as hexadecimal `02B5`. What is this offset in denary?",
+        options: ["709", "693", "677", "533"],
+        answerIndex: 1,
+        hints: [
+          "Use base-16 place values `256`, `16`, and `1`.",
+          "Remember `B = 11`, so calculate `2 × 256 + 11 × 16 + 5`.",
+        ],
+        explanation:
+          "`2 × 256 + 11 × 16 + 5 = 512 + 176 + 5 = 693`. Choosing `709` uses `C = 12` instead of `B = 11`, while `677` uses `A = 10`.",
+      },
+      {
+        id: "number-systems-m5-q05",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A student claims: *\"Storing an image's pixel colours in hexadecimal instead of binary reduces the file size on disk by 75%.\"* Why is this claim **incorrect**?",
+        options: [
+          "Hexadecimal reduces file size on disk by only 50%, not 75%",
+          "Hexadecimal can only encode text characters, not image colours",
+          "Computers always store binary in hardware; hex is only a human shorthand",
+          "Hexadecimal uses 16 bits per digit, making image files larger than binary",
+        ],
+        answerIndex: 2,
+        hints: [
+          "Does computer storage (RAM, SSD, HDD) physically store base-16 digits?",
+          "Who benefits from writing `FF` instead of `11111111`?",
+        ],
+        explanation:
+          "Digital storage hardware holds **only** binary (`0`s and `1`s), so displaying data in hexadecimal saves zero bytes of disk or RAM — it is purely a compact notation for humans to read and debug with fewer errors.",
+      },
+      {
+        id: "number-systems-m5-q06",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "denary-binary-hex",
+        question: "Three unsigned integers are given in different bases: hexadecimal `7D`, binary `01111011`, and denary `126`. Which list orders them from **largest to smallest**?",
+        options: [
+          "`7D`, `126`, `01111011`",
+          "`01111011`, `7D`, `126`",
+          "`126`, `01111011`, `7D`",
+          "`126`, `7D`, `01111011`",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Convert both `7D₁₆` and `01111011₂` into denary (notice `01111011₂` is nibbles `7` and `B` = `7B₁₆`!).",
+          "Watch the requested direction: **largest to smallest**.",
+        ],
+        explanation:
+          "In denary: `126 = 126`, `7D₁₆ = 7 × 16 + 13 = 125`, and `01111011₂ = 7B₁₆ = 123`. Ordered from **largest to smallest**, the sequence is `126`, `7D`, `01111011` (reversing the order is a common speed-reading slip).",
+      },
+      {
+        id: "number-systems-m5-q07",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Add the two unsigned 8-bit binary numbers `00111110` (`62`) and `01101011` (`107`). What is the exact 8-bit binary sum?",
+        options: ["10101001", "10100001", "10011001", "10101011"],
+        answerIndex: 0,
+        hints: [
+          "Notice `1 + 1 + 1 = 1` carry `1` happens in BOTH bit 3 (`8`s) and bit 5 (`32`s).",
+          "Check in denary: `62 + 107 = 169`.",
+        ],
+        explanation:
+          "`62 + 107 = 169 = 128 + 32 + 8 + 1 = 10101001`. Writing `0` instead of `1` for `1 + 1 + 1` in bit 3 gives `10100001` (`161`), while forgetting the carry into bit 1 gives `10101011`.",
+      },
+      {
+        id: "number-systems-m5-q08",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Why is a 3-digit car odometer rolling over from `999` km to `000` km on kilometre `1000` an accurate analogy for an 8-bit unsigned overflow error?",
+        options: [
+          "Both devices randomly reset to zero whenever an odd number is added",
+          "Both have fixed digit slots, so exceeding the maximum drops the top carry digit",
+          "Both automatically switch into negative Two's Complement numbers once full",
+          "Both compress their digits into hexadecimal to create extra storage capacity",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Why can't a 3-digit odometer display `1000`?",
+          "Compare losing the `1000`s digit with losing the 9th bit (`256`) in an 8-bit register.",
+        ],
+        explanation:
+          "An 8-bit register has exactly `8` physical bit slots (just as a 3-digit odometer has `3` wheels), so adding past the maximum discards the highest carry digit (`256` or `1000`) and wraps around modulo {{2^8}}. Overflow never switches number formats or compresses into hex.",
+      },
+      {
+        id: "number-systems-m5-q09",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "An 8-bit unsigned accumulator adds hexadecimal `B4` (`180`) and hexadecimal `6E` (`110`). Overflow occurs and the 9th bit is discarded. What **2-digit hexadecimal** byte remains in the accumulator?",
+        options: ["FF", "32", "12", "22"],
+        answerIndex: 3,
+        hints: [
+          "Add in denary (`180 + 110 = 290`) and subtract the lost 9th bit (`256`).",
+          "Convert the remaining value (`34`) into 2-digit hexadecimal (`34 ÷ 16`).",
+        ],
+        explanation:
+          "`180 + 110 = 290`; subtracting the overflowed 9th bit (`256`) leaves `34 = 2 × 16 + 2 = 22₁₆` (`00100010₂`). Picking `12` forgets the carry from `4 + E = 18 = 12₁₆`, while `FF` wrongly assumes saturation clamping.",
+      },
+      {
+        id: "number-systems-m5-q10",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "binary-addition-overflow",
+        question: "Which pair of unsigned 8-bit binary integers sums to **exactly `255`** (`11111111`) with **zero** carry bits generated in any column?",
+        options: [
+          "`11001010` and `00110110`",
+          "`10110100` and `01001010`",
+          "`11001010` and `00110101`",
+          "`10000001` and `01111111`",
+        ],
+        answerIndex: 2,
+        hints: [
+          "To produce `11111111` with zero carries, every column must add `1 + 0` or `0 + 1` (exact bit complements!).",
+          "Check bit 0 of each pair: if both operands have `1` (or both have `0`), reject it immediately.",
+        ],
+        explanation:
+          "`11001010` (`202`) and `00110101` (`53`) are exact bitwise complements, so every column adds `1 + 0 = 1` with zero carries to give `11111111` (`255`). Both `11001010 + 00110110` and `10000001 + 01111111` sum to `256` (overflow!), while `10110100 + 01001010 = 254`.",
+      },
+      {
+        id: "number-systems-m5-q11",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "logical-shifts",
+        question: "Which single logical shift operation multiplies an unsigned binary integer by `8` (assuming no overflow occurs)?",
+        options: [
+          "Logical left shift of 3 places",
+          "Logical left shift of 4 places",
+          "Logical right shift of 3 places",
+          "Logical left shift of 8 places",
+        ],
+        answerIndex: 0,
+        hints: ["Write `8` as a power of `2` ({{8 = 2^3}}) and choose the shift direction that scales values up."],
+        explanation:
+          "Because {{2^3 = 8}}, a **logical left shift of 3 places** multiplies an unsigned binary integer by `8`. Picking `4 places` confuses `2 × 4 = 8` with {{2^4 = 16}}, while a right shift divides instead of multiplying.",
+      },
+      {
+        id: "number-systems-m5-q12",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit register holds `01110100` (`116`). What 8-bit pattern is stored after a **logical right shift of 2 places**, and is any precision lost?",
+        options: [
+          "`00011101`, and precision is lost because a `1`-bit fell off the LSB",
+          "`00011101`, and no precision is lost because only `0`-bits were discarded",
+          "`00111010`, and no precision is lost because only `0`-bits were discarded",
+          "`11010000`, and overflow occurred because `1`-bits fell off the MSB",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Look at the two rightmost bits of `01110100` that get pushed out during `>> 2`.",
+          "Check whether `116 ÷ 4 = 29` leaves any fractional remainder.",
+        ],
+        explanation:
+          "`01110100` >> 2 drops the rightmost `00` and pads `00` on the left, giving `00011101` (`29 = 116 ÷ 4`). Because only `0`-bits were shifted off the LSB, **no precision is lost** — a common trap is assuming every right shift loses accuracy!",
+      },
+      {
+        id: "number-systems-m5-q13",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register contains `00001001` (`9`). What is the **maximum** number of places it can be logically shifted **left** without causing an overflow error?",
+        options: ["3 places", "5 places", "4 places", "2 places"],
+        answerIndex: 2,
+        hints: [
+          "Count how many leading `0`s sit to the left of the highest `1`-bit in `00001001`.",
+          "Check `9 × 2⁴ = 144 ≤ 255` against `9 × 2⁵ = 288 > 255`.",
+        ],
+        explanation:
+          "`00001001` has `4` leading zeros before the `1` in bit 3 (`8`s column), so shifting left by `4` places gives `10010000` (`144 ≤ 255`) safely. Shifting by `5` places drops that `1`-bit off the MSB (`288 > 255`), causing overflow.",
+      },
+      {
+        id: "number-systems-m5-q14",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit register holds `01001010` (`74`). It undergoes a **logical left shift of 2 places**. What **denary** value remains inside the 8-bit register after overflow occurs?",
+        options: ["296", "148", "18", "40"],
+        answerIndex: 3,
+        hints: [
+          "Drop the leftmost two bits (`01`) from `01001010` and pad `00` on the right.",
+          "Check `74 × 4 = 296`, then subtract the lost `256` bit.",
+        ],
+        explanation:
+          "Shifting `01001010` left by `2` places discards `01` off the MSB and leaves `00101000 = 32 + 8 = 40` (`74 × 4 − 256 = 296 − 256 = 40`). Picking `296` ignores the 8-bit register ceiling, and `148` shifted left by only `1` place.",
+      },
+      {
+        id: "number-systems-m5-q15",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "logical-shifts",
+        question: "Register `A` starts with unsigned `00101100` (`44`). The CPU performs a **logical left shift of 1 place**, immediately followed by a **logical right shift of 3 places**. What final **denary** value is stored in `A`?",
+        options: ["11", "22", "5", "12"],
+        answerIndex: 0,
+        hints: [
+          "Trace step 1: `00101100` << 1 has leading `0`, so no overflow occurs (`01011000 = 88`).",
+          "Trace step 2: shift `01011000` right by `3` places (`00001011`).",
+        ],
+        explanation:
+          "Step 1 (`<< 1`): `00101100` (`44`) becomes `01011000` (`88`, no overflow). Step 2 (`>> 3`): `01011000` becomes `00001011` (`8 + 2 + 1 = 11`). Picking `5` skipped step 1 (`44 ÷ 8` truncated), while `22` only shifted right by `2` places.",
+      },
+      {
+        id: "number-systems-m5-q16",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "twos-complement",
+        question: "In 8-bit Two's Complement, how can you tell immediately by inspecting a single bit that a stored integer is **strictly negative**?",
+        options: [
+          "The least significant bit (LSB) on the right is `1`",
+          "The most significant bit (MSB) on the left is `1`",
+          "More than four of the eight bits are equal to `1`",
+          "All eight bits in the register are equal to `1`",
+        ],
+        answerIndex: 1,
+        hints: ["Which single column carries the negative weight `−128`?"],
+        explanation:
+          "Whenever the leftmost **most significant bit (MSB)** is `1`, it contributes `−128`, and because the remaining seven bits sum to at most `+127`, the total is strictly negative (`−128` to `−1`). Checking the LSB (`1`) only tells whether an integer is odd, not negative.",
+      },
+      {
+        id: "number-systems-m5-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Convert the denary integer `−71` into an **8-bit Two's Complement** binary string.",
+        options: ["10111000", "11000111", "01000111", "10111001"],
+        answerIndex: 3,
+        hints: [
+          "Write `+71 = 64 + 4 + 2 + 1 = 01000111`, invert every bit, then add `1`.",
+          "Cross-check with `−128 + 57 = −71` (`57 = 32 + 16 + 8 + 1`).",
+        ],
+        explanation:
+          "`+71 = 01000111` → invert to `10111000` → add `1` = `10111001` (check: `−128 + 32 + 16 + 8 + 1 = −128 + 57 = −71`). `10111000` (`−72`) forgot to add `1`, while `11000111` (`−57`) mistakenly set the MSB of `+71` to `1`.",
+      },
+      {
+        id: "number-systems-m5-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Convert the 8-bit Two's Complement binary integer `11110010` into denary.",
+        options: ["−14", "−13", "−114", "242"],
+        answerIndex: 0,
+        hints: [
+          "Start at `−128` and add the active positive weights (`64 + 32 + 16 + 2 = 114`).",
+          "Or flip `11110010` (`00001101 = 13`) and add `1`.",
+        ],
+        explanation:
+          "`−128 + 64 + 32 + 16 + 2 = −128 + 114 = −14` (flip+1 check: `00001101 + 1 = 00001110 = 14` → `−14`). Picking `−13` forgot the `+1` step, `−114` used sign-and-magnitude, and `242` ignored Two's Complement.",
+      },
+      {
+        id: "number-systems-m5-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "How is the positive denary integer `+95` represented in **8-bit Two's Complement**?",
+        options: ["10100001", "10100000", "01011111", "01101111"],
+        answerIndex: 2,
+        hints: [
+          "Positive integers (`0` to `+127`) in Two's Complement start with MSB `0` and are NEVER flipped!",
+          "Write `95 = 64 + 16 + 8 + 4 + 2 + 1` (`127 − 32`).",
+        ],
+        explanation:
+          "Positive Two's Complement integers match unsigned binary with MSB `0`: `64 + 16 + 8 + 4 + 2 + 1 = 95` → `01011111`. Choosing `10100001` (`−95`) falls for the common trap of flipping and adding `1` to a positive integer.",
+      },
+      {
+        id: "number-systems-m5-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "Two negative 8-bit Two's Complement integers `10100000` (`−96`) and `11010000` (`−48`) are added in an 8-bit register, discarding the 9th carry-out bit. What 8-bit pattern is stored and why is it invalid?",
+        options: [
+          "`11110000` (−16), which is valid because a 9th carry bit was discarded",
+          "`01110000` (+112), invalid because `−144` falls below `−128` so the sign bit flipped",
+          "`01110000` (+112), which is valid because Two's Complement wraps negatives to positives",
+          "`10000000` (−128), because CPU registers automatically clamp values below `−128`",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Add `10100000 + 11010000 = (1)01110000` and evaluate `01110000` as a signed byte.",
+          "Compare the true sum `−96 + (−48) = −144` against the 8-bit Two's Complement minimum (`−128`).",
+        ],
+        explanation:
+          "`10100000 + 11010000 = (1)01110000`, leaving `01110000` (`+112`) in the 8-bit register! Because `−144` is below the 8-bit Two's Complement minimum of `−128`, signed overflow/underflow flips the MSB from `1` to `0`, corrupting the sum of two negatives into a positive reading.",
+      },
+    ],
+  },
+  {
+    id: "number-systems-m6",
+    title: "MCQ Paper 6",
+    questions: [
+      {
+        id: "number-systems-m6-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "denary-binary-hex",
+        question: "Convert the 16-bit binary integer `0010101110010100` into 4-digit hexadecimal.",
+        options: ["2A94", "2C94", "2B84", "2B94"],
+        answerIndex: 3,
+        hints: ["Group into four 4-bit nibbles from left to right: `0010`, `1011`, `1001`, `0100`."],
+        explanation:
+          "`0010 = 2`, `1011 = 11 = B`, `1001 = 9`, `0100 = 4` → `2B94`. Picking `2A94` (`10`) or `2C94` (`12`) miscounts `1011` (`8 + 2 + 1 = 11 = B`).",
+      },
+      {
+        id: "number-systems-m6-q02",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Convert the hexadecimal colour channel pair `E7` into denary.",
+        options: ["215", "231", "247", "147"],
+        answerIndex: 1,
+        hints: [
+          "Recall `E = 14` (`A=10, B=11, C=12, D=13, E=14`).",
+          "Compute `14 × 16 + 7` (or expand `1110 0111₂`).",
+        ],
+        explanation:
+          "`14 × 16 + 7 = 224 + 7 = 231` (`11100111₂ = 128 + 64 + 32 + 4 + 2 + 1 = 231`). Choosing `215` uses `D = 13`, `247` uses `F = 15`, and `147` multiplies `14` by `10` instead of `16`.",
+      },
+      {
+        id: "number-systems-m6-q03",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "A 16-bit unsigned integer is displayed in hexadecimal as `10A8`. What is its value in denary?",
+        options: ["4264", "4280", "4204", "2216"],
+        answerIndex: 0,
+        hints: [
+          "Hex place values from left to right are `4096`, `256`, `16`, and `1`.",
+          "With `A = 10`, compute `1 × 4096 + 0 × 256 + 10 × 16 + 8`.",
+        ],
+        explanation:
+          "`4096 + 0 + 160 + 8 = 4264`. Choosing `4280` mistakes `A` (`10`) for `B` (`11`), while `2216` mistakenly assigns `2048` instead of `4096` ({{16^3}}) to the fourth hex column.",
+      },
+      {
+        id: "number-systems-m6-q04",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Which of the following is a **valid** 48-bit MAC address written in standard hexadecimal notation?",
+        options: [
+          "`192.168.0.1`",
+          "`00:1G:2B:3C:4D:5E`",
+          "`3C:9F:0E:7A:14:B2`",
+          "`2001:0db8:85a3:0000:0000:8a2e:0370:7334`",
+        ],
+        answerIndex: 2,
+        hints: [
+          "A MAC address consists of `6` colon-separated pairs of hexadecimal digits (`48` bits).",
+          "Check every character carefully — hexadecimal digits only run from `0–9` and `A–F`!",
+        ],
+        explanation:
+          "`3C:9F:0E:7A:14:B2` has `6` pairs (`12` valid hex digits × `4` bits = `48` bits). `00:1G:2B:3C:4D:5E` is invalid because `G` is not a hexadecimal digit, `192.168.0.1` is an IPv4 address, and the 8-group address is a 128-bit IPv6 address.",
+      },
+      {
+        id: "number-systems-m6-q05",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "denary-binary-hex",
+        question: "Convert the denary integer `164` into 2-digit hexadecimal.",
+        options: ["A4", "94", "B4", "A6"],
+        answerIndex: 0,
+        hints: [
+          "Divide `164` by `16`: `10 × 16 = 160`, leaving remainder `4`.",
+          "Write `10` as hex letter `A` followed by `4`.",
+        ],
+        explanation:
+          "`164 = 10 × 16 + 4 = A4₁₆` (binary check: `1010 0100₂ = 128 + 32 + 4 = 164`). Choosing `B4` (`180`) confuses `10` (`A`) with `11` (`B`), while `94` equals `148`.",
+      },
+      {
+        id: "number-systems-m6-q06",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "denary-binary-hex",
+        question: "A 16-bit memory pointer holds the hexadecimal address `29FE`. If the CPU increments the pointer by `6` (`+6`), what is the new 4-digit hexadecimal address?",
+        options: ["2904", "2A04", "2A03", "3004"],
+        answerIndex: 1,
+        hints: [
+          "Count up past `F`: `29FE → 29FF → 2A00` uses `+2` increments.",
+          "Add the remaining `+4` increments to `2A00` (remember `9 + 1 = A` in base-16, NOT `10`!).",
+        ],
+        explanation:
+          "`29FE + 1 = 29FF`, `+ 1 = 2A00` (carrying from `F` into `9` yields `A`), and `+ 4 = 2A04`. Choosing `3004` mistakenly treats `9 + 1` as a base-10 carry into `2`, while `2904` forgets to carry into the `9` column.",
+      },
+      {
+        id: "number-systems-m6-q07",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Add the unsigned 8-bit binary integers `01100111` (`103`) and `01001101` (`77`). What is the exact 8-bit binary sum?",
+        options: ["10100100", "10110000", "10110100", "11010100"],
+        answerIndex: 2,
+        hints: [
+          "Trace bit 0 (`1+1=0` c1), bit 1 (`1+0+1=0` c1), bit 2 (`1+1+1=1` c1), bit 3 (`0+1+1=0` c1), and bit 4 (`0+0+1=1`).",
+          "Verify in denary: `103 + 77 = 180`.",
+        ],
+        explanation:
+          "`103 + 77 = 180 = 128 + 32 + 16 + 4 = 10110100`. Forgetting the carry into bit 4 (`16`s) produces `10100100` (`164`), while dropping the sum bit in bit 2 (`1+1+1=11₂`) produces `10110000` (`176`).",
+      },
+      {
+        id: "number-systems-m6-q08",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "When `00101111` (`47`) and `00000101` (`5`) are added in 8-bit binary, how many columns generate a carry of `1` to the next column left?",
+        options: ["2", "3", "5", "4"],
+        answerIndex: 3,
+        hints: [
+          "Trace carries right-to-left: bit 0 (`1+1`), bit 1 (`1+0+1`), bit 2 (`1+1+1`), bit 3 (`1+0+1`), bit 4 (`0+0+1`).",
+          "Stop counting carries as soon as bit 4 absorbs the carry (`0 + 0 + 1 = 1`, carry `0`).",
+        ],
+        explanation:
+          "Columns `0, 1, 2, 3` all generate a carry of `1` (`00101111 + 00000101 = 00110100 = 52`), and bit 4 (`0 + 0 + 1 = 1`, carry `0`) ends the chain — giving **4** carries in total. Picking `5` wrongly counts bit 4 where the carry was absorbed.",
+      },
+      {
+        id: "number-systems-m6-q09",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "binary-addition-overflow",
+        question: "Three unsigned 8-bit sensor readings `00110010` (`50`), `01001100` (`76`), and `01010101` (`85`) are summed into an 8-bit register. What is the exact 8-bit binary total?",
+        options: ["11010011", "11000011", "11011011", "10110011"],
+        answerIndex: 0,
+        hints: [
+          "Add the first two bytes (`00110010 + 01001100 = 01111110 = 126`), then add `01010101` (`85`).",
+          "Check in denary: `50 + 76 + 85 = 211`.",
+        ],
+        explanation:
+          "`50 + 76 + 85 = 211 = 128 + 64 + 16 + 2 + 1 = 11010011` (`01111110 + 01010101 = 11010011`, no overflow since `211 ≤ 255`). Missing the `1 + 1 + 1` carry bit in bit 4 gives `11000011` (`195`).",
+      },
+      {
+        id: "number-systems-m6-q10",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "binary-addition-overflow",
+        question: "Why does an 8-bit unsigned addition always leave a stored value **smaller** than either original operand whenever overflow occurs?",
+        options: [
+          "Because the ALU automatically divides any overflowing sum by `2` before storing it",
+          "Because discarding the 9th bit subtracts `256` from the true sum, leaving `sum − 256`",
+          "Because an 8-bit register clears all bits to zero whenever a carry reaches bit 6",
+          "Because unsigned hardware inverts all 8 bits as soon as a sum exceeds `127`",
+        ],
+        answerIndex: 1,
+        hints: [
+          "What place value does the lost 9th carry-out bit represent?",
+          "Since each 8-bit operand is at most `255`, compare `(X + Y) − 256` with `X` and `Y`.",
+        ],
+        explanation:
+          "Dropping the 9th carry-out bit removes `256`, so the register stores `(X + Y) − 256`. Because both operands satisfy `X ≤ 255` and `Y ≤ 255`, `(X + Y) − 256` is always strictly smaller than both `X` and `Y` — the hardware neither divides by `2` nor clears the register to zero.",
+      },
+      {
+        id: "number-systems-m6-q11",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register holds hexadecimal `1A` (`00011010`, denary `26`). After a **logical left shift of 3 places**, what **2-digit hexadecimal** byte is stored?",
+        options: ["68", "34", "C0", "D0"],
+        answerIndex: 3,
+        hints: [
+          "Shift `00011010` left by `3` places to get `11010000` (`26 × 8 = 208`).",
+          "Split `11010000` into two 4-bit nibbles (`1101` and `0000`) and convert to hex.",
+        ],
+        explanation:
+          "`00011010` << 3 = `11010000₂`. Upper nibble `1101 = 13 = D` and lower nibble `0000 = 0`, giving `D0₁₆` (`208`). Picking `C0` confuses `1101` (`D`) with `1100` (`C`), while `68` (`01101000`) shifted left by only `2` places.",
+      },
+      {
+        id: "number-systems-m6-q12",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "An unsigned 8-bit register initially stores `10011100` (`156`). What **denary** value does it hold after a **logical right shift of 3 places**?",
+        options: ["20", "26", "19", "39"],
+        answerIndex: 2,
+        hints: [
+          "Drop the rightmost `3` bits (`100`) and pad `000` on the left → `00010011`.",
+          "Remember that logical right shifts **truncate** (`156 ÷ 8 = 19.5` → integer floor).",
+        ],
+        explanation:
+          "`10011100` >> 3 = `00010011 = 16 + 2 + 1 = 19`. Choosing `20` mistakenly rounds `19.5` up instead of truncating, `26` divides `156` by `6` (`2 × 3`) instead of {{2^3 = 8}}, and `39` only shifted by `2` places.",
+      },
+      {
+        id: "number-systems-m6-q13",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "logical-shifts",
+        question: "Shifting the unsigned 8-bit integer `00110110` (`54`) **left by 4 places** causes overflow and leaves `01100000` (`96`). Which bits of the original byte were pushed off the register and lost?",
+        options: [
+          "The upper nibble `0011` (including the `32`s and `16`s `1`-bits)",
+          "The lower nibble `0110` (including the `4`s and `2`s `1`-bits)",
+          "Only the single most significant bit `0` in the `128`s column",
+          "No `1`-bits were lost because only zeros fell off the left edge",
+        ],
+        answerIndex: 0,
+        hints: [
+          "In a left shift of `4` places, which `4` bits move past bit 7?",
+          "Split `00110110` into upper nibble `0011` and lower nibble `0110`.",
+        ],
+        explanation:
+          "A 4-place left shift moves the lower nibble `0110` into the upper half (`01100000`) and pushes the entire **upper nibble `0011`** (bits `7..4`, including the `32` and `16` `1`-bits) off the left MSB edge, causing overflow (`54 × 16 = 864 > 255`).",
+      },
+      {
+        id: "number-systems-m6-q14",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register `X` initially stores `11101011` (`235`). First it undergoes a **logical right shift of 3 places**, and immediately afterwards a **logical left shift of 3 places**. What **denary** value is now in `X`?",
+        options: ["235", "232", "234", "29"],
+        answerIndex: 1,
+        hints: [
+          "Step 1 (`>> 3`) discards the rightmost three bits `011` (`3`), leaving `00011101` (`29`).",
+          "Step 2 (`<< 3`) pads `000` on the right (`11101000`) — the discarded `011` bits are gone permanently!",
+        ],
+        explanation:
+          "Step 1: `11101011` >> 3 = `00011101` (`29`, discarding `011₂ = 3`). Step 2: `00011101` << 3 = `11101000` (`128 + 64 + 32 + 8 = 232`). Assuming the shifts cancel back to `235` forgets that discarded LSB bits are replaced by `0`s.",
+      },
+      {
+        id: "number-systems-m6-q15",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "logical-shifts",
+        question: "An 8-bit unsigned register stores an exact multiple of `16`. After a **logical right shift of 4 places**, the register holds `00001101` (`13`). What was the original **denary** value before the shift?",
+        options: ["104", "52", "224", "208"],
+        answerIndex: 3,
+        hints: [
+          "Because the original value was an exact multiple of `16`, the four shifted-off bits were all `0000`.",
+          "Reverse `>> 4` by multiplying `13` by {{2^4 = 16}} (`11010000₂`).",
+        ],
+        explanation:
+          "With no remainder lost (`0000` dropped), reversing the 4-place right shift gives `11010000₂ = 128 + 64 + 16 = 208` (`13 × 16 = 208`). Picking `104` multiplies by `8` (`2 × 4` trap!) instead of {{2^4 = 16}}, and `52` multiplies by `4`.",
+      },
+      {
+        id: "number-systems-m6-q16",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Convert the 8-bit Two's Complement binary integer `10011101` into denary.",
+        options: ["−99", "−100", "−29", "157"],
+        answerIndex: 0,
+        hints: [
+          "Start at `−128` for the MSB `1` and add `16 + 8 + 4 + 1 = 29`.",
+          "Verify by inverting `10011101` (`01100010 = 98`) and adding `1`.",
+        ],
+        explanation:
+          "`−128 + 16 + 8 + 4 + 1 = −128 + 29 = −99` (flip+1 check: `01100010 + 1 = 01100011 = 99` → `−99`). Picking `−100` forgets `+1`, `−29` uses sign-and-magnitude, and `157` reads the byte as unsigned.",
+      },
+      {
+        id: "number-systems-m6-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "Which 8-bit Two's Complement binary pattern represents the denary integer `−120`?",
+        options: ["10000111", "11111000", "10001000", "01111000"],
+        answerIndex: 2,
+        hints: [
+          "Place-value shortcut: `−128 + 8 = −120`!",
+          "Or flip `+120 = 01111000` (`10000111`) and add `1`.",
+        ],
+        explanation:
+          "`−128 + 8 = −120`, activating only the `−128` and `+8` columns: `10001000` (flip+1 check: `01111000` → `10000111 + 1 = 10001000`). `10000111` (`−121`) forgets `+1`, and `11111000` (`−8`) simply flips the MSB of `+120`.",
+      },
+      {
+        id: "number-systems-m6-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "twos-complement",
+        question: "A memory monitor displays an 8-bit **Two's Complement** byte in hexadecimal as `9A`. What **signed denary** integer does it represent?",
+        options: ["154", "−26", "−103", "−102"],
+        answerIndex: 3,
+        hints: [
+          "Expand `9A` into binary nibbles: `9 = 1001` and `A = 1010` → `10011010`.",
+          "Sum Two's Complement weights: `−128 + 16 + 8 + 2`.",
+        ],
+        explanation:
+          "`9A₁₆ = 10011010₂`, giving `−128 + 16 + 8 + 2 = −128 + 26 = −102` (or unsigned `154 − 256 = −102`). Choosing `154` reads `9A` as unsigned, `−26` falls for sign-and-magnitude, and `−103` omits `+1` after inverting.",
+      },
+      {
+        id: "number-systems-m6-q19",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "Four 8-bit **Two's Complement** bytes are `P = 11000000`, `Q = 10000011`, `R = 00001010`, and `S = 11111100`. Which list orders them from **greatest (most positive) to least (most negative)**?",
+        options: [
+          "`R`, `Q`, `P`, `S`",
+          "`R`, `S`, `P`, `Q`",
+          "`S`, `P`, `Q`, `R`",
+          "`Q`, `P`, `S`, `R`",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Decode all four: `R` starts with `0` (positive `+10`), while `P`, `Q`, and `S` start with `1` (negative).",
+          "Evaluate `S = −128 + 124 = −4`, `P = −128 + 64 = −64`, and `Q = −128 + 3 = −125`.",
+        ],
+        explanation:
+          "`R = +10`, `S = −4`, `P = −64`, and `Q = −125`, so greatest to least is `R`, `S`, `P`, `Q`. A common mistake is ranking `Q` (`10000011`) above `S` (`11111100`) by reading them like sign-and-magnitude (`−3` vs `−124`) instead of Two's Complement.",
+      },
+      {
+        id: "number-systems-m6-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "twos-complement",
+        question: "An 8-bit CPU calculates `43 − 79` by adding `00101011` (`+43`) to the 8-bit Two's Complement byte `10110001` (`−79`). What 8-bit Two's Complement pattern and signed denary value are obtained?",
+        options: [
+          "`11011011` (−37)",
+          "`00100100` (+36)",
+          "`11011100` (−36)",
+          "`11011000` (−40)",
+        ],
+        answerIndex: 2,
+        hints: [
+          "Compute `43 − 79 = −36` in denary first so you know the exact target value.",
+          "Add `00101011 + 10110001` column-by-column and check `−128 + 64 + 16 + 8 + 4`.",
+        ],
+        explanation:
+          "`00101011 + 10110001 = 11011100`, which evaluates to `−128 + 64 + 16 + 8 + 4 = −128 + 92 = −36` (`43 − 79 = −36`). Choosing `00100100` (`+36`) gives the positive magnitude rather than the negative signed result, while `11011011` (`−37`) misses a carry in bit 2.",
       },
     ],
   },

@@ -242,6 +242,88 @@ export const mcqPapers: Paper[] = [
         explanation:
           "`KiB = (16384 × 16 × 16 × 2) ÷ (8 × 1024) = 16 × (512 ÷ 8) = 16 × 64 = 1,024 KiB` (`1 MiB`). `512 KiB` forgot the `× 2` stereo factor!",
       },
+      {
+        id: "data-media-compression-m1-q16",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "In ASCII, the uppercase letter `'A'` has hexadecimal code `41`. What is the hexadecimal ASCII code for uppercase `'F'`?",
+        options: ["45", "46", "47", "66"],
+        answerIndex: 1,
+        hints: [
+          "Count consecutive uppercase letters from `'A'` (`41`): `'B'=42, 'C'=43, 'D'=44, 'E'=45, 'F'=46`.",
+          "`'F'` is `5` steps after `'A'`, so add `5` to hexadecimal `41`.",
+        ],
+        explanation:
+          "ASCII letter codes run consecutively: `'A' = 41₁₆` (`65`), so `'F'` (`5` positions later) is `46₁₆` (`70`). `45` is `'E'` (off by one), `47` is `'G'`, and `66₁₆` (`102`) is lowercase `'f'`!",
+      },
+      {
+        id: "data-media-compression-m1-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "CD-quality audio uses a sample rate of `44.1 kHz`. How many amplitude samples are captured in **one second** per channel?",
+        options: ["4,410 samples", "45,158 samples", "44,100 bits", "44,100 samples"],
+        answerIndex: 3,
+        hints: [
+          "Frequency in Hertz is a physical SI rate: `1 kHz = 1,000 Hz` (never `1,024`).",
+          "Check the unit carefully: sample rate measures *samples* per second, not bits.",
+        ],
+        explanation:
+          "Because `1 kHz = 1,000 Hz`, `44.1 kHz = 44.1 × 1,000 = 44,100 samples` per second. `45,158 samples` wrongly multiplied by `1,024` (which applies to `KiB`/`MiB`, not `kHz`), and `44,100 bits` confuses sample rate with bit rate.",
+      },
+      {
+        id: "data-media-compression-m1-q18",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "bitmap-images",
+        question: "What is a **pixel** in a bitmap image?",
+        options: [
+          "The smallest individually addressable coloured dot in a bitmap grid",
+          "A metadata header storing the date and camera model of a photo",
+          "A compression pair storing a run length and a binary colour code",
+          "The total number of bits used across the entire width of a screen",
+        ],
+        answerIndex: 0,
+        hints: ["The word *pixel* is short for *picture element*."],
+        explanation:
+          "A **pixel** (*picture element*) is the smallest individually addressable coloured dot in a bitmap grid, stored as a binary number. Camera details live in **metadata**, and `(count, value)` pairs belong to **RLE compression**.",
+      },
+      {
+        id: "data-media-compression-m1-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "How many **bytes** are in `1 MiB` (one mebibyte) according to the IEC binary standard?",
+        options: ["1,000,000 bytes", "1,024,000 bytes", "1,048,576 bytes", "8,388,608 bytes"],
+        answerIndex: 2,
+        hints: [
+          "`1 MiB = 1,024 KiB` and `1 KiB = 1,024 bytes`.",
+          "Multiply `1,024 × 1,024` ({{2^20}}).",
+        ],
+        explanation:
+          "`1 MiB = 1,024 × 1,024 = 1,048,576 bytes` ({{2^20}} B). `1,000,000 bytes` is the SI decimal `1 MB`, `1,024,000 bytes` mixes binary and decimal bases, and `8,388,608` is the number of *bits* in `1 MiB`.",
+      },
+      {
+        id: "data-media-compression-m1-q20",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "Which set of file formats uses strictly **lossless** compression?",
+        options: [
+          "`JPEG`, `PNG`, `ZIP`",
+          "`MP3`, `FLAC`, `MP4`",
+          "`PNG`, `AAC`, `ZIP`",
+          "`ZIP`, `PNG`, `FLAC`",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Recall which formats permanently delete data (`MP3`, `AAC`, `JPEG`, `MP4`).",
+          "Look for the group where every single format restores 100% of the original bits.",
+        ],
+        explanation:
+          "`ZIP` (archives/text), `PNG` (images), and `FLAC` (audio) are all **lossless** formats that reconstruct the exact original file. `JPEG`, `MP3`, `AAC`, and `MP4` are all **lossy** formats.",
+      },
     ],
   },
   {
@@ -503,6 +585,86 @@ export const mcqPapers: Paper[] = [
         explanation:
           "One frame occupies `(1024 × 512 × 2 bytes) ÷ (1024 × 1024) = 1 MiB`. Therefore an `8 MiB` buffer holds exactly `8 ÷ 1 = 8` frames.",
       },
+      {
+        id: "data-media-compression-m2-q16",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "Why do Unicode's first `128` code points (`U+0000` to `U+007F`) match Standard ASCII identically?",
+        options: [
+          "To limit Unicode to 128 English characters so text files stay small",
+          "To prevent emojis and non-Latin scripts from being stored in RAM",
+          "To allow lossy compression algorithms to delete English punctuation",
+          "To maintain backward compatibility with existing ASCII text and software",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Think about decades of existing English text files and software designed around 7-bit ASCII.",
+          "Matching codes `0–127` allows modern Unicode systems to read legacy ASCII files seamlessly.",
+        ],
+        explanation:
+          "Unicode keeps codes `0–127` (`U+0000` to `U+007F`) identical to Standard ASCII for **backward compatibility** with legacy ASCII files and programs, while extending far beyond `127` to cover global scripts and emojis.",
+      },
+      {
+        id: "data-media-compression-m2-q17",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "A **mono** audio stream is sampled at `16,000 Hz` with a `16`-bit sample resolution. What is its **bit rate** in bits per second?",
+        options: ["16,000 bits/s", "32,000 bits/s", "256,000 bits/s", "512,000 bits/s"],
+        answerIndex: 2,
+        hints: [
+          "`Bit rate = Sample Rate × Sample Resolution × Channels`.",
+          "Because the question asks for **bits** per second (mono = `1` channel), do NOT divide by `8`.",
+        ],
+        explanation:
+          "`Bit rate = 16,000 × 16 × 1 = 256,000 bits/s`. `16,000` confuses bit rate with sample rate, `32,000` is *bytes* per second (`÷ 8`), and `512,000` wrongly multiplies by `2` for stereo.",
+      },
+      {
+        id: "data-media-compression-m2-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "An uncompressed bitmap has `512 × 512` pixels and a `16`-colour palette. What is its exact image data size in **KiB**?",
+        options: ["128 KiB", "256 KiB", "512 KiB", "1,024 KiB"],
+        answerIndex: 0,
+        hints: [
+          "Convert `16` colours to colour depth first: {{2^4 = 16}} → **`4` bits** (`0.5` byte) per pixel!",
+          "Compute `(512 × 512 × 4) ÷ (8 × 1024)` (`4 ÷ 8 = 0.5` and `512 ÷ 1024 = 0.5`).",
+        ],
+        explanation:
+          "`16` colours require `4` bits per pixel ({{2^4 = 16}}). `KiB = (512 × 512 × 4) ÷ (8 × 1024) = (512 × 256) ÷ 1024 = 128 KiB`. `512 KiB` fell for the classic trap of multiplying by `16` bits instead of `4` bits, and `1,024 KiB` forgot `÷ 8`!",
+      },
+      {
+        id: "data-media-compression-m2-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "How many **`4`-bit nibbles** are contained in `1 KiB` (one kibibyte)?",
+        options: ["256 nibbles", "512 nibbles", "8,192 nibbles", "2,048 nibbles"],
+        answerIndex: 3,
+        hints: [
+          "`1 KiB = 1,024 bytes`, and each `8`-bit byte contains `2` nibbles (`4` bits each).",
+          "Multiply `1,024 bytes × 2 nibbles/byte`.",
+        ],
+        explanation:
+          "`1 KiB = 1,024 bytes = 8,192 bits`. Since each nibble is `4` bits (`2` nibbles per byte), `1 KiB = 1,024 × 2 = 2,048 nibbles`. `8,192` is the number of *bits*, and `512` wrongly divided by `2` instead of multiplying!",
+      },
+      {
+        id: "data-media-compression-m2-q20",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "An RLE-encoded sequence reads `3R 2G 4R 1B`. What is the exact uncompressed sequence restored when it is decoded?",
+        options: ["`RRRRRRRGGB`", "`RRRGGRRRRB`", "`R3G2R4B1`", "`RRGGRRRBB`"],
+        answerIndex: 1,
+        hints: [
+          "Expand every `(count, character)` pair strictly in order from left to right.",
+          "Keep the first `3` `R`s and the later `4` `R`s separated by `GG`.",
+        ],
+        explanation:
+          "Expanding each consecutive `(count, value)` pair in order gives `RRR` + `GG` + `RRRR` + `B` = `RRRGGRRRRB` (`10` items). `RRRRRRRGGB` wrongly merges the two separated `R` runs, and `R3G2R4B1` leaves the pairs unexpanded.",
+      },
     ],
   },
   {
@@ -743,6 +905,1084 @@ export const mcqPapers: Paper[] = [
         ],
         explanation:
           "Row 1 = `1` run, Row 2 = `3` runs, Row 3 = `3` runs, Row 4 = `1` run → `8` runs in total. At `2` bytes per `(count, colour)` pair, the RLE data takes `8 × 2 = 16` bytes (saving `8` bytes out of `24`).",
+      },
+      {
+        id: "data-media-compression-m3-q16",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "text-ascii-unicode",
+        question: "An uncompressed plain-text file stored in fixed **16-bit Unicode** has an exact size of `12 KiB` (excluding metadata). How many characters does the file contain?",
+        options: ["12,288 characters", "3,072 characters", "6,144 characters", "6,000 characters"],
+        answerIndex: 2,
+        hints: [
+          "Convert `12 KiB` into bytes using `× 1,024`: `12 × 1,024 = 12,288` bytes.",
+          "Fixed `16`-bit Unicode uses `2` bytes per character, so divide total bytes by `2`.",
+        ],
+        explanation:
+          "`12 KiB = 12 × 1,024 = 12,288` bytes. At `16 bits = 2 bytes` per character, the file stores `12,288 ÷ 2 = 6,144 characters`. `12,288` assumes `1`-byte ASCII, `3,072` assumes `4`-byte UTF-32, and `6,000` wrongly used `1,000` bytes/KiB!",
+      },
+      {
+        id: "data-media-compression-m3-q17",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "sound-representation",
+        question: "A **mono** audio recording is sampled at `16,384 Hz` with `8`-bit resolution and has an uncompressed size of `512 KiB`. How long does the recording last?",
+        options: ["4 seconds", "16 seconds", "64 seconds", "32 seconds"],
+        answerIndex: 3,
+        hints: [
+          "At `8 bits = 1 byte` per sample, `16,384 Hz` produces `16,384 ÷ 1,024 = 16 KiB` per second.",
+          "Divide the total size (`512 KiB`) by the data rate (`16 KiB/s`).",
+        ],
+        explanation:
+          "`8` bits = `1` byte per sample, so `16,384` samples/s = `16,384 B/s = 16 KiB/s`. Duration = `512 KiB ÷ 16 KiB/s = 32 seconds`. `16 seconds` wrongly multiplied by `2` for stereo, and `4 seconds` forgot `8` bits = `1` byte!",
+      },
+      {
+        id: "data-media-compression-m3-q18",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "bitmap-images",
+        question: "A graphic designer **doubles** both the width and the height of an uncompressed bitmap while keeping the colour depth unchanged. By what factor is the uncompressed image data size multiplied?",
+        options: ["2", "4", "8", "16"],
+        answerIndex: 1,
+        hints: [
+          "Substitute `2W` for width and `2H` for height in `Width × Height × Colour Depth`.",
+          "Simplify `(2W) × (2H)` to find the pixel-count multiplier.",
+        ],
+        explanation:
+          "Doubling *both* width and height gives `(2W) × (2H) = 4 × (W × H)` pixels, so with colour depth fixed the file size is multiplied by **`4`**. Answering `2` is the classic mistake of forgetting that *both* dimensions scale!",
+      },
+      {
+        id: "data-media-compression-m3-q19",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "iec-storage-units",
+        question: "Which of the following four file sizes represents the **largest** amount of data?",
+        options: ["0.25 MiB", "260,000 bytes", "250 KiB", "2,000,000 bits"],
+        answerIndex: 0,
+        hints: [
+          "Convert every size to **bytes** using `8` bits = `1` byte and `1,024` for IEC units.",
+          "Check `0.25 MiB = 256 KiB = 256 × 1,024` bytes versus `250 × 1,024` and `2,000,000 ÷ 8`.",
+        ],
+        explanation:
+          "In bytes: `0.25 MiB = 256 KiB = 262,144 bytes`, `260,000 bytes = 260,000 bytes`, `250 KiB = 256,000 bytes`, and `2,000,000 bits ÷ 8 = 250,000 bytes`. Thus `0.25 MiB` is largest — confusing `0.25 MiB` with `250,000` bytes (SI trap) misses that `256 × 1,024` exceeds `260,000`!",
+      },
+      {
+        id: "data-media-compression-m3-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "lossless-lossy-compression",
+        question: "A `12`-pixel row of a `24`-bit (`3`-byte) True Colour bitmap consists of `5` identical sky-blue pixels, `4` identical cloud-white pixels, and `3` identical sky-blue pixels. If RLE uses `1` byte for the count and `3` bytes for the RGB colour (`4` bytes per pair), how many **bytes are saved**?",
+        options: ["12 bytes", "28 bytes", "30 bytes", "24 bytes"],
+        answerIndex: 3,
+        hints: [
+          "Raw size = `12 pixels × 3 bytes/pixel = 36 bytes`; count the `3` separate consecutive runs (do NOT merge separated sky-blue runs!).",
+          "Multiply `3 runs × 4 bytes/pair = 12 bytes` compressed, then subtract from `36` bytes.",
+        ],
+        explanation:
+          "Raw size is `12 × 3 = 36` bytes. There are `3` consecutive runs (`5` blue, `4` white, `3` blue) at `4` bytes per pair, giving `3 × 4 = 12` bytes compressed and `36 − 12 = 24 bytes` saved. `12 bytes` is the compressed size (not saving), `28` wrongly merged the separated blue runs, and `30` used `2` bytes per pair!",
+      },
+    ],
+  },
+  {
+    id: "data-media-compression-m4",
+    title: "MCQ Paper 4",
+    questions: [
+      {
+        id: "data-media-compression-m4-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "text-ascii-unicode",
+        question: "What is the maximum number of distinct character codes available in fixed **16-bit Unicode**?",
+        options: ["128", "256", "65,536", "4,294,967,296"],
+        answerIndex: 2,
+        hints: ["Calculate {{2^16}} (recall {{2^8 = 256}} and `256 × 256`)."],
+        explanation:
+          "16-bit Unicode provides {{2^16 = 65536}} distinct character codes. `128` ({{2^7}}) is 7-bit Standard ASCII, `256` ({{2^8}}) is 8-bit Extended ASCII, and `4,294,967,296` ({{2^32}}) is 32-bit Unicode.",
+      },
+      {
+        id: "data-media-compression-m4-q02",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "In 8-bit ASCII, `'A'` is `01000001` (`65`) and `'a'` is `01100001` (`97`). Flipping which single bit converts any ASCII uppercase letter into its lowercase equivalent?",
+        options: [
+          "Bit 5 (the 32s bit)",
+          "Bit 7 (the 128s bit)",
+          "Bit 0 (the 1s bit)",
+          "Bit 4 (the 16s bit)",
+        ],
+        answerIndex: 0,
+        hints: [
+          "Subtract `97 − 65` to find the denary gap between uppercase and lowercase ASCII letters.",
+          "Identify which binary place value equals `32` (`00100000₂`).",
+        ],
+        explanation:
+          "`'a' − 'A' = 97 − 65 = 32` (`00100000₂`), which is **bit 5 (the `32`s bit)**. Flipping the `128`s bit moves into Extended ASCII, while flipping the `1`s bit shifts `'A'` to `'B'`.",
+      },
+      {
+        id: "data-media-compression-m4-q03",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "An 8-bit ASCII message is transmitted in binary as `01000011 01000001 01000010`. Given that `'A'` = `65` (`01000001`), which three-letter word does it spell?",
+        options: ["`BAD`", "`BAC`", "`CAD`", "`CAB`"],
+        answerIndex: 3,
+        hints: [
+          "Convert each 8-bit byte to denary (`01000011 = 67`, `01000001 = 65`, `01000010 = 66`).",
+          "Map consecutive uppercase letters from `'A' = 65` (`66 = 'B'`, `67 = 'C'`).",
+        ],
+        explanation:
+          "`01000011 = 67 ('C')`, `01000001 = 65 ('A')`, and `01000010 = 66 ('B')`, spelling **`CAB`**. Choosing `CAD` misreads `01000010` (`66`) as `'D'` (`68`), and `BAC` swaps the first and third bytes.",
+      },
+      {
+        id: "data-media-compression-m4-q04",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "Which character is represented by the 8-bit ASCII denary code `32` (`00100000`)?",
+        options: [
+          "The digit character `'0'`",
+          "The space character `' '`",
+          "The uppercase letter `'A'`",
+          "The lowercase letter `'a'`",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Recall `'0' = 48`, `'A' = 65`, and `'a' = 97`, so code `32` sits below all digits and letters.",
+          "Spaces still occupy 1 character code in ASCII — they are NOT code `0`!",
+        ],
+        explanation:
+          "ASCII denary `32` (`00100000₂`) represents the **space character `' '`**, which counts toward text length and file size just like visible letters. `'0'` is `48`, `'A'` is `65`, and `'a'` is `97`.",
+      },
+      {
+        id: "data-media-compression-m4-q05",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "sound-representation",
+        question: "What is meant by **sample resolution** (bit depth) in digital audio?",
+        options: [
+          "The number of bits used to store each amplitude sample",
+          "The number of amplitude samples recorded every second",
+          "The total size in KiB of a compressed MP3 music file",
+          "The highest sound frequency in Hertz a microphone hears",
+        ],
+        answerIndex: 0,
+        hints: ["Focus on the vertical amplitude axis: how accurately is each individual measurement encoded?"],
+        explanation:
+          "**Sample resolution** (bit depth) is the number of bits used to store each individual amplitude sample (e.g. `8`, `16`, or `24` bits). The number of samples recorded per second is the **sample rate** — never swap the two!",
+      },
+      {
+        id: "data-media-compression-m4-q06",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "How many distinct binary amplitude levels can a **`24`-bit** studio audio sample resolution represent?",
+        options: ["24 levels", "65,536 levels", "16,777,216 levels", "256 levels"],
+        answerIndex: 2,
+        hints: [
+          "`n`-bit sample resolution produces {{2^n}} distinct amplitude steps.",
+          "Compute {{2^24 = 256 * 256 * 256}}.",
+        ],
+        explanation:
+          "`24` bits per sample yield {{2^24 = 16777216}} (~16.7 million) amplitude levels. `256` is `8`-bit, `65,536` is `16`-bit, and `24` confuses the bit depth with the number of levels.",
+      },
+      {
+        id: "data-media-compression-m4-q07",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "A **mono** radio jingle is sampled at `12,288 Hz` with a `16`-bit sample resolution for `10 seconds`. What is its exact uncompressed size in **KiB**?",
+        options: ["120 KiB", "240 KiB", "480 KiB", "1,920 KiB"],
+        answerIndex: 1,
+        hints: [
+          "Spot `12,288 ÷ 1,024 = 12` and `16 ÷ 8 = 2` bytes per sample before multiplying.",
+          "Multiply `12 × 2 × 10` (mono = `1` channel).",
+        ],
+        explanation:
+          "`KiB = (12288 × 16 × 10 × 1) ÷ (8 × 1024) = 12 × 2 × 10 = 240 KiB`. `480 KiB` wrongly multiplied by `2` for stereo, `120 KiB` used `8`-bit instead of `16`-bit, and `1,920 KiB` forgot `÷ 8`!",
+      },
+      {
+        id: "data-media-compression-m4-q08",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "sound-representation",
+        question: "Which expression gives the exact uncompressed size in **MiB** of a **`3`-minute stereo** audio track recorded at `44.1 kHz` with `16`-bit sample resolution?",
+        options: [
+          "`(44100 × 16 × 3 × 2) ÷ (8 × 1024 × 1024)`",
+          "`(44100 × 16 × 180) ÷ (8 × 1024 × 1024)`",
+          "`(44100 × 16 × 180 × 2) ÷ (8 × 1000 × 1000)`",
+          "`(44100 × 16 × 180 × 2) ÷ (8 × 1024 × 1024)`",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Convert `44.1 kHz` to `44,100 Hz`, `3 minutes` to `180 seconds`, and include `× 2` channels for **stereo**.",
+          "Convert bits to **MiB** by dividing by `8 × 1024 × 1024` (never `1000`).",
+        ],
+        explanation:
+          "Total bits = `44,100 × 16 × 180 × 2` (converting `3` minutes to `180` s and including `× 2` stereo channels), divided by `8 × 1024 × 1024` for IEC `MiB`. Each distractor falls into a classic CIE trap: forgetting `× 60`, forgetting stereo `× 2`, or dividing by `1000`!",
+      },
+      {
+        id: "data-media-compression-m4-q09",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "bitmap-images",
+        question: "What is meant by the **image resolution** of a bitmap graphic?",
+        options: [
+          "The number of bits stored to represent each individual pixel's colour",
+          "The ratio between a compressed JPEG file size and its raw BMP size",
+          "The amount of metadata stored inside the image file header in bytes",
+          "The pixel dimensions or total number of pixels forming the bitmap grid",
+        ],
+        answerIndex: 3,
+        hints: ["Distinguish *how many pixels* make up the grid (`Width × Height`) from *how many bits* colour each pixel."],
+        explanation:
+          "**Image resolution** is the pixel dimensions (`Width × Height`) or total number of pixels in a bitmap grid. The number of bits per pixel is **colour depth** — never confuse those two properties!",
+      },
+      {
+        id: "data-media-compression-m4-q10",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "A custom LED status panel needs to display `10` distinct colours. What is the **minimum colour depth** in bits per pixel, and how many spare unused colour codes remain?",
+        options: [
+          "4 bits per pixel, with 6 spare codes",
+          "3 bits per pixel, with 2 spare codes",
+          "4 bits per pixel, with 4 spare codes",
+          "10 bits per pixel, with 0 spare codes",
+        ],
+        answerIndex: 0,
+        hints: [
+          "Test powers of `2`: {{2^3 = 8}} is too small for `10` colours, while {{2^4 = 16}} is large enough.",
+          "Subtract `10` used colours from the `16` total codes provided by `4` bits.",
+        ],
+        explanation:
+          "`3` bits only allow `2³ = 8` colours (`< 10`), so at least **`4` bits** per pixel are needed, giving `2⁴ = 16` codes and `16 − 10 = 6` spare codes. `10` bits wrongly treats the number of colours as bits!",
+      },
+      {
+        id: "data-media-compression-m4-q11",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "An uncompressed bitmap photograph contains a total of `2,097,152` pixels and uses `24`-bit True Colour. What is its exact pixel data size in **MiB**?",
+        options: ["3 MiB", "6 MiB", "48 MiB", "24 MiB"],
+        answerIndex: 1,
+        hints: [
+          "Recognise `2,097,152 = 2 × 1,048,576 = 2 × 1,024 × 1,024` (the total pixel count is already given!).",
+          "Convert `24` bits to `3` bytes per pixel, then divide `(2 × 1024 × 1024 × 3)` by `1024 × 1024`.",
+        ],
+        explanation:
+          "`2,097,152` pixels = `2 × 1024²` pixels, and `24 bits = 3 bytes` per pixel, giving `(2 × 1024² × 3) ÷ 1024² = 6 MiB`. `48 MiB` forgot to divide `24` bits by `8`, and `3 MiB` used `1,048,576` pixels instead of `2,097,152`!",
+      },
+      {
+        id: "data-media-compression-m4-q12",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "bitmap-images",
+        question: "An uncompressed `1024 × 512` bitmap uses `16`-bit colour depth and includes a `16 KiB` metadata header. What is the **total file size** in **KiB**?",
+        options: ["1,024 KiB", "528 KiB", "1,040 KiB", "1,016 KiB"],
+        answerIndex: 2,
+        hints: [
+          "Calculate pixel data first: `(1024 × 512 × 16) ÷ (8 × 1024) = 512 × 2 = 1,024 KiB`.",
+          "Because a `16 KiB` metadata header is explicitly given, add it to the pixel data.",
+        ],
+        explanation:
+          "Pixel data = `(1024 × 512 × 2 bytes) ÷ 1024 = 1,024 KiB`. Adding the explicitly given `16 KiB` metadata header gives `1,024 + 16 = 1,040 KiB`. `1,024 KiB` forgot to include the metadata, and `528 KiB` used `8`-bit instead of `16`-bit!",
+      },
+      {
+        id: "data-media-compression-m4-q13",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "iec-storage-units",
+        question: "In the IEC binary storage hierarchy, how many **PiB** (pebibytes) make `1 EiB` (one exbibyte)?",
+        options: ["1,024 PiB", "1,000 PiB", "1,024 TiB", "8,192 PiB"],
+        answerIndex: 0,
+        hints: ["Every step up the IEC ladder (`KiB → MiB → GiB → TiB → PiB → EiB`) multiplies by `1,024`."],
+        explanation:
+          "`1 EiB = 1,024 PiB` (`2⁶⁰` bytes). `1,000` belongs to the SI decimal `EB/PB` scale, `1,024 TiB` equals `1 PiB` (one tier below `EiB`), and `8,192` wrongly multiplies by `8`.",
+      },
+      {
+        id: "data-media-compression-m4-q14",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "By how many exact **bytes** is `1 KiB` (IEC binary kibibyte) larger than `1 kB` (SI decimal kilobyte)?",
+        options: ["8 bytes", "100 bytes", "192 bytes", "24 bytes"],
+        answerIndex: 3,
+        hints: [
+          "Recall `1 KiB = 1,024 bytes` and `1 kB = 1,000 bytes`.",
+          "Subtract the SI byte count from the IEC byte count.",
+        ],
+        explanation:
+          "`1 KiB = 1,024 bytes` and `1 kB = 1,000 bytes`, so `1 KiB` is exactly `1,024 − 1,000 = 24 bytes` larger. `192` is the gap measured in *bits* (`24 × 8`), not bytes!",
+      },
+      {
+        id: "data-media-compression-m4-q15",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "A weather station saves `64 KiB` telemetry logs onto an empty `4 MiB` flash partition. How many complete logs can fit?",
+        options: ["16 logs", "32 logs", "64 logs", "62 logs"],
+        answerIndex: 2,
+        hints: [
+          "Use the factor pair `1,024 = 64 × 16`, so `16` logs fit inside each `1 MiB`.",
+          "Multiply `16 logs/MiB × 4 MiB`.",
+        ],
+        explanation:
+          "`4 MiB = 4 × 1,024 KiB`. Since `1,024 ÷ 64 = 16`, the partition stores `4 × 16 = 64 logs`. `62 logs` falls into the SI trap of computing `4,000 ÷ 64 = 62.5`!",
+      },
+      {
+        id: "data-media-compression-m4-q16",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "iec-storage-units",
+        question: "A `12 MiB` firmware package is uploaded over a steady link running at `256 KiB` per second. How many seconds does the upload take?",
+        options: ["24 seconds", "48 seconds", "46.875 seconds", "96 seconds"],
+        answerIndex: 1,
+        hints: [
+          "Convert `1 MiB` using `1,024 KiB`: how many seconds does `1 MiB` take at `256 KiB/s`? (`1,024 ÷ 256 = 4 s`.)",
+          "Multiply `4 seconds/MiB × 12 MiB`.",
+        ],
+        explanation:
+          "`12 MiB = 12 × 1,024 KiB`. Dividing by `256 KiB/s` gives `12 × (1,024 ÷ 256) = 12 × 4 = 48 seconds`. `46.875 seconds` wrongly used `12,000 ÷ 256` (SI decimal `MB` instead of IEC `MiB`)!",
+      },
+      {
+        id: "data-media-compression-m4-q17",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "lossless-lossy-compression",
+        question: "Which of the following is **NOT** a benefit of compressing files before storing or sending them?",
+        options: [
+          "Requires less storage space on secondary drives and cloud servers",
+          "Reduces upload and download times across computer networks",
+          "Uses less network bandwidth and helps fit email attachment limits",
+          "Encrypts the file contents so unauthorised users cannot read them",
+        ],
+        answerIndex: 3,
+        hints: ["Compression reduces file size — does shrinking bits turn a file into secret ciphertext?"],
+        explanation:
+          "Compression reduces **storage space**, speeds up **transmission**, and consumes less **bandwidth** (helping fit email attachment limits). It does **NOT** encrypt data — confidentiality requires encryption, not compression!",
+      },
+      {
+        id: "data-media-compression-m4-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "How does lossy **`JPEG`** compression dramatically reduce the file size of a colour photograph?",
+        options: [
+          "It replaces repeated English words with short binary dictionary indices",
+          "It removes sound frequencies outside the 20 Hz to 20 kHz hearing range",
+          "It reduces colour detail and permanently merges near-identical pixel shades",
+          "It stores exact (count, colour) pairs so every pixel returns identically",
+        ],
+        answerIndex: 2,
+        hints: [
+          "`JPEG` is a **lossy image** format, not audio (`MP3`) or lossless text/RLE.",
+          "Think about subtle colour variations human vision barely distinguishes.",
+        ],
+        explanation:
+          "`JPEG` is a **lossy** image format that reduces chroma/colour detail and permanently merges near-identical pixel shades human eyes barely notice. Dictionary indexing compresses text, `20 Hz–20 kHz` masking is `MP3` audio, and `(count, colour)` pairs describe lossless RLE.",
+      },
+      {
+        id: "data-media-compression-m4-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "A `12 MiB` raw studio audio file is compressed into an `MP3` with a **`75%` file-size reduction**. What is the size of the compressed `MP3` file?",
+        options: ["3 MiB", "9 MiB", "4 MiB", "1.5 MiB"],
+        answerIndex: 0,
+        hints: [
+          "A `75%` reduction removes `75%` of the file, leaving **`25%`** (`1/4`) remaining.",
+          "Calculate `25%` of `12 MiB` (`12 ÷ 4`).",
+        ],
+        explanation:
+          "Removing `75%` (`9 MiB`) leaves `100% − 75% = 25%` of the original file, so the compressed `MP3` occupies `12 × 0.25 = 3 MiB`. `9 MiB` is the space *saved*, not the final file size!",
+      },
+      {
+        id: "data-media-compression-m4-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "lossless-lossy-compression",
+        question: "A `10`-byte pixel row `AABBCCDDEE` (`1` byte per pixel) is passed to a Run-Length Encoder that uses `2` bytes for each `(count, colour)` pair. How does the compressed size compare with the raw size?",
+        options: [
+          "It shrinks to 5 bytes, saving 5 bytes of storage",
+          "It stays exactly 10 bytes, saving 0 bytes overall",
+          "It doubles to 20 bytes, adding 10 bytes of overhead",
+          "It shrinks to 6 bytes, saving 4 bytes of storage",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Split into consecutive runs: `2A | 2B | 2C | 2D | 2E` (`5` runs).",
+          "Multiply `5` runs by `2` bytes per pair and compare with the `10`-byte raw row.",
+        ],
+        explanation:
+          "There are `5` runs of length `2` (`2A 2B 2C 2D 2E`). At `2` bytes per `(count, colour)` pair, the RLE output occupies `5 × 2 = 10 bytes` — matching the `10`-byte raw row with **`0` bytes saved** (the break-even point)! `5` bytes forgot `× 2` bytes per pair.",
+      },
+    ],
+  },
+  {
+    id: "data-media-compression-m5",
+    title: "MCQ Paper 5",
+    questions: [
+      {
+        id: "data-media-compression-m5-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "text-ascii-unicode",
+        question: "Which extra characters are added by **8-bit Extended ASCII** (`128–255`) compared with 7-bit Standard ASCII (`0–127`)?",
+        options: [
+          "All Chinese, Arabic, Hindi, and emoji symbols used worldwide",
+          "Accented Western European letters like é, ü, ñ and currency symbols",
+          "Basic English uppercase letters A–Z and decimal digits 0–9",
+          "Variable 32-bit mathematical symbols and animated graphics",
+        ],
+        answerIndex: 1,
+        hints: ["Extended ASCII only adds `128` extra code slots (`128–255`), not enough for global non-Latin scripts."],
+        explanation:
+          "8-bit Extended ASCII doubles capacity from `128` to `256` codes, adding **accented Western European characters (`é, ü, ñ`) and currency symbols**. Supporting Chinese, Arabic, Hindi, and emojis requires **Unicode**, while English `A–Z` and `0–9` are already in 7-bit Standard ASCII.",
+      },
+      {
+        id: "data-media-compression-m5-q02",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "In ASCII, lowercase `'z'` has denary code `122`. Using the `32`-code uppercase/lowercase offset, what is the denary ASCII code for uppercase `'Z'`?",
+        options: ["154", "89", "91", "90"],
+        answerIndex: 3,
+        hints: [
+          "Uppercase ASCII letters (`65–90`) have **smaller** denary codes than lowercase letters (`97–122`).",
+          "Subtract `32` from `122`.",
+        ],
+        explanation:
+          "Lowercase ASCII letters sit `32` above uppercase letters (`'a' − 'A' = 32`), so `'Z' = 122 − 32 = 90` (confirming `'A' = 65` plus `25` steps = `90`). `154` wrongly *added* `32` instead of subtracting!",
+      },
+      {
+        id: "data-media-compression-m5-q03",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "Why is **UTF-8** widely used on the World Wide Web instead of storing every webpage in fixed **32-bit UTF-32**?",
+        options: [
+          "UTF-8 uses 1 byte for standard ASCII text and 2–4 bytes only when extra scripts or emojis appear",
+          "UTF-8 applies lossy compression that deletes accented letters whenever a webpage is downloaded",
+          "UTF-8 uses a fixed 7 bits for every world language so Chinese and English take identical space",
+          "UTF-8 can only encode numbers and punctuation while UTF-32 is strictly reserved for audio files",
+        ],
+        answerIndex: 0,
+        hints: [
+          "Recall that `UTF-8` uses `1–4` bytes per character whereas fixed `UTF-32` always uses `4` bytes.",
+          "Think about HTML tags and English prose making up much of a webpage's text.",
+        ],
+        explanation:
+          "**UTF-8** is a variable-width Unicode encoding (`1–4` bytes per character) that stores standard ASCII characters (`0–127`, such as HTML tags and English) in just `1` byte while using `2–4` bytes only when non-ASCII scripts or emojis occur, saving massive storage compared with fixed `4`-byte UTF-32.",
+      },
+      {
+        id: "data-media-compression-m5-q04",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "text-ascii-unicode",
+        question: "The two-character text string `\"42\"` is stored in 8-bit ASCII (where `'0'` = `48`), while the integer `42` is stored as a single 8-bit unsigned binary number. Which statement is true?",
+        options: [
+          "Both are stored identically as the single byte 00101010",
+          "The text string occupies 1 byte whereas the integer occupies 2 bytes",
+          "The text string occupies 2 bytes (52 and 50) whereas the integer occupies 1 byte (42)",
+          "The text string is stored as 00000100 00000010 using raw digit values",
+        ],
+        answerIndex: 2,
+        hints: [
+          "Each character in text `\"42\"` requires its own 8-bit ASCII code (`'4' = 48 + 4 = 52`, `'2' = 48 + 2 = 50`).",
+          "How many bytes are needed to store the unsigned integer `42` (`0..255`)?",
+        ],
+        explanation:
+          "Text `\"42\"` consists of two ASCII characters — `'4'` (`52 = 00110100`) and `'2'` (`50 = 00110010`) — taking **2 bytes**, whereas the unsigned integer `42` fits inside **1 byte** (`00101010`). Storing `00000100 00000010` falls into the trap of confusing text digits with raw integer values!",
+      },
+      {
+        id: "data-media-compression-m5-q05",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "sound-representation",
+        question: "Why is a natural sound wave travelling through air described as an **analogue** signal?",
+        options: [
+          "Its amplitude can only take the two discrete binary values 0 and 1",
+          "Its amplitude is stored inside a bitmap metadata header before playback",
+          "Its amplitude jumps instantaneously between fixed 8-bit integer levels",
+          "Its amplitude varies continuously over time across infinitely many values",
+        ],
+        answerIndex: 3,
+        hints: ["Contrast continuous real-world air-pressure changes with discrete stepped binary values inside a computer."],
+        explanation:
+          "Natural sound waves are **analogue** because their amplitude varies **continuously** across infinitely many values over time. Discrete `0`/`1` or `8`-bit stepped values describe a **digital** representation *after* ADC sampling.",
+      },
+      {
+        id: "data-media-compression-m5-q06",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "A podcaster switches from **mono** (`1` channel) to **stereo** (`2` channels) while keeping the same sample rate, sample resolution, and duration. What happens to the uncompressed file size?",
+        options: [
+          "It stays identical because both channels share the same sample bits",
+          "It doubles because two separate amplitude streams are recorded",
+          "It quadruples because both sample rate and bit depth double",
+          "It halves because stereo uses built-in perceptual music shaping",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Check the `Channels` factor in `Sample Rate × Sample Resolution × Length × Channels`.",
+          "Mono has `1` channel; stereo has `2` independent channels (left and right).",
+        ],
+        explanation:
+          "Switching from mono (`1` channel) to stereo (`2` channels) records two independent amplitude streams (left and right), multiplying the uncompressed file size by **`2`** (doubling it). Assuming size stays unchanged is a frequent exam slip!",
+      },
+      {
+        id: "data-media-compression-m5-q07",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "An engineer wants a digital audio recorder to distinguish at least `1,000` different amplitude levels per sample. What is the **minimum** whole-number sample resolution required?",
+        options: ["8 bits", "9 bits", "10 bits", "16 bits"],
+        answerIndex: 2,
+        hints: [
+          "Test powers of `2` near `1,000`: compare {{2^9}} (`512`) and {{2^10}} (`1,024`).",
+          "Choose the smallest whole number `n` where {{2^n >= 1000}}.",
+        ],
+        explanation:
+          "`9` bits only encode `2⁹ = 512` levels (`< 1,000`), whereas **`10` bits** encode `2¹⁰ = 1,024` levels (`≥ 1,000`). `16` bits (`65,536` levels) works too, but is NOT the *minimum* whole-number resolution!",
+      },
+      {
+        id: "data-media-compression-m5-q08",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "sound-representation",
+        question: "A **mono** sound effect lasting `16 seconds` at `16`-bit sample resolution occupies exactly `512 KiB` uncompressed. What **sample rate** was used?",
+        options: ["16,384 Hz", "32,768 Hz", "8,192 Hz", "16,000 Hz"],
+        answerIndex: 0,
+        hints: [
+          "Total bytes = `512 × 1,024` bytes, and `16 bits = 2 bytes` per sample, so total samples = `256 × 1,024`.",
+          "Divide total samples (`256 × 1,024`) by `16 seconds` (`256 ÷ 16 = 16`, then `16 × 1,024`).",
+        ],
+        explanation:
+          "Total bytes = `512 × 1,024`. At `2` bytes per `16`-bit sample, total samples = `256 × 1,024`. Dividing by `16 seconds` gives `16 × 1,024 = 16,384 Hz`. `32,768 Hz` forgot `16 bits = 2 bytes` per sample, and `16,000 Hz` used `1,000` instead of `1,024`!",
+      },
+      {
+        id: "data-media-compression-m5-q09",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "bitmap-images",
+        question: "In **`24`-bit True Colour**, how are the `24` bits divided among the Red, Green, and Blue channels of a single pixel?",
+        options: [
+          "24 bits for Red, 24 bits for Green, and 24 bits for Blue",
+          "4 bits for Red, 4 bits for Green, and 16 bits for Blue",
+          "8 bits for Red, 8 bits for Green, and 8 bits for Blue",
+          "12 bits for Red, 6 bits for Green, and 6 bits for Blue",
+        ],
+        answerIndex: 2,
+        hints: ["Divide `24` bits evenly across the three primary light channels (Red, Green, Blue)."],
+        explanation:
+          "`24`-bit True Colour assigns **`8` bits each** (`1` byte, `256` intensity levels) to Red, Green, and Blue (`8 + 8 + 8 = 24` bits = `3` bytes per pixel), producing `256 × 256 × 256 = 16,777,216` colours. Assigning `24` bits to each channel would total `72` bits!",
+      },
+      {
+        id: "data-media-compression-m5-q10",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "A retro arcade display needs to show `200` unique colours simultaneously. What is the **minimum colour depth** in bits per pixel?",
+        options: ["7 bits", "8 bits", "9 bits", "200 bits"],
+        answerIndex: 1,
+        hints: [
+          "Compare powers of `2`: {{2^7 = 128}} vs {{2^8 = 256}}.",
+          "Pick the smallest `n` satisfying {{2^n >= 200}}.",
+        ],
+        explanation:
+          "`7` bits only support `2⁷ = 128` colours (`< 200`), while **`8` bits** support `2⁸ = 256` colours (`≥ 200`). `200` bits falls into the trap of confusing the number of colours with colour depth in bits!",
+      },
+      {
+        id: "data-media-compression-m5-q11",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "A survey drone captures an uncompressed `1536 × 1024` aerial bitmap stored at `16`-bit colour depth. What is its exact pixel data size in **MiB**?",
+        options: ["3 MiB", "6 MiB", "24 MiB", "1.5 MiB"],
+        answerIndex: 0,
+        hints: [
+          "Convert `16` bits to `2` bytes per pixel (`16 ÷ 8`), and recall `1,536 = 1.5 × 1,024`.",
+          "Cancel `(1536 × 1024 × 2) ÷ (1024 × 1024) = (1536 × 2) ÷ 1024 = 3072 ÷ 1024`.",
+        ],
+        explanation:
+          "`16 bits = 2 bytes` per pixel. `MiB = (1536 × 1024 × 2) ÷ (1024 × 1024) = 3,072 ÷ 1,024 = 3 MiB`. `24 MiB` forgot `÷ 8` from bits to bytes, and `1.5 MiB` assumed `8`-bit (`1` byte/pixel)!",
+      },
+      {
+        id: "data-media-compression-m5-q12",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "bitmap-images",
+        question: "An uncompressed `512 × 512` pixel sprite sheet occupies exactly `128 KiB` (excluding metadata). What is its **colour depth** in bits per pixel?",
+        options: ["2 bits", "8 bits", "16 bits", "4 bits"],
+        answerIndex: 3,
+        hints: [
+          "Notice `512 × 512` pixels at `1` byte (`8` bits) per pixel would take `(512 × 512) ÷ 1,024 = 256 KiB`.",
+          "Since the actual size (`128 KiB`) is half of `256 KiB`, find half of `8` bits per pixel.",
+        ],
+        explanation:
+          "Total pixels = `512 × 512 = 256 × 1,024`. Total bits = `128 × 1,024 × 8 = 1,024 × 1,024`. Dividing gives `(1,024 × 1,024) ÷ (256 × 1,024) = 4 bits` per pixel (`16` colours). Choosing `16 bits` confuses the number of *colours* (`16`) with the *colour depth* (`4` bits)!",
+      },
+      {
+        id: "data-media-compression-m5-q13",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "iec-storage-units",
+        question: "Which power of `2` expresses the exact number of **bytes** in `1 GiB` (one gibibyte)?",
+        options: ["{{2^20}} bytes", "{{2^30}} bytes", "{{2^40}} bytes", "{{10^9}} bytes"],
+        answerIndex: 1,
+        hints: ["Each IEC step (`KiB → MiB → GiB`) multiplies by {{2^10}} (`1,024`), adding `10` to the exponent per step."],
+        explanation:
+          "`1 KiB = 2¹⁰` B, `1 MiB = 2²⁰` B, and **`1 GiB = 2³⁰` bytes**. `2²⁰` is `1 MiB`, `2⁴⁰` is `1 TiB`, and `10⁹` is the SI decimal `1 GB`!",
+      },
+      {
+        id: "data-media-compression-m5-q14",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "Convert `131,072 bits` into **KiB**.",
+        options: ["16 KiB", "128 KiB", "131.072 KiB", "8 KiB"],
+        answerIndex: 0,
+        hints: [
+          "First divide `131,072` bits by **`8`** to convert to bytes (`16,384` bytes).",
+          "Then divide `16,384` bytes by `1,024` to convert to `KiB`.",
+        ],
+        explanation:
+          "`Bytes = 131,072 ÷ 8 = 16,384` bytes; `KiB = 16,384 ÷ 1,024 = 16 KiB`. `128 KiB` forgot the `÷ 8` bits-to-bytes conversion (`131,072 ÷ 1,024 = 128`), and `131.072` also divided by `1,000`!",
+      },
+      {
+        id: "data-media-compression-m5-q15",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "A `1 TB` external hard drive (`1,000,000,000,000` bytes) displays approximately `931 GiB` when connected to a computer. Why is the reported number smaller?",
+        options: [
+          "Because the operating system permanently deletes 69 GiB of sectors during formatting",
+          "Because hard drives measure capacity in bits while operating systems measure in bytes",
+          "Because 1 GiB equals 1,000 MiB whereas 1 TB equals only 931 GB on modern hardware",
+          "Because drive makers use SI powers of 1,000 whereas the OS uses IEC powers of 1,024",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Compare the SI base (`10³ = 1,000`) used on retail packaging with the IEC binary base (`2¹⁰ = 1,024`) used by operating systems.",
+          "Check `10¹² ÷ 1,024³ ≈ 931.3 GiB`: did any physical bytes disappear?",
+        ],
+        explanation:
+          "Manufacturers label `1 TB = 10¹²` bytes (SI base `1,000`), while operating systems report IEC binary `GiB` (`1,024³` bytes). Dividing `10¹²` by `1,024³` yields `~931 GiB` — no bytes were deleted!",
+      },
+      {
+        id: "data-media-compression-m5-q16",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "iec-storage-units",
+        question: "A media server stores `3 MiB` compressed songs on an empty `6 GiB` partition. How many complete songs fit?",
+        options: ["2,000 songs", "1,024 songs", "2,048 songs", "3,072 songs"],
+        answerIndex: 2,
+        hints: [
+          "Convert `6 GiB` into `MiB` using `1,024`: `6 × 1,024 MiB`.",
+          "Cancel `6 ÷ 3 = 2` before multiplying `2 × 1,024`!",
+        ],
+        explanation:
+          "`6 GiB = 6 × 1,024 MiB`. Dividing by `3 MiB/song` gives `(6 ÷ 3) × 1,024 = 2 × 1,024 = 2,048 songs`. `2,000 songs` fell for the SI trap of converting `6 GiB` as `6,000 MiB`!",
+      },
+      {
+        id: "data-media-compression-m5-q17",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "lossless-lossy-compression",
+        question: "Why should a hospital archive diagnostic X-ray scans using **lossless `PNG`** rather than lossy `JPEG`?",
+        options: [
+          "Lossless compression preserves every original pixel so subtle medical details cannot be lost",
+          "Lossless PNG creates much smaller file sizes than lossy JPEG for high-resolution photos",
+          "Lossy JPEG cannot store greyscale shades and converts every X-ray into plain ASCII text",
+          "Lossless PNG automatically encrypts patient records so unauthorised staff cannot view them",
+        ],
+        answerIndex: 0,
+        hints: ["Consider the medical risk if lossy compression permanently merges subtle shade differences on an X-ray."],
+        explanation:
+          "Medical and archival images require **lossless** formats like `PNG` so **100% of original pixel detail** is preserved; lossy `JPEG` merges near-identical shades and could obscure tiny clinical signs. Note that `PNG` does NOT encrypt files or beat `JPEG` on smallest file size.",
+      },
+      {
+        id: "data-media-compression-m5-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "A raw `WAV` song is converted into a lossy `MP3` file, and the `MP3` is later converted back into a `WAV` file. What is true about the new `WAV` file?",
+        options: [
+          "It restores 100% of the original audio data and matches the original WAV identically",
+          "It keeps the tiny MP3 file size while regaining all frequencies above 20 kHz",
+          "It stays permanently unreadable because lossy files can never be converted again",
+          "Its file size expands back up, but the audio data deleted by MP3 is permanently gone",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Is lossy `MP3` deletion reversible once the data has been thrown away?",
+          "Uncompressed `WAV` still stores all samples per second, so its file size grows again — but from what waveform?",
+        ],
+        explanation:
+          "Because `MP3` is **lossy**, the discarded frequencies and masked sounds are **permanently lost** and can never be reconstructed; converting back to uncompressed `WAV` restores the large file size without regaining the original studio detail.",
+      },
+      {
+        id: "data-media-compression-m5-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "Why is **Run-Length Encoding (RLE)** poorly suited to compressing a normal English essay compared with dictionary-based compression?",
+        options: [
+          "RLE is a lossy algorithm that would permanently delete words from the essay",
+          "English prose rarely has long consecutive runs of identical letters, so RLE can enlarge it",
+          "RLE can only encode bitmap pixel colours and cannot process ASCII characters",
+          "Dictionary coding discards vowels while RLE keeps every vowel in Unicode",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Look at typical English sentences — how often does the same letter repeat consecutively `4+` times?",
+          "Contrast adjacent identical letters (needed by RLE) with repeated whole words like `'the'` (used by dictionary coding).",
+        ],
+        explanation:
+          "RLE only shrinks **consecutive adjacent runs** of identical characters; because normal English prose mostly alternates different letters, RLE creates many length-1 pairs and **increases** file size, whereas **dictionary coding** replaces repeated words/phrases losslessly.",
+      },
+      {
+        id: "data-media-compression-m5-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "lossless-lossy-compression",
+        question: "A `600 KiB` bitmap image is compressed with a lossy algorithm, reducing its file size by **`85%`**. What is the compressed file size?",
+        options: ["510 KiB", "150 KiB", "90 KiB", "85 KiB"],
+        answerIndex: 2,
+        hints: [
+          "An `85%` reduction removes `85%` of the size, leaving **`15%`** remaining.",
+          "Compute `15%` of `600 KiB` (`10% = 60` plus `5% = 30`).",
+        ],
+        explanation:
+          "Reducing by `85%` (`510 KiB` saved) leaves `100% − 85% = 15%` of `600 KiB`: `0.15 × 600 = 90 KiB`. `510 KiB` is the classic mistake of reporting the *amount removed* rather than the compressed file size!",
+      },
+    ],
+  },
+  {
+    id: "data-media-compression-m6",
+    title: "MCQ Paper 6",
+    questions: [
+      {
+        id: "data-media-compression-m6-q01",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "text-ascii-unicode",
+        question: "Approximately how many distinct characters can **32-bit Unicode** (`UTF-32`) represent?",
+        options: ["About 65,500", "About 32 million", "About 16.7 million", "About 4.3 billion"],
+        answerIndex: 3,
+        hints: ["Estimate {{2^32}} (recall {{2^10}} ≈ `1,000`, so {{2^30}} ≈ `1 billion`, multiplied by {{2^2 = 4}})."],
+        explanation:
+          "32-bit Unicode provides {{2^32 = 4294967296}} (approximately **`4.3 billion`**) character codes. `65,536` (~65,500) is `16`-bit Unicode, and `16.7 million` is `24`-bit ({{2^24}}).",
+      },
+      {
+        id: "data-media-compression-m6-q02",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "Moving from an `8`-bit character set (`256` characters) to a `16`-bit character set (`65,536` characters) doubles the file size, while multiplying the maximum number of available characters by:",
+        options: ["2", "256", "8", "16"],
+        answerIndex: 1,
+        hints: [
+          "Every `1` extra bit doubles the number of possible character codes.",
+          "Adding `8` bits multiplies capacity by {{2^8}} (`65,536 ÷ 256`).",
+        ],
+        explanation:
+          "Because capacity scales exponentially as {{2^n}}, adding `8` extra bits multiplies character capacity by {{2^8 = 256}} (`256 × 256 = 65,536`) while only doubling (`× 2`) the storage size! Choosing `2` or `8` confuses linear bit growth with exponential code-space growth.",
+      },
+      {
+        id: "data-media-compression-m6-q03",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "text-ascii-unicode",
+        question: "In 8-bit ASCII, the lowercase letter `'a'` has hexadecimal code `61`. What is the hexadecimal ASCII code for lowercase `'j'`?",
+        options: ["69", "70", "6A", "4A"],
+        answerIndex: 2,
+        hints: [
+          "`'j'` is `9` steps after `'a'`: `'a'=61, 'b'=62, ..., 'i'=69`.",
+          "Remember in hexadecimal the digit immediately after `9` is **`A`**, NOT `10`!",
+        ],
+        explanation:
+          "`'a'` is `61₁₆` (`97`), so `'j'` (`9` steps later, denary `106 = 6×16 + 10`) is **`6A₁₆`**. `70` falls into the decimal trap after `69`, `69` is `'i'`, and `4A` is uppercase `'J'` (`74`).",
+      },
+      {
+        id: "data-media-compression-m6-q04",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "text-ascii-unicode",
+        question: "A software engineer saves a `4,096`-character translated log file in fixed **16-bit Unicode**, including an explicit `2 KiB` file header. What is the total file size in **KiB**?",
+        options: ["10 KiB", "6 KiB", "8 KiB", "18 KiB"],
+        answerIndex: 0,
+        hints: [
+          "16-bit Unicode uses `2` bytes per character: `(4,096 × 2) ÷ 1,024 = 8 KiB` for the characters.",
+          "Remember to add the explicitly given `2 KiB` file header!",
+        ],
+        explanation:
+          "Character data = `(4,096 × 2 bytes) ÷ 1,024 = 8 KiB`. Adding the `2 KiB` header gives `8 + 2 = 10 KiB`. `8 KiB` forgot the header, `6 KiB` used `1`-byte ASCII (`4 + 2`), and `18 KiB` used `4`-byte UTF-32 (`16 + 2`).",
+      },
+      {
+        id: "data-media-compression-m6-q05",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "sound-representation",
+        question: "What happens when a digital voice recorder lowers its **sample rate** from `44,100 Hz` down to `8,000 Hz`?",
+        options: [
+          "File size increases dramatically while high-pitched details sound much sharper",
+          "Each sample uses fewer amplitude bits while the sampling interval stays fixed",
+          "File size shrinks, but rapid high-frequency sound changes are captured less accurately",
+          "The audio automatically converts from stereo to lossless FLAC compression",
+        ],
+        answerIndex: 2,
+        hints: ["Taking fewer samples per second creates larger time gaps between consecutive measurements."],
+        explanation:
+          "Lowering the **sample rate** records fewer samples per second, shrinking file size but widening time gaps so rapid/high-frequency wave changes are captured less faithfully. Reducing bits per sample would change *sample resolution*, not *sample rate*.",
+      },
+      {
+        id: "data-media-compression-m6-q06",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "When an ADC samples a continuous audio signal, an instantaneous wave height of `6.4` units falls between binary levels `6` (`0110`) and `7` (`0111`) and is stored as `0110`. What is this rounding discrepancy called?",
+        options: [
+          "Quantisation error",
+          "Pixelation",
+          "Perceptual masking",
+          "Dictionary indexing",
+        ],
+        answerIndex: 0,
+        hints: [
+          "Snapping a continuous amplitude to the nearest discrete binary step leaves a small rounding gap.",
+          "Think of the audio term associated with discrete amplitude levels (*quantisation*).",
+        ],
+        explanation:
+          "Rounding a true analogue amplitude to the nearest finite binary level introduces **quantisation error** (reduced by raising sample resolution). **Pixelation** applies to enlarged low-res bitmaps, **perceptual masking** to `MP3` compression, and **dictionary indexing** to lossless text coding.",
+      },
+      {
+        id: "data-media-compression-m6-q07",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "sound-representation",
+        question: "A **stereo** (`2`-channel) voice announcement is recorded at `24,576 Hz` with `8`-bit sample resolution for `15 seconds`. What is its exact uncompressed file size in **KiB**?",
+        options: ["360 KiB", "5,760 KiB", "1,440 KiB", "720 KiB"],
+        answerIndex: 3,
+        hints: [
+          "Cancel `24,576 ÷ 1,024 = 24` and `8 ÷ 8 = 1` byte per sample.",
+          "Remember to include `× 2` channels for **stereo**: `24 × 15 × 2`.",
+        ],
+        explanation:
+          "`KiB = (24576 × 8 × 15 × 2) ÷ (8 × 1024) = 24 × 1 × 15 × 2 = 720 KiB`. `360 KiB` forgot the `× 2` stereo multiplier, `5,760 KiB` forgot `÷ 8`, and `1,440 KiB` wrongly used `16`-bit resolution!",
+      },
+      {
+        id: "data-media-compression-m6-q08",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "sound-representation",
+        question: "A `16 MiB` flash memory chip stores identical uncompressed **mono** audio alerts sampled at `16,384 Hz` with `16`-bit resolution, each lasting `8 seconds`. How many complete alerts fit on the chip?",
+        options: ["32 alerts", "64 alerts", "128 alerts", "62 alerts"],
+        answerIndex: 1,
+        hints: [
+          "Find 1 alert's size in `KiB`: `(16384 × 16 × 8) ÷ (8 × 1024) = 16 × 16 = 256 KiB` (`4` alerts per `1 MiB`).",
+          "Multiply `4 alerts/MiB × 16 MiB`.",
+        ],
+        explanation:
+          "One alert takes `(16384 ÷ 1024) × (16 ÷ 8) × 8 = 16 × 2 × 8 = 256 KiB = 0.25 MiB` (`4` alerts per `MiB`). Thus `16 MiB` fits `16 × 4 = 64 alerts`. `32` wrongly assumed stereo, `128` used `8`-bit, and `62` divided `16,000` by `256` (SI trap)!",
+      },
+      {
+        id: "data-media-compression-m6-q09",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "bitmap-images",
+        question: "Why does a bitmap viewer fail to display an image properly if the **metadata** header is missing from the file?",
+        options: [
+          "It does not know the width, height, or colour depth needed to slice the raw bits into pixel rows",
+          "It cannot decrypt the password protecting the RGB pixels inside the uncompressed image",
+          "It cannot reconstruct the audio sample rate needed to play the bitmap on a monitor",
+          "It loses all the actual RGB colour bits because pixels are stored exclusively in metadata",
+        ],
+        answerIndex: 0,
+        hints: ["Uncompressed pixel data is just one continuous 1D bit stream — what header details reconstruct the 2D grid?"],
+        explanation:
+          "Without **metadata** giving the image's **width, height, colour depth**, and format, software cannot tell how many bits represent each pixel or where each row wraps. Pixel colours themselves live in the main image data, not in metadata.",
+      },
+      {
+        id: "data-media-compression-m6-q10",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "An e-ink display supports `300` distinct greyscale and highlight shades. What is the **minimum colour depth** in bits per pixel required?",
+        options: ["8 bits", "10 bits", "16 bits", "9 bits"],
+        answerIndex: 3,
+        hints: [
+          "Compare {{2^8 = 256}} against {{2^9 = 512}}.",
+          "Pick the smallest whole number `n` where {{2^n >= 300}}.",
+        ],
+        explanation:
+          "`8` bits only encode `2⁸ = 256` shades (`44` short of `300`), whereas **`9` bits** encode `2⁹ = 512` shades (`≥ 300`). `10` and `16` bits cover `300` shades too, but are not the *minimum* bit depth.",
+      },
+      {
+        id: "data-media-compression-m6-q11",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "bitmap-images",
+        question: "Calculate the exact uncompressed pixel data size in **MiB** of a `4096 × 2048` pixel digital artwork stored in `24`-bit True Colour.",
+        options: ["8 MiB", "16 MiB", "24 MiB", "192 MiB"],
+        answerIndex: 2,
+        hints: [
+          "Cancel powers of `1,024` first: `4,096 ÷ 1,024 = 4` and `2,048 ÷ 1,024 = 2`.",
+          "Convert `24` bits to `3` bytes per pixel (`24 ÷ 8`) and multiply `4 × 2 × 3`.",
+        ],
+        explanation:
+          "`MiB = (4096 ÷ 1024) × (2048 ÷ 1024) × (24 ÷ 8) = 4 × 2 × 3 = 24 MiB`. `192 MiB` forgot `÷ 8` from bits to bytes, `8 MiB` used `8`-bit, and `16 MiB` used `16`-bit!",
+      },
+      {
+        id: "data-media-compression-m6-q12",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "bitmap-images",
+        question: "An uncompressed bitmap is `1,024` pixels wide, uses a `256`-colour palette, and has a pixel data size of exactly `768 KiB`. What is the **height** of the image in pixels?",
+        options: ["96 pixels", "768 pixels", "384 pixels", "1,536 pixels"],
+        answerIndex: 1,
+        hints: [
+          "Convert `256` colours to colour depth: {{2^8 = 256}} → `8` bits = **`1` byte** per pixel.",
+          "Each horizontal row of `1,024` pixels occupies `1,024 bytes = 1 KiB`, so divide `768 KiB` by `1 KiB/row`!",
+        ],
+        explanation:
+          "`256` colours = `8 bits = 1 byte` per pixel. One row of `1,024` pixels uses `1,024 bytes = 1 KiB`, so `768 KiB` corresponds to exactly **`768` pixels** tall. `96` wrongly divided by `8` (confusing `8` bits with `8` bytes), and `384` assumed `2` bytes per pixel.",
+      },
+      {
+        id: "data-media-compression-m6-q13",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "iec-storage-units",
+        question: "Which list arranges binary data units in strictly **descending** order from largest to smallest?",
+        options: [
+          "EiB, PiB, TiB, GiB, MiB, KiB, Bit, Byte",
+          "PiB, EiB, TiB, GiB, MiB, KiB, Byte, Nibble",
+          "EiB, PiB, GiB, TiB, MiB, KiB, Byte, Bit",
+          "EiB, PiB, TiB, GiB, MiB, KiB, Byte, Nibble",
+        ],
+        answerIndex: 3,
+        hints: ["Walk backward down the IEC ladder (`EiB > PiB > TiB > GiB > MiB > KiB`), then check `Byte (8 bits) > Nibble (4 bits) > Bit (1 bit)`."],
+        explanation:
+          "Strictly descending IEC order is `EiB > PiB > TiB > GiB > MiB > KiB > Byte (8 bits) > Nibble (4 bits) > Bit (1 bit)`. The distractors swap `Bit/Byte`, `PiB/EiB`, or `GiB/TiB`.",
+      },
+      {
+        id: "data-media-compression-m6-q14",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "How many **MiB** are equal to `0.5 TiB` (half a tebibyte)?",
+        options: ["500,000 MiB", "512 MiB", "524,288 MiB", "1,048,576 MiB"],
+        answerIndex: 2,
+        hints: [
+          "Step down TWO IEC tiers: `0.5 TiB × 1,024 = 512 GiB`, then convert `GiB` to `MiB` using `× 1,024`.",
+          "Compute `512 × 1,024` (half of `1,048,576`).",
+        ],
+        explanation:
+          "`0.5 TiB = 512 GiB`, and `512 GiB × 1,024 = 524,288 MiB`. `512 MiB` stopped after only one tier (`512` is `GiB`, not `MiB`!), `500,000` used SI `1,000`, and `1,048,576` is a full `1 TiB`.",
+      },
+      {
+        id: "data-media-compression-m6-q15",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "iec-storage-units",
+        question: "Calculate the total uncompressed size in **MiB** of `16` identical photographs, each measuring `1024 × 768` pixels with `16`-bit colour depth.",
+        options: ["24 MiB", "12 MiB", "48 MiB", "192 MiB"],
+        answerIndex: 0,
+        hints: [
+          "Write `(16 × 1024 × 768 × 16) ÷ (8 × 1024 × 1024)` and cancel one `1024` and `16 ÷ 8 = 2`.",
+          "That leaves `(16 × 2 × 768) ÷ 1024 = (32 × 768) ÷ 1024`: use `1,024 = 32 × 32` to simplify `768 ÷ 32`!",
+        ],
+        explanation:
+          "One photo is `(1024 × 768 × 2 bytes) ÷ 1024² = 1,536 ÷ 1,024 = 1.5 MiB`, so `16` photos take `16 × 1.5 = 24 MiB`. `192 MiB` forgot `÷ 8`, `12 MiB` assumed `8`-bit, and `48 MiB` assumed `32`-bit!",
+      },
+      {
+        id: "data-media-compression-m6-q16",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "iec-storage-units",
+        question: "A data logger writes `3,145,728 bytes` of raw sensor readings per hour. How many **MiB** does it record in `5` hours?",
+        options: ["15.73 MiB", "15 MiB", "3 MiB", "15,360 MiB"],
+        answerIndex: 1,
+        hints: [
+          "Recall `1 MiB = 1,024 × 1,024 = 1,048,576 bytes`, so check `3,145,728 ÷ 1,048,576` (`3 MiB` per hour).",
+          "Multiply the hourly `MiB` rate by `5` hours.",
+        ],
+        explanation:
+          "`3,145,728 bytes ÷ 1,048,576 bytes/MiB = 3 MiB` per hour, so in `5` hours the logger writes `3 × 5 = 15 MiB`. `15.73 MiB` wrongly divided by `1,000,000` (SI `MB`), `3 MiB` forgot `× 5`, and `15,360` is in `KiB`!",
+      },
+      {
+        id: "data-media-compression-m6-q17",
+        kind: "mcq",
+        difficulty: "warmup",
+        guideRef: "lossless-lossy-compression",
+        question: "What approximate file-size reduction does **lossy** compression typically achieve compared with uncompressed raw media?",
+        options: [
+          "About 1% to 5% smaller than raw media",
+          "About 20% to 60% smaller than raw media",
+          "About 70% to 95% smaller than raw media",
+          "Exactly 100% smaller, leaving 0 bytes",
+        ],
+        answerIndex: 2,
+        hints: ["Contrast lossless's moderate `20%–60%` saving with lossy formats like `MP3` and `JPEG` that remove up to `90%` of raw data."],
+        explanation:
+          "Lossy compression typically shrinks raw audio, images, and video by **`~70% to 95%`** by discarding perceptually redundant data, compared with lossless compression's moderate `~20% to 60%` reduction.",
+      },
+      {
+        id: "data-media-compression-m6-q18",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "An `8 × 4` flag bitmap (`1` byte per pixel, `32` bytes raw) has horizontal striped rows:\n- Row 1: `R R R R R R R R`\n- Row 2: `R R R R R R R R`\n- Row 3: `W W W W W W W W`\n- Row 4: `B B B B B B B B`\nIf each row is encoded separately with RLE (`2` bytes per `(count, colour)` pair), how many **bytes are saved**?",
+        options: ["24 bytes", "8 bytes", "26 bytes", "28 bytes"],
+        answerIndex: 0,
+        hints: [
+          "Each uniform row encodes as `1` RLE pair (`8R`, `8R`, `8W`, `8B`) → `4` pairs × `2` bytes = `8` bytes compressed.",
+          "Subtract the compressed size (`8` bytes) from the `32`-byte raw image to find bytes **saved**!",
+        ],
+        explanation:
+          "Encoding each row separately produces `4` pairs (`8R, 8R, 8W, 8B`) × `2` bytes = `8` bytes compressed, so `32 − 8 = 24 bytes` are saved. `8 bytes` is the compressed size (not saving), `26` wrongly merged rows `1` and `2`, and `28` forgot `× 2` bytes per pair!",
+      },
+      {
+        id: "data-media-compression-m6-q19",
+        kind: "mcq",
+        difficulty: "core",
+        guideRef: "lossless-lossy-compression",
+        question: "A music streaming platform delivers tracks over congested mobile networks using **`AAC` / `MP3`** instead of lossless `FLAC`. What is the main operational advantage?",
+        options: [
+          "Lossy tracks restore every single original studio sample with zero distortion",
+          "Lossy tracks use Run-Length Encoding so silent notes expand into more bits",
+          "Lossy tracks double the file size so mobile networks allocate higher priority",
+          "Much smaller file sizes consume less bandwidth and prevent playback buffering",
+        ],
+        answerIndex: 3,
+        hints: [
+          "Compare the file size of lossy `MP3`/`AAC` with lossless `FLAC`.",
+          "Think about how file size impacts network bandwidth and smooth real-time streaming.",
+        ],
+        explanation:
+          "Lossy `MP3`/`AAC` tracks are dramatically smaller than lossless `FLAC`, consuming far **less network bandwidth** so audio downloads quickly and plays smoothly **without buffering** on mobile networks. Exact studio reconstruction belongs to lossless `FLAC`, not lossy `MP3`!",
+      },
+      {
+        id: "data-media-compression-m6-q20",
+        kind: "mcq",
+        difficulty: "challenge",
+        guideRef: "lossless-lossy-compression",
+        question: "A `48`-byte pixel row (`1` byte per pixel) contains `30` consecutive runs and is passed to a Run-Length Encoder that stores `2` bytes per `(count, colour)` pair. By how many bytes does the file size **change**?",
+        options: [
+          "Decreases by 18 bytes",
+          "Increases by 12 bytes",
+          "Decreases by 12 bytes",
+          "Increases by 30 bytes",
+        ],
+        answerIndex: 1,
+        hints: [
+          "Compute the RLE output size: `30 runs × 2 bytes/pair = 60 bytes`.",
+          "Compare `60` bytes against the `48`-byte raw row — did RLE shrink or *expand* the file?",
+        ],
+        explanation:
+          "With `30` runs at `2` bytes per pair, the RLE output takes `30 × 2 = 60 bytes`, which **increases** the `48`-byte raw row by `60 − 48 = 12 bytes`! Whenever runs outnumber half the byte length, naive RLE expands data instead of shrinking it (`Decreases by 12` got the sign backward, and `Decreases by 18` forgot `× 2` bytes per pair!).",
       },
     ],
   },
