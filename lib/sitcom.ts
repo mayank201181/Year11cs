@@ -18,7 +18,7 @@ export const SITCOM_EPISODES: SitcomEpisode[] = [
     "topicId": "number-systems",
     "topicShort": "Number Systems",
     "title": "Overflow At The Hawker Stall",
-    "logline": "Uncle Hock's vintage eight-bit hawker queue sign wraps from two hundred and fifty-five back to four, summoning Centi to rescue Dad from hexadecimal myths, shift disasters, and Two's Complement blunders.",
+    "logline": "Uncle Hock's vintage eight-bit hawker queue sign overflows past two hundred and fifty-five and wraps round to four, summoning Centi to rescue Dad from hexadecimal myths, shift disasters, and Two's Complement blunders.",
     "durationSec": 471,
     "src": "/videos/number-systems.mp4",
     "poster": "/videos/posters/number-systems.jpg"

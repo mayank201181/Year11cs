@@ -325,8 +325,8 @@ export const drills: Drill[] = [
           if (-posSum !== v && posSum !== 0) {
             traps.push({ spec: { type: "number", value: -posSum }, feedback: `Remember: the MSB weighs \`−128\` (not a minus sign!), so compute \`−128 + ${posSum} = ${v}\`.` });
           }
-          if (v - 1 >= -128) {
-            traps.push({ spec: { type: "number", value: v - 1 }, feedback: "If you inverted the bits, don't forget to **add `1`** to get the exact magnitude!" });
+          if (v + 1 <= 0) {
+            traps.push({ spec: { type: "number", value: v + 1 }, feedback: "If you inverted the bits, don't forget to **add `1`** to get the exact magnitude!" });
           }
           traps.push({ spec: { type: "number", value: 256 + v }, feedback: `\`${256 + v}\` is the unsigned value; in Two's Complement an MSB of \`1\` contributes \`−128\`.` });
         }

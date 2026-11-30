@@ -183,7 +183,7 @@ export const guide: TopicGuide = {
         problem:
           "A crash report prints a 16-bit memory value in binary as `1011010011100011`, while a second engineer writes it as `B4E3`. Without converting the whole 16-bit number into denary first, how did the second engineer read `B4E3` in under five seconds?",
         idea:
-          "Because {{16 = 2^4}}, **every 1 hexadecimal digit maps to exactly 4 binary bits (1 nibble)**! Split the 16 bits into four独立的 4-bit nibbles from right to left: `1011` (`8+2+1 = 11 = B`), `0100` (`4`), `1110` (`8+4+2 = 14 = E`), `0011` (`3`) → `B4E3`. You never need denary as a middleman between binary and hex!",
+          "Because {{16 = 2^4}}, **every 1 hexadecimal digit maps to exactly 4 binary bits (1 nibble)**! Split the 16 bits into four independent 4-bit nibbles from right to left: `1011` (`8+2+1 = 11 = B`), `0100` (`4`), `1110` (`8+4+2 = 14 = E`), `0011` (`3`) → `B4E3`. You never need denary as a middleman between binary and hex!",
       },
       body: [
         "### Why Computers Use Binary (and Why Humans Use Hexadecimal)",
@@ -213,7 +213,7 @@ export const guide: TopicGuide = {
         "- **HTML / CSS Colour Codes**: `#FF8800` uses 24 bits (`#RRGGBB`): `FF` (`255`) red, `88` (`136`) green, `00` (`0`) blue.",
         "- **MAC Addresses**: 48-bit hardware identifiers written as 6 pairs of hex digits, e.g. `00:1A:2B:3C:4D:5E`.",
         "- **IPv6 Addresses**: 128-bit network addresses written as eight 4-digit hex groups separated by colons, e.g. `2001:0db8:85a3:0000:0000:8a2e:0370:7334`.",
-        "- **Error Codes**: Compact codes like HTTP `404` or Windows stop code `0xC0000005` point engineers to exact memory/fault locations.",
+        "- **Error Codes**: Compact codes like the Windows error code `0xC0000005` point engineers to exact memory/fault locations.",
         "- **Memory Dumps & Machine Code / Assembly**: Developers inspect raw RAM/register contents in hex because 2 hex digits fit 1 byte cleanly (`4`× shorter and far less error-prone than raw binary). **Important:** computers do **not** store hexadecimal in hardware — hex is purely for human readability!",
       ].join("\n"),
       diagram: svgBasePlaceValues,

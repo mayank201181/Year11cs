@@ -5,10 +5,10 @@ export const extras: TopicExtras = {
     "Right now, as your eyes scan this sentence, the processor inside your device has already completed **over three billion Fetch–Decode–Execute cycles** — shuttling binary opcodes from RAM through registers smaller than a virus while trapping electrons inside floating silicon gates!",
   didYouKnow: [
     "In **1956**, IBM's `305 RAMAC` — the world's first commercial magnetic hard disk drive — weighed **over one metric ton**, used fifty `24-inch` spinning platters, had to be loaded onto cargo planes with a forklift, and stored just **`5 megabytes`** (less than one smartphone photo today)!",
-    "An SSD stores `0`s and `1`s using **quantum tunnelling**: electrons literally teleport across an insulating silicon-dioxide barrier thinner than `10` atoms wide onto a **floating gate**, where they can stay trapped without power for a decade.",
+    "An SSD stores `0`s and `1`s using **quantum tunnelling**: electrons literally teleport across an insulating silicon-dioxide barrier only a few nanometres thick onto a **floating gate**, where they can stay trapped without power for a decade.",
     "Why is it spelled **Blu-ray** without an `'e'`? Because ordinary words like *'Blue-ray'* couldn't easily be registered as a global trademark — even though the physics comes straight from its **`405 nm` blue-violet laser**!",
     "Your network card's **48-bit MAC address** reveals who made your device: look up the first three hex pairs (`OUI`) of any phone or laptop on your home Wi-Fi and you can spot Apple, Intel, Samsung, or Raspberry Pi hardware instantly.",
-    "The Apollo 11 Guidance Computer that landed astronauts on the Moon in 1969 ran at just **`2.048 MHz`** with **`2 KiB` of erasable RAM** and **`36 KiB` of hand-woven copper-wire ROM** ('core rope memory') — roughly a million times slower than the chip in your pocket!",
+    "The Apollo 11 Guidance Computer that landed astronauts on the Moon in 1969 ran at just **`2.048 MHz`** with **`2,048` words (about `4 KiB`) of erasable RAM** and **`36,864` words (about `72 KiB`) of hand-woven copper-wire ROM** ('core rope memory') — roughly a million times slower than the chip in your pocket!",
   ],
   activities: [
     {

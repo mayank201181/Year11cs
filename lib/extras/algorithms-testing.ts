@@ -51,7 +51,7 @@ export const extras: TopicExtras = {
     {
       title: "Playing-Card Bubble Sort Race",
       emoji: "🃏",
-      materials: ["8 playing cards (Ace = 1 up to 10)", "1 sticky note labelled 'TEMP'", "A stopwatch"],
+      materials: ["6 playing cards (Ace = 1 up to 10)", "1 sticky note labelled 'TEMP'", "A stopwatch"],
       steps: [
         "Shuffle 6 playing cards face-up in a row on your desk.",
         "Act as the CPU: only ever touch **two adjacent cards** `(Index, Index + 1)` at a time!",

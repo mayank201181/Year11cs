@@ -690,7 +690,7 @@ export const guide: TopicGuide = {
         emoji: "📚",
         title: "ISBN-13 Book Barcodes (Check Digit Validation)",
         detail:
-          "Every book's 13th ISBN digit is computed from the first 12 digits using alternating weights of 1 and 3 modulo 10. If a cashier mistypes a digit or swaps two adjacent digits, the check digit fails immediately.",
+          "Every book's 13th ISBN digit is computed from the first 12 digits using alternating weights of 1 and 3 modulo 10. If a cashier mistypes a digit or swaps most pairs of adjacent digits, the check digit fails immediately.",
       },
       {
         emoji: "🔐",

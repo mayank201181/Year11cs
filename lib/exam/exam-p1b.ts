@@ -110,7 +110,7 @@ export const paper: ExamPaper = {
       difficulty: "core",
       question: "Explain how **increasing the sample rate** and **increasing the sample resolution** affect both the **quality** and the **file size** of a digital sound recording. [3 marks]",
       marks: 3,
-      modelAnswer: "Increasing the sample rate records more amplitude samples per second, so the digital waveform matches the original analogue sound more closely with less quantisation/stepping distortion. Increasing the sample resolution uses more bits per sample, giving a wider dynamic range and finer amplitude precision. Both increases produce a larger audio file size because more total bits are stored per second.",
+      modelAnswer: "Increasing the sample rate records more amplitude samples per second, so the digital waveform matches the original analogue sound more closely. Increasing the sample resolution uses more bits per sample, giving a wider dynamic range and finer amplitude precision. Both increases produce a larger audio file size because more total bits are stored per second.",
       markScheme: [
         { point: "Higher sample rate takes more samples per second, matching the original analogue wave more accurately", keywords: ["samples per second", "more samples", "closer to original", "more accurate"] },
         { point: "Higher sample resolution uses more bits per sample, giving wider dynamic range / finer amplitude levels / less quantisation error", keywords: ["bits per sample", "more bits", "dynamic range", "quantisation", "amplitude"] },

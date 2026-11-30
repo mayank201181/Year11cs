@@ -526,7 +526,7 @@ export const guide: TopicGuide = {
         "2. **Electrical components** (sensors, microprocessors, power supply, control circuitry).\n" +
         "3. **Programmable** (controlled by a stored/modifiable program to execute tasks).\n\n" +
         "*(Exam Trap: A pure software chatbot or spam filter is **NOT** a physical robot because it lacks a mechanical structure!)*\n\n" +
-        "- **Independent (autonomous) robots** operate completely without direct human control (e.g. autonomous warehouserover or Mars rover adapting via sensors/AI).\n" +
+        "- **Independent (autonomous) robots** operate completely without direct human control (e.g. autonomous warehouse robot or Mars rover adapting via sensors/AI).\n" +
         "- **Dependent robots** have a human directly interfacing with or guiding them (e.g. a surgeon operating a precision robotic surgical arm, or a cobot assisting a human worker on an assembly line).\n\n" +
         "### Artificial Intelligence (AI): Expert Systems vs Machine Learning\n\n" +
         "**AI** is the simulation of intelligent human behaviour (reasoning, learning, problem-solving, pattern recognition) by a computer:\n" +

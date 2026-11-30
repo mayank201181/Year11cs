@@ -50,10 +50,10 @@ export const extras: TopicExtras = {
     "How did Karlheinz Brandenburg's team shrink Suzanne Vega's solo vocal track 'Tom's Diner' to one-twelfth of its CD size without listeners noticing — inventing `MP3` and changing music history forever?",
   didYouKnow: [
     "Why lowercase `'a'` (`97` = `01100001₂`) is `32` above uppercase `'A'` (`65` = `01000001₂`): in 1963 the ASCII committee deliberately placed them `32` (`2⁵`) apart so vintage teletypes could toggle case by flipping **a single bit** instead of running subtraction circuitry!",
-    "The first `176 × 144` emoji set was created in 1999 by **Shigetaka Kurita** for Japanese mobile carrier NTT DoCoMo using tiny `12 × 12` `1`-bit monochrome bitmaps (`18` bytes per emoji!) — before being unified into **Unicode 6.0** in 2010.",
+    "The first widely used set of `176` emoji was created in 1999 by **Shigetaka Kurita** for Japanese mobile carrier NTT DoCoMo using tiny `12 × 12` `1`-bit monochrome bitmaps (`18` bytes per emoji!) — before being unified into **Unicode 6.0** in 2010.",
     "In 1998 the **International Electrotechnical Commission (IEC)** introduced `KiB`, `MiB`, `GiB`, and `TiB` specifically to end the chaos between memory chip engineers (`1024`) and hard-drive marketers (`1000`).",
     "`PNG` (*Portable Network Graphics*) was invented in 1995 as a patent-free **lossless** replacement for `GIF`, removing `GIF`'s `8`-bit (`256`-colour) ceiling to support full `24`-bit RGB plus an `8`-bit transparency channel (`32` bits/pixel).",
-    "Human eyes have roughly **twice as many brightness-sensing rod cells** and far sharper sensitivity to brightness (*luminance*) than to subtle colour tint shifts (*chrominance*) — which is how lossy `JPEG` throws away half to three-quarters of colour resolution before you notice a thing!",
+    "Human eyes have roughly **twenty times as many brightness-sensing rod cells as colour-sensing cone cells** and far sharper sensitivity to brightness (*luminance*) than to subtle colour tint shifts (*chrominance*) — which is how lossy `JPEG` throws away half to three-quarters of colour resolution before you notice a thing!",
   ],
   activities: [
     {

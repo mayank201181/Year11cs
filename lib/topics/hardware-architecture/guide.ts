@@ -172,7 +172,7 @@ CIE 0478 expects you to choose the **exact named sensor** (never write *"water s
         {
           title: "Choosing Sensors & Explaining Monitoring vs Control",
           problem:
-            "A farmer builds an automated irrigation system that waters crops whenever soil dryness drops below `30%`, and a weather station that records hourly air water-vapour levels to a spreadsheet. Name the exact CIE sensor for each, and identify which is **monitoring** and which is **control**.",
+            "A farmer builds an automated irrigation system that waters crops whenever soil moisture drops below `30%`, and a weather station that records hourly air water-vapour levels to a spreadsheet. Name the exact CIE sensor for each, and identify which is **monitoring** and which is **control**.",
           steps: [
             "Soil water content is measured by a **moisture sensor** (never write 'water sensor'). Because the microprocessor signals a **pump/valve actuator** to add water — changing soil moisture for the next reading — irrigation is a **control system**.",
             "Water vapour in the air is measured by a **humidity sensor**. Because the weather station only logs data without changing the weather, it is a **monitoring system**.",

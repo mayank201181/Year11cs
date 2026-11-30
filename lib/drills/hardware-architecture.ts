@@ -293,7 +293,7 @@ export const drills: Drill[] = [
 
       if (tier === 1) {
         const sc = rng.pick(scenarios);
-        const reading = rng.int(10, 200);
+        const reading = rng.int(sc.minVal, sc.maxVal);
         return {
           prompt:
             `At this facility (**${sc.place}**, current reading \`${reading} ${sc.unit}\`), which official CIE 0478 sensor measures the **${sc.qty}**? Give the exact sensor type (e.g. \`moisture\`, \`humidity\`, \`pH\`, \`flow\`, \`level\`, \`gas\`, \`light\`, \`pressure\`).`,

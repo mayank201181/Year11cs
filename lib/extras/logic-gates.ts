@@ -134,7 +134,7 @@ export const extras: TopicExtras = {
     },
   ],
   history: {
-    title: "From George Boole's Lincoln Classroom (1854) to Claude Shannon's MIT Thesis (1937)",
+    title: "From George Boole's Cork Lecture Room (1854) to Claude Shannon's MIT Thesis (1937)",
     story:
       "In **1854**, largely self-taught English mathematician **George Boole** published *An Investigation of the Laws of Thought*, showing that human logical reasoning (`AND`, `OR`, `NOT`) obeyed clean algebraic equations on `1` (All / True) and `0` (Nothing / False). For **83 years**, Boolean algebra remained pure philosophy — until 21-year-old MIT master's student **Claude Shannon** noticed in **1937** that Bell Labs' electromechanical telephone relays (switches either closed = `1` or open = `0`) obeyed Boole's exact laws! Shannon proved that any logical deduction or binary addition could be wired directly out of switching circuits, igniting the entire digital computer revolution.",
   },

@@ -280,10 +280,10 @@ export const guide: TopicGuide = {
           problem:
             "State BOTH the direction and the method of transmission best suited for: (a) an internal `32`-bit data bus connecting the CPU and RAM on a motherboard, and (b) a `50 km` undersea fibre-optic link carrying live video calls.",
           steps: [
-            "For (a): Data is both read from RAM and written to RAM simultaneously/bi-directionally over millimetres on a PCB where `32` tracks are etched side-by-side without significant skew → **Full-duplex** (or bidirectional) **parallel** transmission.",
+            "For (a): Data is read from RAM and written to RAM in both directions, though never at the same instant, over millimetres on a PCB where `32` tracks are etched side-by-side without significant skew → **Half-duplex** (bidirectional) **parallel** transmission.",
             "For (b): Video calls send and receive audio/video at the exact same time (**Full-duplex**), and over `50 km` parallel wires would suffer severe data skew and cable cost → **Serial** transmission.",
           ],
-          answer: "(a) **Parallel** (bidirectional, taking turns between reads and writes); (b) **Full-duplex serial**.",
+          answer: "(a) **Half-duplex parallel** (bidirectional, taking turns between reads and writes); (b) **Full-duplex serial**.",
           yourTurn: {
             question:
               "Two security guards communicate using walkie-talkies where one guard must hold 'Push-to-Talk' and say 'Over' before the other can reply. Which direction mode of data transmission is this (`Simplex`, `Half-duplex`, or `Full-duplex`)?",
@@ -427,7 +427,7 @@ export const guide: TopicGuide = {
         {
           title: "Finding the Corrupted Bit in a Parity Block",
           problem:
-            "Four bytes + an Odd-Parity Byte are received (columns numbered Bit 1 to Bit 4 from left to right):\n" +
+            "Three bytes + an Odd-Parity Byte are received (columns numbered Bit 1 to Bit 4 from left to right):\n" +
             "- Byte 1: `1 0 0 0` (ones = 1, odd ✓)\n" +
             "- Byte 2: `1 1 0 0` (ones = 2, EVEN ✗)\n" +
             "- Byte 3: `0 1 1 1` (ones = 3, odd ✓)\n" +

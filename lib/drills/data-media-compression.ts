@@ -385,7 +385,7 @@ export const drills: Drill[] = [
             ? [{ spec: { type: "text", accept: [`${n1 + n3}${c1} ${n2}${c2}`, `${n1 + n3}${c1}${n2}${c2}`] }, feedback: "Never combine separated runs — keep the three consecutive runs in order!" }]
             : [];
         return {
-          prompt: `Encode the string \`${raw}\` using Run-Length Encoding in the format \`${n1}${c1} ${n2}${c2} ${n3}${c3}\`.`,
+          prompt: `Encode the string \`${raw}\` using Run-Length Encoding, writing each run as its count followed by the character, with a space between runs (for example \`2A 5C\`).`,
           answer: { type: "text", accept: [encoded, compact], display: encoded },
           hint: "Count each consecutive run of identical characters from left to right without merging separated runs.",
           traps,

@@ -550,7 +550,7 @@ export const drills: Drill[] = [
         };
       }
       // tier 3: ORDER BY ASC / DESC first row output
-      const distinctRows = rows.map((r, idx) => ({ ...r, pts: r.pts + idx * 17 }));
+      const distinctRows = rows.map((r, idx) => ({ ...r, pts: r.pts + idx * 40 }));
       const tableMd3 =
         `| ID | Name | Club | Points | Paid |\n|---|---|---|---|---|\n` +
         distinctRows.map((r) => `| ${r.id} | ${r.name} | ${r.club} | ${r.pts} | ${r.paid ? "TRUE" : "FALSE"} |`).join("\n");

@@ -155,7 +155,7 @@ export const paper: ExamPaper = {
         "How many characters can 7-bit or 8-bit ASCII represent?",
         "What happens when a message includes Chinese, Arabic, Tamil, and emojis together?",
       ],
-      explanation: "Standard ASCII (7-bit = 128 characters) and Extended ASCII (8-bit = 256 characters) only cover English and basic Western symbols. Unicode uses 16 or 32 bits per character (UTF-8/UTF-16/UTF-32), providing code points for virtually all world languages and emojis, at the cost of more bits per character.",
+      explanation: "Standard ASCII (7-bit = 128 characters) and Extended ASCII (8-bit = 256 characters) only cover English and basic Western symbols. Unicode uses up to 32 bits per character (UTF-8/UTF-16/UTF-32 encodings), providing code points for virtually all world languages and emojis, at the cost of more bits per character.",
     },
     {
       id: "exam-p1a-q08",
@@ -186,7 +186,7 @@ export const paper: ExamPaper = {
       topicId: "data-media-compression",
       guideRef: "lossless-lossy-compression",
       difficulty: "core",
-      question: "Vanishree wants to email a Python source-code file (`game.py`) to her teacher in compressed form. Why **must** she use **lossless** compression (such as ZIP) rather than **lossy** compression?",
+      question: "Priya wants to email a Python source-code file (`game.py`) to her teacher in compressed form. Why **must** she use **lossless** compression (such as ZIP) rather than **lossy** compression?",
       options: [
         "Lossy compression can only compress files smaller than 1 KiB",
         "Lossy compression permanently discards bits, which would corrupt syntax/characters so the Python code would fail to run",

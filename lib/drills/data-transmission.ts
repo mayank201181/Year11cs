@@ -175,7 +175,7 @@ export const drills: Drill[] = [
       if (tier === 2) {
         const wires = rng.pick([8, 16, 32] as const);
         const parMHz = rng.pick([50, 100, 125, 200, 250] as const);
-        const mult = rng.pick([2, 4, 5, 8] as const);
+        const mult = rng.pick([2, 4, 5, 6] as const);
         const serMHz = parMHz * mult;
         const parRate = wires * parMHz;
         const serRate = serMHz;
