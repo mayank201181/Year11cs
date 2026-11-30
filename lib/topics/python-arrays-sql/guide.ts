@@ -221,7 +221,7 @@ export const guide: TopicGuide = {
         "- **Local vs Global Variables:**",
         "  - **Local variables** are declared inside a subroutine: they exist only while that subroutine executes, cannot be accidentally overwritten by other modules, make subroutines self-contained/reusable, and free memory upon exit.",
         "  - **Global variables** are declared in the main program scope: visible everywhere, which makes debugging harder if many subroutines mutate them unexpectedly.",
-        "- **Standard CIE Library Routines:** `DIV(a, b)`, `MOD(a, b)`, `ROUND(x, places)` (rounds `x` to `places` decimal places, e.g. `ROUND(3.146, 2) = 3.15`), and `RANDOM()` (returns a random real number between `0` and `1` inclusive, or `ROUND(RANDOM() * 5, 0) + 1` for a dice roll).",
+        "- **Standard CIE Library Routines:** `DIV(a, b)`, `MOD(a, b)`, `ROUND(x, places)` (rounds `x` to `places` decimal places, e.g. `ROUND(3.146, 2) = 3.15`), and `RANDOM()` (returns a random real number between `0` and `1` inclusive, or `ROUND(RANDOM() * 5, 0) + 1` for a dice roll from `1` to `6`, though not equally likely).",
       ].join("\n"),
       diagram:
         '<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1-indexed CIE SUBSTRING versus 0-indexed Python string slicing on COMPUTER">' +
@@ -353,10 +353,10 @@ export const guide: TopicGuide = {
         '<line x1="302" y1="22" x2="302" y2="228" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>' +
         '<text x="426" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">CIE File Lifecycle</text>' +
         '<rect x="326" y="52" width="200" height="36" rx="7" fill="#dbeafe" stroke="#2563eb"/>' +
-        '<text x="426" y="74" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#1e3a8a">OPENFILE "log.txt" FOR READ</text>' +
+        '<text x="426" y="74" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#1e3a8a">OPENFILE "log.txt" FOR WRITE</text>' +
         '<line x1="426" y1="88" x2="426" y2="112" stroke="#334155" stroke-width="1.6"/>' +
         '<rect x="326" y="112" width="200" height="36" rx="7" fill="#fef3c7" stroke="#d97706"/>' +
-        '<text x="426" y="134" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#92400e">READFILE / WRITEFILE</text>' +
+        '<text x="426" y="134" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#92400e">WRITEFILE "log.txt", Line</text>' +
         '<line x1="426" y1="148" x2="426" y2="172" stroke="#334155" stroke-width="1.6"/>' +
         '<rect x="326" y="172" width="200" height="36" rx="7" fill="#dcfce7" stroke="#16a34a"/>' +
         '<text x="426" y="194" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#065f46">CLOSEFILE "log.txt"</text>' +
