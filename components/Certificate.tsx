@@ -355,9 +355,9 @@ export interface CertificateProps {
 export function Certificate({ kind, topic, summaries }: CertificateProps) {
   const { data, activeProfile } = useStore();
   const nameId = useId();
-  const [name, setName] = useState(() => activeProfile?.name ?? "Vanishree");
+  const [name, setName] = useState(() => activeProfile?.name ?? "");
   const [date] = useState(() => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
-  const printedName = name.trim() || activeProfile?.name || "Vanishree";
+  const printedName = name.trim() || activeProfile?.name || "IGCSE student";
 
   const rows: Row[] = useMemo(
     () =>
@@ -379,7 +379,7 @@ export function Certificate({ kind, topic, summaries }: CertificateProps) {
         <label htmlFor={nameId} className="mb-1 block text-sm font-bold text-ink-2">
           Name on the certificate
         </label>
-        <input id={nameId} className="input" value={name} maxLength={40} autoComplete="name" placeholder={activeProfile?.name ?? "Vanishree"} onChange={(e) => setName(e.target.value)} />
+        <input id={nameId} className="input" value={name} maxLength={40} autoComplete="name" placeholder={activeProfile?.name ?? "Your name"} onChange={(e) => setName(e.target.value)} />
       </div>
       <PrintButton label="Print certificate" className="btn-primary" />
     </div>

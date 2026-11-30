@@ -546,7 +546,7 @@ export function TopicView({
   const scrollToTabs = useCallback(() => {
     const el = anchorRef.current;
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    const y = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET - (window.matchMedia("(min-width: 640px)").matches ? 0 : 24); // +24px greeting row under 640px
     if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y) });
   }, []);
 
@@ -662,7 +662,7 @@ export function TopicView({
       </header>
 
       <div ref={anchorRef} aria-hidden />
-      <div className="no-print sticky top-[57px] z-20 -mx-4 mt-4 border-b border-line bg-bg/95 px-4 backdrop-blur">
+      <div className="no-print sticky top-[81px] z-20 sm:top-[57px] -mx-4 mt-4 border-b border-line bg-bg/95 px-4 backdrop-blur">
         <div ref={tabListRef} role="tablist" aria-label="Topic sections" className="relative -mb-px flex flex-wrap gap-1">
           {TABS.map((t, i) => {
             const active = t.id === tab;

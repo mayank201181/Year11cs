@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
+import { ChangeNameLink, VisitorGreeting, useVisitorName } from "./NameGate";
 import { rankFor } from "@/lib/learning";
 import { addDaysISO, todayISO } from "@/lib/dates";
 
@@ -37,6 +38,8 @@ function active(path: string, href: string) {
 export function SiteHeader() {
   const { data, activeProfile, mode, account, accountsAvailable, switchProfile, logout, leaveGuest } = useStore();
   const path = usePathname() ?? "/";
+  const visitorName = useVisitorName();
+  const shownName = activeProfile?.name ?? visitorName ?? "Learner";
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
   const menuRef = useRef<HTMLDivElement>(null);
@@ -62,6 +65,10 @@ export function SiteHeader() {
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
+      <div className="mx-auto flex h-6 max-w-5xl items-end gap-2 px-4 sm:hidden">
+        <VisitorGreeting name={activeProfile?.name} changeable={mode === "guest"} className="text-xs text-ink-2" />
+        {mode === "guest" ? <ChangeNameLink /> : null}
+      </div>
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-black tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-lg text-white" aria-hidden>
@@ -69,6 +76,7 @@ export function SiteHeader() {
           </span>
           <span className="hidden sm:inline">IGCSE CS 0478</span>
         </Link>
+        <VisitorGreeting name={activeProfile?.name} changeable={mode === "guest"} className="hidden text-sm text-ink-2 sm:inline-block sm:max-w-[9rem] lg:max-w-[7rem]" />
 
         <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="Main">
           {DESKTOP_NAV.map((n) => (
@@ -78,7 +86,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <Link href="/cram" className="chip border-bad/30 bg-bad-soft text-bad text-sm lg:hidden" title="Custom CIE 0478 Exam Cram Sheet">
             🚨 <span className="hidden sm:inline">Cram</span>
           </Link>
@@ -107,13 +115,12 @@ export function SiteHeader() {
               onClick={() => setOpenAt(open ? null : path)}
               aria-expanded={open}
               aria-haspopup="menu"
-              aria-label={`${activeProfile?.name ?? "Vanishree"} menu`}
+              aria-label={`${shownName} menu`}
               className="flex h-10 items-center gap-1 rounded-xl px-2 hover:bg-surface-2"
             >
               <span className="text-2xl" aria-hidden>
                 {activeProfile?.avatar ?? "💻"}
               </span>
-              <span className="hidden max-w-[8rem] truncate text-sm font-bold sm:inline">{activeProfile?.name ?? "Vanishree"}</span>
             </button>
 
             {open ? (
@@ -158,9 +165,17 @@ export function SiteHeader() {
                       🚪 Sign out
                     </button>
                   </>
-                ) : accountsAvailable ? (
+                ) : null}
+                {mode === "guest" ? (
                   <>
                     <hr className="my-1 border-line" />
+                    <div onClick={() => setOpenAt(null)}>
+                      <ChangeNameLink className="block w-full rounded-lg px-3 py-2 text-left hover:bg-surface-2">✏️ Change name ({shownName})</ChangeNameLink>
+                    </div>
+                  </>
+                ) : null}
+                {mode !== "cloud" && accountsAvailable ? (
+                  <>
                     <button role="menuitem" type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-surface-2" onClick={leaveGuest}>
                       ☁️ Sign in / create account
                     </button>

@@ -189,7 +189,7 @@ export function CramSheet({
                 {subjectLabel} — Custom Exam Cram Sheet
               </h1>
               <p className="mt-1 text-sm text-ink-2">
-                Have a school test on Paper 1, Paper 2, or just 2–4 units? Tick <strong>only the topics in your test</strong> below — your custom CIE 0478 cram sheet updates instantly and saves on this device for Vanishree!
+                Have a school test on Paper 1, Paper 2, or just 2–4 units? Tick <strong>only the topics in your test</strong> below — your custom CIE 0478 cram sheet updates instantly and saves on this device for you!
               </p>
             </div>
             <button

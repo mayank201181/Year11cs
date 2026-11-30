@@ -9,7 +9,7 @@ const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: 
 
 export const metadata: Metadata = {
   title: { default: "Year 11 IGCSE Computer Science (0478)", template: "%s · Year 11 IGCSE CS (0478)" },
-  description: "Vanishree's Cambridge IGCSE Computer Science (0478) hub — AoPS discovery lessons, CIE mark-scheme traps, interactive hardware/logic/SQL labs, skill drills, mock papers and narrated sitcoms.",
+  description: "Cambridge IGCSE Computer Science (0478) hub — AoPS discovery lessons, CIE mark-scheme traps, interactive hardware/logic/SQL labs, skill drills, mock papers and narrated sitcoms.",
   applicationName: "IGCSE CS 0478",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "IGCSE CS 0478" },
   formatDetection: { telephone: false },
