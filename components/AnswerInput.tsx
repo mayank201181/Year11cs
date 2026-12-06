@@ -12,7 +12,7 @@ const KEYS_BY_TYPE: Record<AnswerSpec["type"], string[]> = {
   list: [",", "−", "/", "(", ")"],
   ratio: [":", "/", "."],
   expression: ["x", "y", "n", "^", "(", ")", "−", "/", "√", "π"],
-  text: ["<", ">", "≤", "≥", "−", "x"],
+  text: [],
 };
 
 const PLACEHOLDER: Record<AnswerSpec["type"], string> = {
@@ -36,6 +36,7 @@ export function AnswerInput({
   type,
   disabled,
   autoFocus,
+  showMathKeys,
   label = "Your answer",
 }: {
   value: string;
@@ -44,11 +45,12 @@ export function AnswerInput({
   type: AnswerSpec["type"];
   disabled?: boolean;
   autoFocus?: boolean;
+  showMathKeys?: boolean;
   label?: string;
 }) {
   const id = useId();
   const ref = useRef<HTMLInputElement>(null);
-  const keys = KEYS_BY_TYPE[type] ?? [];
+  const keys = type === "text" && showMathKeys ? ["<", ">", "≤", "≥", "−"] : (KEYS_BY_TYPE[type] ?? []);
   const showPreview = value.trim().length > 0 && /[/^√π*×]|sqrt|\d\s+\d+\//.test(value);
 
   function insert(key: string) {
