@@ -1,0 +1,542 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Ninth Bit",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 61.335,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 8.557,
+     "cap": "Room C3, Singapore. Four weeks before CIE 0478 Paper 1 — strictly no calculators.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 8.897,
+     "end": 17.025,
+     "cap": "**Priya:** Mr Teo, the hawker queue machine is haunted! Ticket **200** plus sixty people flashed **4** instead of **260**!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 17.365,
+     "end": 28.8,
+     "cap": "**Mr Teo:** Not haunted — an **8-bit overflow error**. Just like your mock claiming hex saves RAM and **10000101** equals minus five.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "priya2",
+     "start": 29.14,
+     "end": 35.113,
+     "cap": "**Priya:** Without a calculator, how do I survive binary, denary, hex, shifts, and negative binary?",
+     "who": "priya"
+    },
+    {
+     "id": "bit1",
+     "start": 35.453,
+     "end": 43.133,
+     "cap": "**Bit:** Enter **Bit**! I flip zeros and ones, pack nibbles into hex, slide registers, and wield minus 128.",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 43.473,
+     "end": 49.895,
+     "cap": "**Gate:** I am **Gate**. Every photo, song, and message runs on billions of transistor switches — **ON (1)** or **OFF (0)**.",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 50.235,
+     "end": 56.059,
+     "cap": "**Trace:** And I am **Trace** — catching missing carries, dropped zeros, and exam traps before Cambridge does.",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 56.399,
+     "end": 59.535,
+     "cap": "**STACK OVERFLOWED** — Episode 1: The Ninth Bit.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "bases",
+   "title": "Binary, denary & place values",
+   "short": "Binary & Denary",
+   "card": true,
+   "start": 61.335,
+   "end": 158.512,
+   "lines": [
+    {
+     "id": "trans",
+     "start": 63.135,
+     "end": 77.94,
+     "cap": "**Gate:** A CPU holds billions of **transistors** — electronic switches with two physical states: high voltage **ON (1)** and low voltage **OFF (0)**. Everyday **denary** is base 10; **unsigned binary** is base 2 for non-negative whole numbers.",
+     "who": "gate"
+    },
+    {
+     "id": "weights",
+     "start": 78.28,
+     "end": 92.573,
+     "cap": "**Bit:** Meet an **8-bit byte**! Place values double from the right: **128, 64, 32, 16, 8, 4, 2, 1**. Leftmost is the **MSB** (most significant bit); rightmost is the **LSB** (least significant bit).",
+     "who": "bit"
+    },
+    {
+     "id": "range",
+     "start": 92.913,
+     "end": 105.671,
+     "cap": "**Trace:** Watch the count trap! Eight unsigned bits hold **0 to 255** — **256 distinct values** (2⁸), max value **255**. Sixteen bits hold **0 to 65,535** (65,536 values).",
+     "who": "trace"
+    },
+    {
+     "id": "greedy1",
+     "start": 106.011,
+     "end": 118.875,
+     "cap": "**Priya:** Convert denary **173** by **greedy subtraction**: fits **128** (1, rem 45); skips **64** (0); fits **32** (1, rem 13); skips **16** (0).",
+     "who": "priya"
+    },
+    {
+     "id": "greedy2",
+     "start": 119.215,
+     "end": 132.548,
+     "cap": "**Bit:** Lower nibble: 13 fits **8** (1, rem 5); fits **4** (1, rem 1); skips **2** (0); fits **1** (1). Result: **10101101** — check **128 + 32 + 8 + 4 + 1 = 173**!",
+     "who": "bit"
+    },
+    {
+     "id": "b2d",
+     "start": 132.888,
+     "end": 146.925,
+     "cap": "**Mr Teo:** Binary to denary is instant: sum active column weights. For **11010110**, add **128 + 64 + 16 + 4 + 2 = 214**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "parity",
+     "start": 147.265,
+     "end": 157.612,
+     "cap": "**Trace:** **Parity sanity check**: an unsigned binary integer is **odd** only when its rightmost **LSB** is **1**. Here LSB is **0**, confirming **214** is even!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "hex",
+   "title": "Hexadecimal & the nibble bridge",
+   "short": "Hexadecimal",
+   "card": true,
+   "start": 158.512,
+   "end": 270.941,
+   "lines": [
+    {
+     "id": "why",
+     "start": 160.312,
+     "end": 173.475,
+     "cap": "**Mr Teo:** Raw binary invites human typos. Programmers display binary in **hexadecimal** (base 16): **1 hex digit = 4 bits** (**1 nibble**), and **2 hex digits = 1 byte**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "letters",
+     "start": 173.815,
+     "end": 188.193,
+     "cap": "**Priya:** Hex uses **0–9** plus **A–F** for **10–15**. Hook: **All Boys Can Do Exam Finals** — **A=10, B=11, C=12, D=13, E=14, F=15**. Never write A equals 11!",
+     "who": "priya"
+    },
+    {
+     "id": "crash",
+     "start": 188.533,
+     "end": 205.813,
+     "cap": "**Bit:** Since **16 = 2⁴**, skip denary! Split 16-bit dump **1011 0100 1110 0011** into four **8, 4, 2, 1** nibbles: **11 (B)**, **4**, **14 (E)**, **3** → **B4E3** in five seconds!",
+     "who": "bit"
+    },
+    {
+     "id": "byte173",
+     "start": 206.153,
+     "end": 221.151,
+     "cap": "**Bit:** Split byte **10101101** (173): upper nibble **1010 = 10 → A**; lower **1101 = 13 → D** → **AD**! Base-16 check: **10 × 16 + 13 = 173**.",
+     "who": "bit"
+    },
+    {
+     "id": "padzero",
+     "start": 221.491,
+     "end": 237.064,
+     "cap": "**Trace:** Never drop **leading zeros**! Hex **3F** expands to **0011 1111** (never **111111**), **52** is **01010010**, and 16-bit **16AF** equals **5,807**.",
+     "who": "trace"
+    },
+    {
+     "id": "uses",
+     "start": 237.404,
+     "end": 253.639,
+     "cap": "**Mr Teo:** Five CIE 0478 uses: **HTML/CSS colours** (**#FF8800** = 255 red, 136 green, 0 blue), 48-bit **MAC addresses**, 128-bit **IPv6**, **error codes** (**0xC0000005**), and **memory dumps**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "myth",
+     "start": 253.979,
+     "end": 258.821,
+     "cap": "**Priya:** Wait — why did I lose marks saying hex takes less space in RAM?",
+     "who": "priya"
+    },
+    {
+     "id": "mythfix",
+     "start": 259.161,
+     "end": 270.041,
+     "cap": "**Gate:** Because computers ONLY store **binary** in hardware! Hex saves zero RAM — it makes binary **4× shorter**, **easier for humans to read and debug**, and **less error-prone**.",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "addition",
+   "title": "Binary addition & overflow errors",
+   "short": "Addition & Overflow",
+   "card": true,
+   "start": 270.941,
+   "end": 361.763,
+   "lines": [
+    {
+     "id": "rules",
+     "start": 272.741,
+     "end": 287.888,
+     "cap": "**Mr Teo:** Add strictly **right to left** (LSB to MSB): **0 + 0 = 0**, **1 + 0 = 1**, **1 + 1 = 0 carry 1** (10₂), and **1 + 1 + 1 = 1 carry 1** (11₂). Never write a 2 or 3!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "clean",
+     "start": 288.228,
+     "end": 304.164,
+     "cap": "**Trace:** ALWAYS show your **carry row** for method marks! Add **01011011** (91) + **00110110** (54): carries ripple across bits 1 to 6, giving **10010001** (**145**). Check: **91 + 54 = 145**!",
+     "who": "trace"
+    },
+    {
+     "id": "over1",
+     "start": 304.504,
+     "end": 316.323,
+     "cap": "**Bit:** Now watch an 8-bit register break! Add **10110100** (180) + **01101100** (108): column 2 hits **1 + 1 = 0 carry 1**, cascading carries straight into the MSB!",
+     "who": "bit"
+    },
+    {
+     "id": "over2",
+     "start": 316.663,
+     "end": 332.129,
+     "cap": "**Bit:** At column 128, **1 + 0 + carry 1** fires a **9th bit** worth **256**! The true sum is **288** (**1 00100000**), but my 8-bit register drops the 9th bit and keeps **00100000** — **32**!",
+     "who": "bit"
+    },
+    {
+     "id": "hawker",
+     "start": 332.469,
+     "end": 347.253,
+     "cap": "**Priya:** THAT explains my hawker queue! **200 + 60 = 260** drops 256 and flashes **4** — just like **Pac-Man's Level 256** kill screen and the 1996 **Ariane 5** rocket overflow!",
+     "who": "priya"
+    },
+    {
+     "id": "def2m",
+     "start": 347.593,
+     "end": 360.863,
+     "cap": "**Mr Teo:** For **2 CIE marks**, never write 'too big'! State: **(1)** the result exceeds **255**, generating a **9th carry-out bit**, **(2)** which **cannot fit in an 8-bit register**.",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "shifts",
+   "title": "Logical binary shifts",
+   "short": "Logical Shifts",
+   "card": true,
+   "start": 361.763,
+   "end": 462.46,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 363.563,
+     "end": 373.739,
+     "cap": "**Bit:** A **logical binary shift** slides every bit left or right by **n** places, dropping bits off one edge and padding vacated slots with **zeros**.",
+     "who": "bit"
+    },
+    {
+     "id": "hook",
+     "start": 374.079,
+     "end": 388.415,
+     "cap": "**Priya:** Hook: **Left = Larger** (**× 2ⁿ**); **Right = Reduced** (**÷ 2ⁿ**)! Never multiply by **2 × n** — shifting by **3** scales by **2³ = 8**, NOT 6!",
+     "who": "priya"
+    },
+    {
+     "id": "left2",
+     "start": 388.755,
+     "end": 405.928,
+     "cap": "**Bit:** Watch the conveyor! Shift **00011010** (26) **left by 2** (**× 4**). Drop leftmost **00**, pad **00** on the right → **01101000** (**104** = 26 × 4)!",
+     "who": "bit"
+    },
+    {
+     "id": "leftfail",
+     "start": 406.268,
+     "end": 416.764,
+     "cap": "**Gate:** Danger on the left! Shift **01010000** (80) left by 2: 80 × 4 should be **320 > 255**. A **1-bit drops off the MSB**, leaving **01000000** (64) — **overflow**!",
+     "who": "gate"
+    },
+    {
+     "id": "right3",
+     "start": 417.104,
+     "end": 434.661,
+     "cap": "**Bit:** Now shift **01011100** (92) **right by 3** (**÷ 8**). Drop rightmost **100** off the LSB cliff and pad **000** left → **00001011** (**11**).",
+     "who": "bit"
+    },
+    {
+     "id": "prec",
+     "start": 435.001,
+     "end": 449.103,
+     "cap": "**Mr Teo:** Exact maths says **92 ÷ 8 = 11.5**! Dropping a **1-bit off the rightmost LSB** truncates **.5**, causing **loss of precision** — the exact CIE exam wording!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "crosspad",
+     "start": 449.443,
+     "end": 461.56,
+     "cap": "**Priya:** Use **Cross-and-Pad** (cross off n bits, copy the rest, pad n zeros) so 8 bits remain — game engines even shift left 3 in one CPU cycle!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "twos",
+   "title": "8-bit Two's Complement",
+   "short": "Two's Complement",
+   "card": true,
+   "start": 462.46,
+   "end": 573.483,
+   "lines": [
+    {
+     "id": "signfail",
+     "start": 464.26,
+     "end": 474.393,
+     "cap": "**Gate:** Why not just make the MSB a minus sign? Adding **+5** (**00000101**) and **10000101** gives **10001010** (−10, not 0!) — plus two separate zeros (**+0** and **−0**).",
+     "who": "gate"
+    },
+    {
+     "id": "msb128",
+     "start": 474.733,
+     "end": 489.133,
+     "cap": "**Mr Teo:** CIE uses **8-bit Two's Complement** for signed integers. Only the leftmost **MSB** changes weight to **−128**; bits 6 to 0 stay **+64, +32, +16, +8, +4, +2, +1**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "range",
+     "start": 489.473,
+     "end": 504.108,
+     "cap": "**Bit:** MSB **0** is **0 to +127**; MSB **1** is **−128 to −1** — notice **+128 CANNOT fit**! And **−5** (**11111011**) plus **+5** (**00000101**) overflows cleanly to **00000000** on the same adder!",
+     "who": "bit"
+    },
+    {
+     "id": "flip75",
+     "start": 504.448,
+     "end": 522.923,
+     "cap": "**Priya:** Encode **−75** with **Positive → Flip → +1**! Write **+75 = 01001011**, flip every bit → **10110100** (One's Complement — don't stop!), add **1** → **10110101**!",
+     "who": "priya"
+    },
+    {
+     "id": "check75",
+     "start": 523.263,
+     "end": 537.023,
+     "cap": "**Trace:** Cross-check: **−128 + 32 + 16 + 4 + 1 = −128 + 53 = −75**! Shortcut: copy right-to-left up to the first **1**, flip everything left — turning **+93** (**01011101**) into **−93** (**10100011**)!",
+     "who": "trace"
+    },
+    {
+     "id": "decode",
+     "start": 537.363,
+     "end": 554.579,
+     "cap": "**Bit:** Decode **11100101** directly: **−128 + 64 + 32 + 4 + 1 = −27**! And Priya's mock byte **10000101**? **−128 + 4 + 1 = −123**, NOT −5!",
+     "who": "bit"
+    },
+    {
+     "id": "edges",
+     "start": 554.919,
+     "end": 572.583,
+     "cap": "**Mr Teo:** Four landmarks: **10000000 = −128**, **11111111 = −1** (never −127!), **00000000 = 0**, **01111111 = +127**. And NEVER flip a **positive** integer — **+42** stays **00101010**!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 573.483,
+   "end": 661.037,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 575.283,
+     "end": 583.795,
+     "cap": "**Mr Teo:** Three non-calculator hooks and six CIE 0478 traps — master these and Paper 1 is locked in.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 584.135,
+     "end": 600.369,
+     "cap": "**Priya:** **All Boys Can Do Exam Finals** (A=10..F=15). **Left = Larger (× 2ⁿ), Right = Reduced (÷ 2ⁿ)**. And **Positive → Flip → +1**, checked against **−128**!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 600.709,
+     "end": 608.347,
+     "cap": "**Gate:** Trap 1: claiming **hex saves RAM**. Hardware stores **binary only** — hex makes numbers shorter and less error-prone for **humans**.",
+     "who": "gate"
+    },
+    {
+     "id": "t2",
+     "start": 608.687,
+     "end": 620.655,
+     "cap": "**Bit:** Trap 2: dropping **leading zeros** inside nibbles (**3F = 00111111**, never 111111), or writing **A = 11** instead of **10**!",
+     "who": "bit"
+    },
+    {
+     "id": "t3",
+     "start": 620.995,
+     "end": 629.677,
+     "cap": "**Trace:** Trap 3: skipping the **carry row**, or saying overflow is 'too big'. State: **exceeds 255**, creates a **9th bit**, **cannot fit in 8 bits**!",
+     "who": "trace"
+    },
+    {
+     "id": "t4",
+     "start": 630.017,
+     "end": 640.321,
+     "cap": "**Priya:** Trap 4: scaling shifts by **2 × n** instead of **2ⁿ** (left 3 is **× 8**, not 6), or padding with **1s** instead of **0s**!",
+     "who": "priya"
+    },
+    {
+     "id": "t5",
+     "start": 640.661,
+     "end": 649.259,
+     "cap": "**Mr Teo:** Trap 5: treating Two's Complement's MSB as a minus sign (**10000101 = −123**, not −5), or forgetting the final **+1** after flipping!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t6",
+     "start": 649.599,
+     "end": 660.137,
+     "cap": "**Bit:** Trap 6: flipping a **positive** Two's Complement byte, or claiming **+128** fits — max positive is **+127**, and **11111111 = −1**!",
+     "who": "bit"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 661.037,
+   "end": 797.385,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 662.837,
+     "end": 671.093,
+     "cap": "**Bit:** Five rapid CIE 0478 questions — no calculators! Call out each answer before the ring closes.",
+     "who": "bit"
+    },
+    {
+     "id": "q1",
+     "start": 671.433,
+     "end": 679.007,
+     "cap": "**Bit:** Question 1: Convert 8-bit binary **10101101** directly into hexadecimal.",
+     "who": "bit"
+    },
+    {
+     "id": "a1",
+     "start": 683.347,
+     "end": 690.664,
+     "cap": "**Priya:** **AD**! Upper nibble **1010 = 10 (A)**, lower nibble **1101 = 13 (D)**.",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 691.004,
+     "end": 697.831,
+     "cap": "**Mr Teo:** Question 2: True or false — programmers use hexadecimal because it takes up less space in RAM?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a2",
+     "start": 702.171,
+     "end": 709.573,
+     "cap": "**Gate:** **False!** Hardware stores **binary only**; hex is 4× shorter, easier for **humans** to read and debug, and less error-prone.",
+     "who": "gate"
+    },
+    {
+     "id": "q3",
+     "start": 709.913,
+     "end": 716.761,
+     "cap": "**Trace:** Question 3: Why does adding **200 + 60** in an 8-bit unsigned register cause an overflow error?",
+     "who": "trace"
+    },
+    {
+     "id": "a3",
+     "start": 721.101,
+     "end": 729.315,
+     "cap": "**Trace:** The sum **260** exceeds **255**, generating a **9th carry-out bit** that cannot fit in an 8-bit register — leaving **4**!",
+     "who": "trace"
+    },
+    {
+     "id": "q4",
+     "start": 729.655,
+     "end": 737.079,
+     "cap": "**Bit:** Question 4: What does a logical **left** shift by **3** places do mathematically, and what fails if a **1-bit** drops off?",
+     "who": "bit"
+    },
+    {
+     "id": "a4",
+     "start": 741.419,
+     "end": 748.629,
+     "cap": "**Priya:** It **multiplies by 2³ = 8** (never 6!), and losing a **1-bit** off the MSB causes **overflow**!",
+     "who": "priya"
+    },
+    {
+     "id": "q5",
+     "start": 748.969,
+     "end": 757.289,
+     "cap": "**Mr Teo:** Question 5: In 8-bit Two's Complement, what denary values do **10000000** and **11111111** represent?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a5",
+     "start": 761.629,
+     "end": 771.293,
+     "cap": "**Bit:** **−128** and **−1**! The MSB weighs **−128**, so **−128 + 127 = −1**!",
+     "who": "bit"
+    },
+    {
+     "id": "outro",
+     "start": 771.633,
+     "end": 779.484,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 779.824,
+     "end": 788.528,
+     "cap": "**Priya:** Wait — if an 8-bit hawker counter wraps from **255** straight to **0**, should we wait until ticket 255 to jump to the front?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 788.868,
+     "end": 796.185,
+     "cap": "**Mr Teo:** Priya, that is technically an **unsigned overflow exploit** — and yes, I am coming with you for chicken rice.",
+     "who": "mr_teo"
+    }
+   ]
+  }
+ ],
+ "total": 797.385
+}

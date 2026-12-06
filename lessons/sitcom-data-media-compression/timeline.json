@@ -1,0 +1,577 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Missing 69 GiB",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 64.577,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 9.901,
+     "cap": "Room C3, Singapore. The IGCSE CS Lab. Three weeks before CIE 0478 Paper 1.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 10.241,
+     "end": 18.284,
+     "cap": "**Priya:** Mr Teo, someone stole **69 GiB**! My **1 TB** drive only shows **931 GiB**!",
+     "who": "priya"
+    },
+    {
+     "id": "priya2",
+     "start": 18.624,
+     "end": 26.709,
+     "cap": "**Priya:** Worse — my folder won't email! Can I run **lossy JPEG** on my **Python file** and divide by **1000** for KiB?",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 27.049,
+     "end": 36.649,
+     "cap": "**Mr Teo:** Hands off the keyboard, Priya. Decimal **1000** collided with binary **1024** — and lossy wrecks Python on line one.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "bit1",
+     "start": 36.989,
+     "end": 43.176,
+     "cap": "**Bit:** CPU switches only know **0** and **1**, yet binary encodes text, sound, and images.",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 43.516,
+     "end": 50.897,
+     "cap": "**Gate:** Emergency audit! Today: **ASCII and Unicode**, **sound sampling**, **bitmaps**, **IEC 1024 maths**, and **compression**.",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 51.237,
+     "end": 58.064,
+     "cap": "**Trace:** No calculators on Paper 1, so I am auditing every divide-by-8 and divide-by-1024 step.",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 58.404,
+     "end": 62.777,
+     "cap": "**STACK OVERFLOWED** — Episode 2: The Missing 69 GiB.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "title": "Text: ASCII & Unicode",
+   "short": "ASCII & Unicode",
+   "card": true,
+   "start": 64.577,
+   "end": 161.583,
+   "lines": [
+    {
+     "id": "cset",
+     "start": 66.377,
+     "end": 74.569,
+     "cap": "**Mr Teo:** A **character set** maps every letter, digit, space, punctuation mark, and control code to a **unique binary number**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "ascii",
+     "start": 74.909,
+     "end": 88.029,
+     "cap": "**Bit:** **7-bit Standard ASCII** holds **2⁷ = 128** English codes. **8-bit Extended ASCII** (1 byte) holds **2⁸ = 256**, adding accented European letters.",
+     "who": "bit"
+    },
+    {
+     "id": "consec",
+     "start": 88.369,
+     "end": 100.785,
+     "cap": "**Trace:** Codes run consecutively: **'0' = 48**, **'A' = 65**, **'a' = 97**. Character **'7'** is **48 + 7 = 55** (00110111) — NOT integer 7, the ASCII bell!",
+     "who": "trace"
+    },
+    {
+     "id": "exE",
+     "start": 101.125,
+     "end": 114.117,
+     "cap": "**Bit:** Four after **'A' = 65**, **'E' = 69** — binary **01000101** (64 + 4 + 1), hex **45**! Flipping bit 5 (+32) swaps case.",
+     "who": "bit"
+    },
+    {
+     "id": "uni",
+     "start": 114.457,
+     "end": 127.705,
+     "cap": "**Gate:** Need Chinese, Arabic, Tamil, or emojis? **Unicode** uses **16 bits** (**65,536** codes) or **32 bits** (**2³² ≈ 4.3 billion**), matching ASCII's first 128!",
+     "who": "gate"
+    },
+    {
+     "id": "myth",
+     "start": 128.045,
+     "end": 132.803,
+     "cap": "**Priya:** Cool — so Unicode is newer and uses **fewer** bits per character than ASCII?",
+     "who": "priya"
+    },
+    {
+     "id": "trade",
+     "start": 133.143,
+     "end": 146.071,
+     "cap": "**Mr Teo:** Misconception! Unicode uses **more** bits (**16–32 bits**, or 1–4 bytes in UTF-8) than 7- or 8-bit ASCII — world scripts at the cost of **larger files**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "calcT",
+     "start": 146.411,
+     "end": 160.683,
+     "cap": "**Trace:** For **4096 characters** (space = 32 counts too): 8-bit ASCII (1 B/char) = **4096 ÷ 1024 = 4 KiB**. 16-bit Unicode (2 B/char) = **8192 ÷ 1024 = 8 KiB** — double!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "sound",
+   "title": "Sound sampling, rate & resolution",
+   "short": "Sound sampling",
+   "card": true,
+   "start": 161.583,
+   "end": 260.572,
+   "lines": [
+    {
+     "id": "adc",
+     "start": 163.383,
+     "end": 175.457,
+     "cap": "Sound waves are **analogue** — continuously varying amplitude. A microphone produces an analogue signal, and an **Analogue-to-Digital Converter (ADC)** samples it into binary.",
+     "who": "narr"
+    },
+    {
+     "id": "rate",
+     "start": 175.797,
+     "end": 190.027,
+     "cap": "**Mr Teo:** **Sample rate** is amplitude samples taken **per second**, in **Hertz (Hz)**. CD audio uses **44.1 kHz = 44,100 Hz** (over twice human hearing's 20,000 Hz limit).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "res",
+     "start": 190.367,
+     "end": 205.855,
+     "cap": "**Bit:** **Sample resolution** (bit depth) is **bits stored per sample** — **8 bits = 256** levels, **16 bits = 65,536** levels. Finer steps mean **less quantisation error** and **wider dynamic range**.",
+     "who": "bit"
+    },
+    {
+     "id": "tradeS",
+     "start": 206.195,
+     "end": 215.645,
+     "cap": "**Gate:** Higher sample rate captures rapid pitch changes; higher resolution cuts background hiss — **both increase file size** (8-bit to 16-bit doubles it!).",
+     "who": "gate"
+    },
+    {
+     "id": "wrongS",
+     "start": 215.985,
+     "end": 219.143,
+     "cap": "**Priya:** Got it — so **sample rate** means **bits per second**, right?",
+     "who": "priya"
+    },
+    {
+     "id": "fixS",
+     "start": 219.483,
+     "end": 228.763,
+     "cap": "**Trace:** No! **Bits per second** is **bit rate** (rate × resolution × channels). **Sample rate** is **samples per second (Hz)**; **resolution** is **bits per sample**.",
+     "who": "trace"
+    },
+    {
+     "id": "formS",
+     "start": 229.103,
+     "end": 240.452,
+     "cap": "**Mr Teo:** **Some Rabbits Run Swiftly, Champ!**: **Size (bits) = Sample Rate (Hz) × Resolution (bits) × Seconds × Channels** (**1** mono, **2** stereo).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "calcS",
+     "start": 240.792,
+     "end": 259.672,
+     "cap": "**Trace:** Mono clip: **16,000 Hz**, **16 bits**, **32 s** in **KiB**. **(16,000 × 16 × 32) ÷ (8 × 1024)**: cancel **16 ÷ 8 = 2**; **2 × 32 = 64**; **1024 ÷ 64 = 16** → **16,000 ÷ 16 = 1000 KiB**!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "title": "Bitmap images & colour depth",
+   "short": "Bitmap images",
+   "card": true,
+   "start": 260.572,
+   "end": 366.495,
+   "lines": [
+    {
+     "id": "bmp",
+     "start": 262.372,
+     "end": 270.479,
+     "cap": "**Mr Teo:** A **bitmap image** is a grid of **pixels** (**picture elements** — the smallest addressable coloured dots), each stored in binary.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "resI",
+     "start": 270.819,
+     "end": 281.272,
+     "cap": "**Gate:** **Image resolution** is pixel dimensions (**Width × Height**). Higher resolution keeps edges sharp and prevents **pixelation** (blocky squares when enlarged), growing file size.",
+     "who": "gate"
+    },
+    {
+     "id": "depth",
+     "start": 281.612,
+     "end": 298.508,
+     "cap": "**Bit:** **Colour depth** is **bits per pixel**: **n** bits give **2ⁿ** colours (**1-bit = 2**, **4-bit = 16**, **8-bit = 256**, **16-bit = 65,536**, **24-bit True Colour = 16.77 million**).",
+     "who": "bit"
+    },
+    {
+     "id": "sprite",
+     "start": 298.848,
+     "end": 306.869,
+     "cap": "**Priya:** My sprite uses **14 colours**! Three bits give only **2³ = 8** (too few), so I need **4 bits** (**2⁴ = 16**) — with **2 spare colours**!",
+     "who": "priya"
+    },
+    {
+     "id": "meta",
+     "start": 307.209,
+     "end": 317.791,
+     "cap": "**Mr Teo:** Real files also carry a **metadata** header (format, width, height, colour depth, date, camera) to rebuild the 2D grid — ignore it unless given.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "trapI",
+     "start": 318.131,
+     "end": 331.763,
+     "cap": "**Priya:** My **1024 × 512** banner has **256 colours**, so size is **1024 × 512 × 256**... why is Gate waving a red stop sign?",
+     "who": "priya"
+    },
+    {
+     "id": "fixI",
+     "start": 332.103,
+     "end": 346.289,
+     "cap": "**Gate:** Trap #1! NEVER multiply by colours! **2⁸ = 256** means **8 bits** (1 byte/px). Bytes = **1024 × 512**; divide by **1024** → **512 KiB**!",
+     "who": "gate"
+    },
+    {
+     "id": "photo",
+     "start": 346.629,
+     "end": 365.595,
+     "cap": "**Trace:** **Bytes-First Shortcut**: **2048 × 1536**, **24-bit** photo in **MiB**. **24 ÷ 8 = 3 B/px**. KiB = **2 × 1536 × 3**; **2 × 1536 = 3072 = 3 × 1024**, so **3 × 3 = 9 MiB**!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "title": "IEC storage units & 1024 maths",
+   "short": "IEC 1024 units",
+   "card": true,
+   "start": 366.495,
+   "end": 485.409,
+   "lines": [
+    {
+     "id": "heist",
+     "start": 368.295,
+     "end": 381.735,
+     "cap": "**Mr Teo:** Case closed on the 69 GiB! Drive boxes use **SI decimal 1000** (**1 TB = 10¹² bytes**); computers use **IEC binary 1024** (**2¹⁰**).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "solve",
+     "start": 382.075,
+     "end": 392.763,
+     "cap": "**Trace:** Divide **10¹² bytes** by **1024³** (1,073,741,824): **931.3 GiB**! Every byte arrived safely — two ladders simply collided.",
+     "who": "trace"
+    },
+    {
+     "id": "ladder",
+     "start": 393.103,
+     "end": 406.372,
+     "cap": "**Bit:** Climb CIE's **IEC hierarchy** (spot the **i**!): **bit** < **nibble** (4 bits) < **Byte** (8 bits) < **KiB < MiB < GiB < TiB < PiB < EiB** (**× 1024** each step)!",
+     "who": "bit"
+    },
+    {
+     "id": "hookU",
+     "start": 406.712,
+     "end": 420.707,
+     "cap": "**Priya:** **King Milo Gave Tara Pure Energy** — **KiB, MiB, GiB, TiB, PiB, EiB**! **÷ 8** from bits to Bytes, then **÷ 1024** each rung up!",
+     "who": "priya"
+    },
+    {
+     "id": "trapU",
+     "start": 421.047,
+     "end": 433.484,
+     "cap": "**Gate:** Dividing by **1000** for KiB or MiB is Paper 1's top mark-loser! Keep **1000** for **SI kB, MB, kHz → Hz**; keep **1024** for **KiB–EiB**.",
+     "who": "gate"
+    },
+    {
+     "id": "pairs",
+     "start": 433.824,
+     "end": 451.061,
+     "cap": "**Mr Teo:** No calculator? Memorise **1024** factor pairs: **512 × 2**, **256 × 4**, **128 × 8**, **64 × 16**, **32 × 32** — cancel before multiplying!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "ex32",
+     "start": 451.401,
+     "end": 466.079,
+     "cap": "**Trace:** **32 photos**, **1024 × 512**, **16-bit** in **MiB**: **(32 × 1024 × 512 × 16) ÷ (8 × 1024 × 1024)**. Cancel **1024**; **16 ÷ 8 = 2**; **512 × 2 = 1024** cancels → **32 MiB**!",
+     "who": "trace"
+    },
+    {
+     "id": "showW",
+     "start": 466.419,
+     "end": 484.509,
+     "cap": "**Mr Teo:** For **4 minutes** of mono **44,100 Hz**, **16-bit** audio in **MiB**: convert **4 × 60 = 240 s** first! Writing **(44,100 × 16 × 240) ÷ (8 × 1024 × 1024)** banks method marks!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "compress",
+   "title": "Lossless (RLE) vs lossy compression",
+   "short": "Compression",
+   "card": true,
+   "start": 485.409,
+   "end": 591.609,
+   "lines": [
+    {
+     "id": "whyC",
+     "start": 487.209,
+     "end": 499.519,
+     "cap": "**Mr Teo:** Three CIE reasons to compress: **less storage space**, **faster transmission** (shorter upload/download), and **less bandwidth** (no buffering, fits email limits).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "lossless",
+     "start": 499.859,
+     "end": 513.405,
+     "cap": "**Gate:** **Lossless** (**RLE, dictionary coding, PNG, ZIP, FLAC**) exploits repeated patterns so **zero data is lost** and the **100% identical original** returns — **mandatory** for **code, text, spreadsheets, and databases**!",
+     "who": "gate"
+    },
+    {
+     "id": "lossy",
+     "start": 513.745,
+     "end": 528.743,
+     "cap": "**Bit:** **Lossy** (**MP3, AAC, JPEG, MP4**) **permanently deletes** redundant data humans barely notice — original **cannot** return, but files shrink **70%–95%** for streaming and web photos!",
+     "who": "bit"
+    },
+    {
+     "id": "mp3",
+     "start": 529.083,
+     "end": 545.147,
+     "cap": "**Mr Teo:** CIE 3-mark **MP3** rule: **perceptual music shaping** cuts frequencies **outside human hearing** (**< 20 Hz** or **> 20 kHz**) and uses **auditory masking** to drop **quieter sounds masked by louder ones**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "jpeg",
+     "start": 545.487,
+     "end": 554.681,
+     "cap": "**Priya:** So lossy isn't blurry garbage — **JPEG** merges near-identical shades eyes miss, while **ZIP** protects every bit of my Python code!",
+     "who": "priya"
+    },
+    {
+     "id": "rleDef",
+     "start": 555.021,
+     "end": 565.603,
+     "cap": "**Bit:** **Run-Length Encoding (RLE)** is a **lossless** algorithm replacing **consecutive** identical values (characters or pixels) with **(count, value)** pairs!",
+     "who": "bit"
+    },
+    {
+     "id": "rleEx",
+     "start": 565.943,
+     "end": 580.471,
+     "cap": "**Trace:** On **G G G G G | W W W | G G** (**10 bytes** raw), draw slashes: **(5, G), (3, W), (2, G)** — NEVER merge separated Gs! At 2 B/pair: **3 × 2 = 6 bytes**, saving **4 bytes**!",
+     "who": "trace"
+    },
+    {
+     "id": "rleFail",
+     "start": 580.811,
+     "end": 590.709,
+     "cap": "**Gate:** Warning — RLE can backfire! On alternating **ABABABAB** (**8 bytes**), RLE writes **1A 1B 1A 1B 1A 1B 1A 1B** = **16 bytes** — **doubling** file size!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 591.609,
+   "end": 666.705,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 593.409,
+     "end": 600.236,
+     "cap": "**Mr Teo:** Three memory hooks and six CIE 0478 traps — lock these in for Paper 1.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 600.576,
+     "end": 615.275,
+     "cap": "**Priya:** **King Milo Gave Tara Pure Energy** (KiB–EiB by 1024); **Some Rabbits Run Swiftly, Champ!** (Rate × Res × s × Ch); **2^Depth = Colours** (depth is the exponent!).",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 615.615,
+     "end": 623.465,
+     "cap": "**Trace:** Trap 1: dividing by **1000** instead of **1024** for KiB or MiB — or forgetting **÷ 8** from bits to Bytes first!",
+     "who": "trace"
+    },
+    {
+     "id": "t2",
+     "start": 623.805,
+     "end": 630.504,
+     "cap": "**Gate:** Trap 2: plugging **number of colours** (256) into the bitmap formula instead of **colour depth** (**8 bits**, 2⁸ = 256)!",
+     "who": "gate"
+    },
+    {
+     "id": "t3",
+     "start": 630.844,
+     "end": 639.591,
+     "cap": "**Mr Teo:** Trap 3: calling **sample rate** 'bits per second'. Sample rate is **samples/sec (Hz)**; resolution is **bits/sample**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t4",
+     "start": 639.931,
+     "end": 647.013,
+     "cap": "**Priya:** Trap 4: forgetting **minutes × 60**, **kHz × 1000**, or **× 2** for **stereo** audio!",
+     "who": "priya"
+    },
+    {
+     "id": "t5",
+     "start": 647.353,
+     "end": 657.401,
+     "cap": "**Bit:** Trap 5: merging **non-adjacent runs** in RLE (**AAABBBAAAA** → **3A 3B 4A**, never 7A 3B) — or claiming RLE always shrinks files!",
+     "who": "bit"
+    },
+    {
+     "id": "t6",
+     "start": 657.741,
+     "end": 665.805,
+     "cap": "**Mr Teo:** Trap 6: picking **lossy** compression for Python code, spreadsheets, or databases — text and code MUST be **lossless**!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 666.705,
+   "end": 824.067,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 668.505,
+     "end": 675.823,
+     "cap": "**Bit:** Five rapid CIE 0478 questions! Call out your answer before the timer ring closes.",
+     "who": "bit"
+    },
+    {
+     "id": "q1",
+     "start": 676.163,
+     "end": 682.883,
+     "cap": "**Mr Teo:** Question 1: How many characters fit in **7-bit ASCII**, and what is the main **drawback** of **Unicode**?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a1",
+     "start": 687.223,
+     "end": 697.868,
+     "cap": "**Priya:** **128 characters** (2⁷)! Unicode covers world scripts and emojis, but uses **more bits per character** (16–32 bits), making **larger files**.",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 698.208,
+     "end": 706.677,
+     "cap": "**Trace:** Question 2: A **stereo** clip runs at **8192 Hz**, **16 bits**, for **10 s**. Exact size in **KiB**?",
+     "who": "trace"
+    },
+    {
+     "id": "a2",
+     "start": 711.017,
+     "end": 723.732,
+     "cap": "**Trace:** **320 KiB**! **(8192 × 16 × 10 × 2) ÷ 8 = 8192 × 40** B; **÷ 1024** → **8 × 40 = 320 KiB**!",
+     "who": "trace"
+    },
+    {
+     "id": "q3",
+     "start": 724.072,
+     "end": 731.816,
+     "cap": "**Gate:** Question 3: A **128 × 64** bitmap uses **16 colours**. Give its **colour depth** and size in **KiB**!",
+     "who": "gate"
+    },
+    {
+     "id": "a3",
+     "start": 736.156,
+     "end": 745.692,
+     "cap": "**Gate:** **4 bits** (2⁴ = 16) and **4 KiB**! **(128 × 64 × 4) ÷ 8 = 4096 B**, **÷ 1024 = 4 KiB**!",
+     "who": "gate"
+    },
+    {
+     "id": "q4",
+     "start": 746.032,
+     "end": 754.992,
+     "cap": "**Bit:** Question 4: Why does a **1 TB** drive show **931 GiB**, and what base do CIE **KiB and MiB** use?",
+     "who": "bit"
+    },
+    {
+     "id": "a4",
+     "start": 759.332,
+     "end": 770.873,
+     "cap": "**Priya:** Drive boxes use **SI decimal 1000**, while computers and CIE 0478 IEC units strictly use **binary 1024** (**2¹⁰**)!",
+     "who": "priya"
+    },
+    {
+     "id": "q5",
+     "start": 771.213,
+     "end": 778.275,
+     "cap": "**Mr Teo:** Question 5: Why must **Python code** use **lossless** compression, and how does **MP3** shrink audio?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a5",
+     "start": 782.615,
+     "end": 794.86,
+     "cap": "**Mr Teo:** Losing **one bit** breaks code! **MP3** uses **perceptual music shaping**, cutting sounds outside **20 Hz–20 kHz** and quieter sounds **masked** by louder ones.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "outro",
+     "start": 795.2,
+     "end": 804.011,
+     "cap": "**Mr Teo:** Binary mastery unlocked. Open **Practise** for the Quick check, drills, and AI-marked CIE 0478 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 804.351,
+     "end": 813.993,
+     "cap": "**Mr Teo:** Well done, Priya — your 69 GiB are accounted for, your Python code is zipped losslessly, and zero divisions by 1000!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting2",
+     "start": 814.333,
+     "end": 822.867,
+     "cap": "**Priya:** Awesome! Now I'll compress my revision notes with RLE... wait — **ABABABAB** just doubled my homework!",
+     "who": "priya"
+    }
+   ]
+  }
+ ],
+ "total": 824.067
+}

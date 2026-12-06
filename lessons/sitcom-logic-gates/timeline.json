@@ -1,0 +1,563 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Missing Bubble",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 65.729,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 8.941,
+     "cap": "Room C3, Singapore. Five weeks before CIE 0478 Paper 2 — Section 10, Boolean Logic.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 9.281,
+     "end": 20.417,
+     "cap": "**Priya:** Mr Teo! I drew a triangle for **NOT**, wrote **1 OR 1 = 0** like canteen tea or coffee, and drew a three-wire **AND** gate. Why minus three marks?!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 20.757,
+     "end": 29.376,
+     "cap": "**Mr Teo:** A triangle without its **inversion bubble** is a buffer, Boolean **OR** is inclusive, and CIE forbids three-input gates.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "gate1",
+     "start": 29.716,
+     "end": 36.457,
+     "cap": "**Gate:** My starring episode! I am **Gate**, guardian of all six CIE gates: **NOT, AND, OR, NAND, NOR, and XOR**.",
+     "who": "gate"
+    },
+    {
+     "id": "bit1",
+     "start": 36.797,
+     "end": 45.779,
+     "cap": "**Bit:** Inside every CPU, billions of transistors snap between two **Boolean values**: **OFF (0 / FALSE)** and **ON (1 / TRUE)**!",
+     "who": "bit"
+    },
+    {
+     "id": "trace1",
+     "start": 46.119,
+     "end": 52.967,
+     "cap": "**Trace:** And I am **Trace** — building eight-row truth tables with intermediate wires **P** and **Q**, so no slip costs a mark.",
+     "who": "trace"
+    },
+    {
+     "id": "priya2",
+     "start": 53.307,
+     "end": 60.411,
+     "cap": "**Priya:** Even factory safety presses and staircase switches run on these six gates? Teach me before I drop another bubble!",
+     "who": "priya"
+    },
+    {
+     "id": "title",
+     "start": 60.751,
+     "end": 63.929,
+     "cap": "**STACK OVERFLOWED** — Episode 6: The Missing Bubble.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "basic",
+   "title": "NOT, AND & OR gates",
+   "short": "Basic Gates",
+   "card": true,
+   "start": 65.729,
+   "end": 156.42,
+   "lines": [
+    {
+     "id": "def",
+     "start": 67.529,
+     "end": 77.428,
+     "cap": "**Gate:** A **logic gate** maps binary inputs to one output. A **truth table** lists all **2ⁿ** binary rows: **2** for 1 input, **4** for 2, **8** for 3.",
+     "who": "gate"
+    },
+    {
+     "id": "switch",
+     "start": 77.768,
+     "end": 87.304,
+     "cap": "**Mr Teo:** Wire two switches **A** and **B** to lamp **X**. In **series**, both must close — **AND**. In **parallel**, **A**, **B**, or **both** light it — inclusive **OR**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "notg",
+     "start": 87.644,
+     "end": 99.484,
+     "cap": "**Gate:** **NOT** (inverter) is CIE's **only 1-input gate**. Symbol: triangle plus an **inversion bubble** — an output circle meaning flip the bit (**0 → 1**, **1 → 0**). No bubble means a buffer!",
+     "who": "gate"
+    },
+    {
+     "id": "andg",
+     "start": 99.824,
+     "end": 110.085,
+     "cap": "**Gate:** **AND** (**X = A AND B**) has a **flat vertical back** like **D** in **anD**. Outputs **1** ONLY when **both** inputs are **1** (**0, 0, 0, 1**), like multiplying by zero.",
+     "who": "gate"
+    },
+    {
+     "id": "org",
+     "start": 110.425,
+     "end": 122.372,
+     "cap": "**Gate:** **OR** (**X = A OR B**) has a **concave curved back** like a crescent **mOon** and pointed tip, no bubble. Outputs **1** if **at least one** input is **1** — including **1 OR 1 = 1** (**0, 1, 1, 1**)!",
+     "who": "gate"
+    },
+    {
+     "id": "short",
+     "start": 122.712,
+     "end": 134.36,
+     "cap": "**Bit:** **Short-Circuit Scan**: any **0** into **AND** forces **0**; any **1** into **OR** forces **1**. If a basic gate outputs **1** on **(0, 1)**, it MUST be **OR** — so **(1, 1)** gives **1**!",
+     "who": "bit"
+    },
+    {
+     "id": "work",
+     "start": 134.7,
+     "end": 146.391,
+     "cap": "**Trace:** Build **X = (NOT A) AND B** across **00..11**. Helper **P = NOT A** is **1, 1, 0, 0**; then **P AND B** gives **0, 1, 0, 0** — **1** ONLY when **A = 0, B = 1**!",
+     "who": "trace"
+    },
+    {
+     "id": "syntax",
+     "start": 146.731,
+     "end": 155.52,
+     "cap": "**Mr Teo:** CIE notation: always write uppercase **NOT**, **AND**, **OR** — never algebraic A.B + C' or lowercase Python.",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "title": "NAND, NOR & XOR gates",
+   "short": "NAND, NOR, XOR",
+   "card": true,
+   "start": 156.42,
+   "end": 255.004,
+   "lines": [
+    {
+     "id": "stair",
+     "start": 158.22,
+     "end": 167.607,
+     "cap": "**Priya:** Picture a **two-way staircase light**: bottom switch **A**, top switch **B**. Flip either (**0, 1** or **1, 0**) and it lights; flip both (**1, 1**) and it toggles **back OFF (0)**!",
+     "who": "priya"
+    },
+    {
+     "id": "xorg",
+     "start": 167.947,
+     "end": 177.888,
+     "cap": "**Gate:** That is **Exclusive-OR** (**XOR / EOR**): an **OR** shield with a **double curved input back** and **NO bubble**. Outputs **1** when inputs **differ** (**A ≠ B**): **0, 1, 1, 0**!",
+     "who": "gate"
+    },
+    {
+     "id": "showdown",
+     "start": 178.228,
+     "end": 193.097,
+     "cap": "**Gate:** **OR vs XOR Showdown!** Matching on **00, 01, 10**, they split ONLY on **(1, 1)**: **1 OR 1 = 1** vs **1 XOR 1 = 0**! In the CPU's **ALU**, **XOR** gives **Sum**, **AND** gives **Carry**, and **(A XOR K) XOR K = A** powers encryption!",
+     "who": "gate"
+    },
+    {
+     "id": "nandg",
+     "start": 193.437,
+     "end": 204.36,
+     "cap": "**Gate:** Add an **inversion bubble** to **AND** for **NAND** (D-shape + bubble). Flip **0, 0, 0, 1** into **1, 1, 1, 0** — **0** ONLY on **(1, 1)**, so **0 NAND 0 = 1**!",
+     "who": "gate"
+    },
+    {
+     "id": "norg",
+     "start": 204.7,
+     "end": 216.86,
+     "cap": "**Gate:** Add a bubble to **OR** for **NOR** (curved shield + bubble). Flip **0, 1, 1, 1** into **1, 0, 0, 0** — **1** ONLY on **(0, 0)**. Hook: **XOR = eXactly one (0110); NOR = Neither one (1000)**!",
+     "who": "gate"
+    },
+    {
+     "id": "demorgan",
+     "start": 217.2,
+     "end": 227.888,
+     "cap": "**Trace:** **De Morgan's Law** trap! Flipping inputs first as **(NOT A) AND (NOT B)** gives **1, 0, 0, 0** — that is **A NOR B** (neither A nor B), NOT **NAND** (**1, 1, 1, 0**)! Base gate first, flip second!",
+     "who": "trace"
+    },
+    {
+     "id": "xorwork",
+     "start": 228.228,
+     "end": 239.919,
+     "cap": "**Priya:** Worked check: **X = (A XOR B) AND A**. Helper **P = A XOR B** is **0, 1, 1, 0**; **P AND A** gives **0, 0, 1, 0** — **1** ONLY on **10**!",
+     "who": "priya"
+    },
+    {
+     "id": "univ",
+     "start": 240.259,
+     "end": 254.104,
+     "cap": "**Bit:** **NAND** and **NOR** are **universal gates** — powering **NAND Flash SSDs** — because every gate builds from **NAND** alone: **A NAND A = NOT A**, and **(A NAND B) NAND (A NAND B) = A AND B**!",
+     "who": "bit"
+    }
+   ]
+  },
+  {
+   "id": "circuits",
+   "title": "3-input circuits & truth tables",
+   "short": "Truth Tables",
+   "card": true,
+   "start": 255.004,
+   "end": 357.94,
+   "lines": [
+    {
+     "id": "limit",
+     "start": 256.804,
+     "end": 270.905,
+     "cap": "**Mr Teo:** CIE circuits have **at most 3 inputs (A, B, C)** and **1 output (X)**: **2³ = 8 rows** (**000** to **111**). Rhythm: **C** flips every **1**, **B** every **2**, **A** every **4**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "marks",
+     "start": 271.245,
+     "end": 284.621,
+     "cap": "**Trace:** CIE grades the 8-row **X** column in blocks: **4 marks for 8/8**, **3 for 6–7**, **2 for 4–5**, **1 for 2–3**. Never guess mentally — use **intermediate working columns** (**P, Q, R**)!",
+     "who": "trace"
+    },
+    {
+     "id": "step1",
+     "start": 284.961,
+     "end": 295.351,
+     "cap": "**Trace:** Apply the **4-Step Method** to **X = (A AND B) OR (NOT C)**: label **P = A AND B**, **Q = NOT C**, **X = P OR Q**, and sweep **one column vertically**!",
+     "who": "trace"
+    },
+    {
+     "id": "colp",
+     "start": 295.691,
+     "end": 306.357,
+     "cap": "**Bit:** Sweep **P = A AND B**: **1** ONLY when **A = 1** and **B = 1** (rows **110, 111**), dropping down as **0, 0, 0, 0, 0, 0, 1, 1**!",
+     "who": "bit"
+    },
+    {
+     "id": "colq",
+     "start": 306.697,
+     "end": 314.185,
+     "cap": "**Gate:** Sweep **Q = NOT C**: flip every bit of **C** through my NOT bubble into **1, 0, 1, 0, 1, 0, 1, 0**!",
+     "who": "gate"
+    },
+    {
+     "id": "colx",
+     "start": 314.525,
+     "end": 328.776,
+     "cap": "**Trace:** Combine **X = P OR Q**: rows **000..101** copy **Q**; **110** gives **1 OR 1 = 1**; **111** gives **1 OR 0 = 1**. Final **X**: **1, 0, 1, 0, 1, 0, 1, 1** — 4 out of 4!",
+     "who": "trace"
+    },
+    {
+     "id": "solder",
+     "start": 329.116,
+     "end": 342.897,
+     "cap": "**Gate:** Watch **branching wires (solder dots)**! When **B** splits into **P = A NAND B** (**1,1,1,1,1,1,0,0**) and **Q = B NOR C** (**1,0,0,0,1,0,0,0**), both carry the **same bit**. Then **X = P XOR Q** gives **0, 1, 1, 1, 0, 1, 0, 0**!",
+     "who": "gate"
+    },
+    {
+     "id": "back",
+     "start": 343.237,
+     "end": 357.04,
+     "cap": "**Priya:** **Working backwards** on **X = (A AND B) NOR C**: if **A = 1** and **X = 1**, **NOR = 1** forces **both** inputs to **0** — so **C = 0** and **B = 0**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "precedence",
+   "title": "Expressions, brackets & drawing",
+   "short": "Expressions",
+   "card": true,
+   "start": 357.94,
+   "end": 437.944,
+   "lines": [
+    {
+     "id": "clash",
+     "start": 359.74,
+     "end": 369.212,
+     "cap": "**Priya:** For unbracketed **X = A OR B AND C** at **(1, 0, 0)**, left-to-right **(1 OR 0) AND 0 = 0**, while **1 OR (0 AND 0) = 1**! Which wins?",
+     "who": "priya"
+    },
+    {
+     "id": "order",
+     "start": 369.552,
+     "end": 381.029,
+     "cap": "**Mr Teo:** Boolean **operator precedence** — priority without brackets — is **Naughty Ants Order**: **NOT** first, **AND** second, **OR** last, like BODMAS! So **A OR (B AND C) = 1**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "brack",
+     "start": 381.369,
+     "end": 391.311,
+     "cap": "**Gate:** Same on **NOT A AND B**: **NOT** binds tightest, meaning **(NOT A) AND B**, NOT **NAND**! Always write **brackets** around every gate stage, and start with **X =**!",
+     "who": "gate"
+    },
+    {
+     "id": "read",
+     "start": 391.651,
+     "end": 407.437,
+     "cap": "**Trace:** Reading a circuit? Bracket left to right! **A, B** into **NOR**, **B, C** into **XOR**, both into **NAND** gives **X = (A NOR B) NAND (B XOR C)**. At **(0, 0, 1)**: **1 NAND 1 = 0**!",
+     "who": "trace"
+    },
+    {
+     "id": "draw",
+     "start": 407.777,
+     "end": 414.817,
+     "cap": "**Gate:** Drawing from an expression? Work from the **innermost brackets outward**, left to right, finishing at the outermost gate before **X**.",
+     "who": "gate"
+    },
+    {
+     "id": "twoin",
+     "start": 415.157,
+     "end": 426.144,
+     "cap": "**Mr Teo:** **CIE 2-Input Gate Rule**: never draw a 3-input gate! For **A AND B AND C**, cascade **two 2-input AND gates**: **(A AND B)** into a second **AND** with **C**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "neat",
+     "start": 426.484,
+     "end": 437.044,
+     "cap": "**Priya:** Draw **distinctive CIE shapes** — flat spine on **AND/NAND**, curved crescent on **OR/NOR/XOR**, never rectangular boxes, and no floating wires!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "title": "Real-world sensor controllers",
+   "short": "Control Systems",
+   "card": true,
+   "start": 437.944,
+   "end": 529.916,
+   "lines": [
+    {
+     "id": "four",
+     "start": 439.744,
+     "end": 450.005,
+     "cap": "**Mr Teo:** Paper 2 converts fluently among **four representations**: **written specification**, **logic expression**, **circuit diagram**, and **8-row truth table**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "press",
+     "start": 450.345,
+     "end": 468.351,
+     "cap": "Hydraulic Safety Press (**X = 1** runs): **G = 1** guard closed; **T = 1** temp > 80 °C (**T = 0** means ≤ 80 °C); **M = 1** override ON. Runs if guard closed AND temp ≤ 80 °C, OR override ON.",
+     "who": "narr"
+    },
+    {
+     "id": "trap0",
+     "start": 468.691,
+     "end": 480.744,
+     "cap": "**Trace:** STOP! Circle every **= 0** state in the sensor table first! Temp ≤ 80 °C is **T = 0** — because a true condition must equal **1**, **T = 0** MUST become **NOT T**!",
+     "who": "trace"
+    },
+    {
+     "id": "build",
+     "start": 481.084,
+     "end": 493.479,
+     "cap": "**Gate:** Wire left to right: guard closed → **G**, safe temp → **NOT T**, override → **M**. Expression: **X = (G AND (NOT T)) OR M** — **T** through **NOT**, **AND** with **G**, **OR** with **M**!",
+     "who": "gate"
+    },
+    {
+     "id": "reactor",
+     "start": 493.819,
+     "end": 506.043,
+     "cap": "**Priya:** Chemical Reactor Alarm (**X = 1** sounds): high pressure (**P = 1**) AND fan OFF (**NOT F**), OR fan OFF (**NOT F**) AND low acid (**NOT L**): **X = (P AND NOT F) OR (NOT F AND NOT L)**!",
+     "who": "priya"
+    },
+    {
+     "id": "test",
+     "start": 506.383,
+     "end": 518.969,
+     "cap": "**Bit:** **Sanity-check** **(P, F, L) = (0, 0, 0)**: **NOT F = 1**, **NOT L = 1**, giving **(0 AND 1) OR (1 AND 1) = 1** — alarm sounds! Always test one realistic row.",
+     "who": "bit"
+    },
+    {
+     "id": "eng",
+     "start": 519.309,
+     "end": 529.016,
+     "cap": "**Mr Teo:** Watch English 'either … or …'! Safety alarms need **inclusive OR** so BOTH faults keep the alarm ON — never **XOR**, unless it says 'but not both'.",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 529.916,
+   "end": 605.055,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 531.716,
+     "end": 538.265,
+     "cap": "**Gate:** Three memory hooks and six CIE 0478 traps — master these and Section 10 is locked in.",
+     "who": "gate"
+    },
+    {
+     "id": "hooks",
+     "start": 538.605,
+     "end": 547.992,
+     "cap": "**Priya:** **anD** has a flat **D**-shape, **OR** curves like a **mOon**. **Naughty Ants Order** (**NOT → AND → OR**). And **XOR = eXactly one (0110); NOR = Neither one (1000)**!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 548.332,
+     "end": 555.5,
+     "cap": "**Gate:** Trap 1: dropping the **inversion bubble** on **NOT** (making a buffer), or adding an illegal bubble to **XOR** (making **XNOR**)!",
+     "who": "gate"
+    },
+    {
+     "id": "t2",
+     "start": 555.84,
+     "end": 566.421,
+     "cap": "**Priya:** Trap 2: claiming **1 OR 1 = 0**! Boolean **OR** is **inclusive** (**1 OR 1 = 1**); only **XOR** outputs **0** when both inputs are **1**.",
+     "who": "priya"
+    },
+    {
+     "id": "t3",
+     "start": 566.761,
+     "end": 574.079,
+     "cap": "**Trace:** Trap 3: computing **A NAND B** as **(NOT A) AND (NOT B)** — that is **A NOR B** (**1000**), NOT **NAND** (**1110**)! Base gate first, flip second!",
+     "who": "trace"
+    },
+    {
+     "id": "t4",
+     "start": 574.419,
+     "end": 585.576,
+     "cap": "**Bit:** Trap 4: tracing 3-input circuits mentally instead of filling **intermediate columns P, Q, R** vertically — one slip drops **4/4** to **3/4**!",
+     "who": "bit"
+    },
+    {
+     "id": "t5",
+     "start": 585.916,
+     "end": 596.391,
+     "cap": "**Mr Teo:** Trap 5: dropping **brackets**, forgetting **X =**, using algebraic dots instead of uppercase CIE keywords, or drawing **3-input gates**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t6",
+     "start": 596.731,
+     "end": 604.155,
+     "cap": "**Trace:** Trap 6: forgetting **NOT** on a sensor condition defined as **= 0** — circle every **= 0** state before drawing!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 605.055,
+   "end": 737.712,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 606.855,
+     "end": 612.444,
+     "cap": "**Gate:** Five rapid CIE logic-gate questions! Call out each answer before the ring closes.",
+     "who": "gate"
+    },
+    {
+     "id": "q1",
+     "start": 612.784,
+     "end": 617.968,
+     "cap": "**Gate:** Question 1: When **A = 1, B = 1**, what do **OR**, **XOR**, and **NOR** each output?",
+     "who": "gate"
+    },
+    {
+     "id": "a1",
+     "start": 622.308,
+     "end": 631.076,
+     "cap": "**Priya:** **1 OR 1 = 1** (inclusive), **1 XOR 1 = 0** (exclusive), and **1 NOR 1 = 0** (inverted OR)!",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 631.416,
+     "end": 638.136,
+     "cap": "**Bit:** Question 2: How many rows are in a 3-input truth table, and how do you build **NOT** from one **NAND** gate?",
+     "who": "bit"
+    },
+    {
+     "id": "a2",
+     "start": 642.476,
+     "end": 650.327,
+     "cap": "**Bit:** **2³ = 8 rows** (**000..111**), and tie both inputs together: **A NAND A = NOT A**!",
+     "who": "bit"
+    },
+    {
+     "id": "q3",
+     "start": 650.667,
+     "end": 659.285,
+     "cap": "**Trace:** Question 3: In **X = (A AND B) NOR C**, if **A = 1** and **X = 1**, what MUST **B** and **C** equal?",
+     "who": "trace"
+    },
+    {
+     "id": "a3",
+     "start": 663.625,
+     "end": 672.009,
+     "cap": "**Trace:** **B = 0** and **C = 0**! **NOR = 1** forces both inputs to **0**, so **C = 0** and **1 AND B = 0**!",
+     "who": "trace"
+    },
+    {
+     "id": "q4",
+     "start": 672.349,
+     "end": 682.589,
+     "cap": "**Mr Teo:** Question 4: Without brackets, evaluate **X = A OR B AND C** for **(1, 0, 0)**, and name the precedence order.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a4",
+     "start": 686.929,
+     "end": 695.42,
+     "cap": "**Priya:** **X = 1**! **NOT → AND → OR** (Naughty Ants Order), so **1 OR (0 AND 0) = 1** — and always add brackets!",
+     "who": "priya"
+    },
+    {
+     "id": "q5",
+     "start": 695.76,
+     "end": 704.635,
+     "cap": "**Gate:** Question 5: If **T = 1** means Temp > 80 °C and **T = 0** means Temp ≤ 80 °C, how do you write 'temp is 80 °C or below'?",
+     "who": "gate"
+    },
+    {
+     "id": "a5",
+     "start": 708.975,
+     "end": 713.796,
+     "cap": "**Gate:** **NOT T**! Safe temperature sets **T = 0**, so **NOT 0 = 1** (**TRUE**).",
+     "who": "gate"
+    },
+    {
+     "id": "outro",
+     "start": 714.136,
+     "end": 722.989,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 logic-gate questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 723.329,
+     "end": 727.745,
+     "cap": "**Priya:** I aced it! Canteen treat — Mr Teo, do you want **tea OR coffee**?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 728.085,
+     "end": 736.512,
+     "cap": "**Gate:** Careful, Priya — Boolean **OR** is **inclusive**, so **1 OR 1 = 1**! Enjoy carrying **both** cups, unless you meant **tea XOR coffee**!",
+     "who": "gate"
+    }
+   ]
+  }
+ ],
+ "total": 737.712
+}

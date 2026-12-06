@@ -1,0 +1,535 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Double-Equals Finale",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 70.892,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 9.304,
+     "cap": "Room C3, Singapore. Season finale — three days before CIE 0478 Paper 2, Chapters 8 and 9.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 9.644,
+     "end": 19.649,
+     "cap": "**Priya:** Mr Teo! My club app crashed on **if paid = True**, **scores.txt** in **WRITE** mode wiped every score, and my SQL query screamed!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 19.989,
+     "end": 32.789,
+     "cap": "**Mr Teo:** Classic Paper 2 triple disaster: single **=** instead of **==**, **WRITE** overwriting from scratch, and **WHERE Club = 'Coding' OR 'Robotics'**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "priya2",
+     "start": 33.129,
+     "end": 43.433,
+     "cap": "**Priya:** Not in the finale! Today I break my **=** versus **==** curse and master types, loops, strings, scope, arrays, files, and SQL!",
+     "who": "priya"
+    },
+    {
+     "id": "bit1",
+     "start": 43.773,
+     "end": 51.261,
+     "cap": "**Bit:** Count me in! I split integers with **DIV** and **MOD**, patrol **1D and 2D arrays**, and guard non-volatile files.",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 51.601,
+     "end": 57.489,
+     "cap": "**Gate:** I guard every **IF**, **CASE**, **WHILE**, and **REPEAT..UNTIL** condition — plus strict **SQL WHERE** logic!",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 57.829,
+     "end": 64.848,
+     "cap": "**Trace:** And I catch off-by-one **range()** bounds, **1-indexed SUBSTRING** traps, and broken row totals before Cambridge does!",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 65.188,
+     "end": 69.092,
+     "cap": "**STACK OVERFLOWED** — Episode 8: The Double-Equals Finale.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "title": "Data types, DIV, MOD & loops",
+   "short": "Types, DIV & Loops",
+   "card": true,
+   "start": 70.892,
+   "end": 203.289,
+   "lines": [
+    {
+     "id": "vars",
+     "start": 72.692,
+     "end": 88.521,
+     "cap": "**Mr Teo:** A **variable** is a named memory location whose value **can change** (**DECLARE Score : INTEGER**). A **constant** is **fixed once set** (**CONSTANT Pi ← 3.14159** — no DECLARE, updated in one place).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "dtypes",
+     "start": 88.861,
+     "end": 106.611,
+     "cap": "**Bit:** Five CIE types: **INTEGER**, **REAL**, **CHAR**, **STRING**, **BOOLEAN**. **Casting** converts types (**int('42')**), yet keep codes like **0042** as **STRING** so leading zeros stay!",
+     "who": "bit"
+    },
+    {
+     "id": "ops",
+     "start": 106.951,
+     "end": 122.567,
+     "cap": "**Priya:** Breaking my curse: CIE assigns with **←**, compares with **=**, and tests not-equal with **<>**. Python assigns with **=**, compares with **==**, and tests not-equal with **!=**!",
+     "who": "priya"
+    },
+    {
+     "id": "divmod",
+     "start": 122.907,
+     "end": 141.104,
+     "cap": "**Bit:** Slash **17 / 5 = 3.4** gives a **REAL**. **Integer division**, **DIV** (**//**), drops the decimal: **195 DIV 60 = 3** mins. **Modulus**, **MOD** (**%**), returns the remainder: **195 MOD 60 = 15** secs (**3 × 60 + 15 = 195**)!",
+     "who": "bit"
+    },
+    {
+     "id": "digits",
+     "start": 141.444,
+     "end": 155.865,
+     "cap": "**Trace:** **N MOD 2 = 0** tests **even**. For **Code ← 389**, **(389 DIV 10) MOD 10** runs **389 DIV 10 = 38**, then **38 MOD 10 = 8** (tens digit!). Also **4 DIV 10 = 0**, **4 MOD 10 = 4**.",
+     "who": "trace"
+    },
+    {
+     "id": "select",
+     "start": 156.205,
+     "end": 168.365,
+     "cap": "**Gate:** Use **IF..THEN..ELSE..ENDIF** for ranges or compound boolean checks. Use **CASE OF..OTHERWISE..ENDCASE** for discrete values of **one variable** (**'A'**, **'B'**, **'C'**).",
+     "who": "gate"
+    },
+    {
+     "id": "forloop",
+     "start": 168.705,
+     "end": 183.532,
+     "cap": "**Trace:** Count-controlled **FOR i ← 1 TO 5** is **inclusive** (**5** runs: **1, 2, 3, 4, 5**). Python **range(1, 5)** is **exclusive** — **4** runs (**1 + 2 + 3 + 4 = 10**)! Write **range(1, 6)** to include **5**.",
+     "who": "trace"
+    },
+    {
+     "id": "loops",
+     "start": 183.872,
+     "end": 202.389,
+     "cap": "**Gate:** **WHILE** (pre-condition, **0+** runs, stops on **FALSE**) leaves **Count = 10**. **REPEAT..UNTIL** (post-condition, **1+** runs, stops on **TRUE**) gives **11**! De Morgan flips **OR** ↔ **AND**; trace outputs **14**!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Strings, subroutines & scope",
+   "short": "Strings & Scope",
+   "card": true,
+   "start": 203.289,
+   "end": 311.325,
+   "lines": [
+    {
+     "id": "strfns",
+     "start": 205.089,
+     "end": 219.532,
+     "cap": "**Mr Teo:** On **S = 'PYTHON'**, **LENGTH(S)** (**len(s)**) returns **6**, **UCASE(S)** (**s.upper()**) makes uppercase, and **LCASE(S)** (**s.lower()**) makes lowercase — now watch the slicing trap.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "slice",
+     "start": 219.872,
+     "end": 233.888,
+     "cap": "**Trace:** On **'COMPUTER'**, CIE **SUBSTRING(Word, 4, 3)** is **1-indexed** with **length** **3** → **'PUT'**! In **0-indexed** Python, that slice is **word[3:6]** (stops before **6**). Hook: **S-P-L** — String, Position from **1**, Length!",
+     "who": "trace"
+    },
+    {
+     "id": "algo",
+     "start": 234.228,
+     "end": 253.471,
+     "cap": "**Priya:** On **'ALGORITHM'**, **SUBSTRING(Word, 3, 4)** gives **'GORI'**, while Python **word[3:4]** gives **'O'**! And **UCASE(SUBSTRING('amara', 1, 2))** + **LCASE(SUBSTRING('Patel', 2, 3))** builds **'AMate'**!",
+     "who": "priya"
+    },
+    {
+     "id": "procfunc",
+     "start": 253.811,
+     "end": 271.517,
+     "cap": "**Mr Teo:** **Subroutines** are reusable blocks. A **PROCEDURE** returns nothing (**CALL PrintBanner('Welcome')**). A **FUNCTION** **MUST RETURN** a value (**Area ← CalcArea(5, 8)** = **40**) — NEVER use **CALL**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "params",
+     "start": 271.857,
+     "end": 280.156,
+     "cap": "**Gate:** **Parameters** are the placeholder variables in the header (**PROCEDURE Greet(Name : STRING)**); **arguments** are the actual values passed at the call (**CALL Greet('Tara')**).",
+     "who": "gate"
+    },
+    {
+     "id": "scope",
+     "start": 280.496,
+     "end": 295.792,
+     "cap": "**Bit:** **Scope** controls visibility. **Local variables** live inside one subroutine — safe from overwrites, reusable, freeing memory on exit. **Global variables** span the main program and hinder debugging!",
+     "who": "bit"
+    },
+    {
+     "id": "stdlib",
+     "start": 296.132,
+     "end": 310.425,
+     "cap": "**Trace:** Standard CIE library routines: **DIV**, **MOD**, **ROUND(x, places)** (**ROUND(3.146, 2) = 3.15**), and **RANDOM()**, returning a random real between **0** and **1** inclusive!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "arrays",
+   "title": "1D & 2D arrays & nested loops",
+   "short": "1D & 2D Arrays",
+   "card": true,
+   "start": 311.325,
+   "end": 395.213,
+   "lines": [
+    {
+     "id": "what1d",
+     "start": 313.125,
+     "end": 326.608,
+     "cap": "**Bit:** An **array** stores multiple items of the **same data type** under one identifier via integer **indices** — **DECLARE Scores : ARRAY[1:30] OF INTEGER** (Python **scores** = [0] * 30). One loop replaces 500 variables!",
+     "who": "bit"
+    },
+    {
+     "id": "bounds",
+     "start": 326.948,
+     "end": 341.54,
+     "cap": "**Trace:** Check the **lower bound**! CIE starts at **1** or **0**; Python always starts at **0**. Count equals **Upper − Lower + 1**: **ARRAY[0:9]** holds **10** items, and **ARRAY[0:4, 1:6]** holds **5 × 6 = 30**!",
+     "who": "trace"
+    },
+    {
+     "id": "grid2d",
+     "start": 341.88,
+     "end": 358.691,
+     "cap": "**Mr Teo:** A **2D array** is a grid indexed **Row first, Column second**: **Marks[Row, Col]** (**marks[row][col]**). On **Marks[1:3, 1:4]**, **Marks[2, 3] = 88** (**marks[1][2]** in Python) — just like **Temps[4, 2]** is Day **4**, Reading **2**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "nested",
+     "start": 359.031,
+     "end": 371.873,
+     "cap": "**Bit:** Watch **nested FOR loops** scan every cell! Outer **Row ← 1 TO 3**, inner **Col ← 1 TO 4**, totalling Row 1 to **308**, Row 2 to **298**, and Row 3 to **337**!",
+     "who": "bit"
+    },
+    {
+     "id": "reset",
+     "start": 372.213,
+     "end": 385.312,
+     "cap": "**Priya:** Reset **RowTotal ← 0** **inside** the outer loop, right before the inner loop! Put it outside both loops and Row 2 wrongly piles onto Row 1 — printing **606** instead of **298**!",
+     "who": "priya"
+    },
+    {
+     "id": "airline",
+     "start": 385.652,
+     "end": 394.313,
+     "cap": "**Gate:** Real-world 2D arrays run airline seat maps: **SeatTaken[Row, SeatCol]** of **BOOLEAN** flags tracking bookings before committing to a database!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "title": "File handling & maintainable code",
+   "short": "Files & Style",
+   "card": true,
+   "start": 395.213,
+   "end": 475.219,
+   "lines": [
+    {
+     "id": "whyfile",
+     "start": 397.013,
+     "end": 409.216,
+     "cap": "**Bit:** Arrays live in **volatile RAM** — data vanishes when a program closes! Saving to a **text file** writes permanently to **non-volatile secondary storage**, like a game's **savegame.txt**.",
+     "who": "bit"
+    },
+    {
+     "id": "quartet",
+     "start": 409.556,
+     "end": 428.287,
+     "cap": "**Mr Teo:** Four CIE file commands: **OPENFILE 'scores.txt' FOR READ**, **READFILE 'scores.txt', LineText**, **OPENFILE 'out.txt' FOR WRITE** with **WRITEFILE 'out.txt', LineText**, and **CLOSEFILE 'out.txt'** — matching Python's **with open(...) as f:**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "wipe",
+     "start": 428.627,
+     "end": 441.981,
+     "cap": "**Priya:** **FOR WRITE** (Python **'w'**) **overwrites** the entire file from scratch, wiping old scores — unlike **append** (**'a'**), which adds at the end! And ALWAYS put **double quotes** around filenames in CIE!",
+     "who": "priya"
+    },
+    {
+     "id": "close",
+     "start": 442.321,
+     "end": 450.151,
+     "cap": "**Gate:** Never skip **CLOSEFILE**! Closing **flushes buffered writes to disk**, prevents **data corruption**, and **unlocks the file** for other programs.",
+     "who": "gate"
+    },
+    {
+     "id": "maint1",
+     "start": 450.491,
+     "end": 463.973,
+     "cap": "**Mr Teo:** Four easy marks on **maintainable programs** — first two: **(1) meaningful identifiers** (**StudentAverage**, not **x**), and **(2) comments** (**//** or **#**) explaining tricky logic.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "maint2",
+     "start": 464.313,
+     "end": 474.319,
+     "cap": "**Priya:** Plus **(3) consistent indentation** showing nested loops clearly, and **(4) modular subroutines** with named **CONSTANT**s so edits happen in one place!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "title": "Single-table databases & SQL",
+   "short": "Databases & SQL",
+   "card": true,
+   "start": 475.219,
+   "end": 584.876,
+   "lines": [
+    {
+     "id": "anatomy",
+     "start": 477.019,
+     "end": 494.405,
+     "cap": "**Mr Teo:** A **single-table database** is a grid: **Record** (row) = 1 entity; **Field** (column) = 1 attribute; **Primary Key** (**MemberID**) uniquely identifies every row — no duplicates, never **NULL**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "pkfail",
+     "start": 494.745,
+     "end": 507.865,
+     "cap": "**Priya:** Never pick **StudentName** as Primary Key — two pupils can both be **'Liam Tan'**! Know all six CIE database types: **TEXT/ALPHANUMERIC**, **CHAR**, **BOOLEAN**, **INTEGER**, **REAL**, and **DATE/TIME**.",
+     "who": "priya"
+    },
+    {
+     "id": "order",
+     "start": 508.205,
+     "end": 521.603,
+     "cap": "**Gate:** **SQL** (Structured Query Language) obeys one order — **Some Frogs Wear Overcoats**: **SELECT → FROM → WHERE → ORDER BY**! **ASC** is default; **DESC** reverses; **ORDER BY** ALWAYS comes last!",
+     "who": "gate"
+    },
+    {
+     "id": "filter",
+     "start": 521.943,
+     "end": 535.127,
+     "cap": "**Trace:** Run it on **ClubMembers**: **SELECT Name, Fee FROM ClubMembers WHERE Paid = TRUE AND Fee >= 20 ORDER BY Fee DESC;** — **Chloe** (**FALSE**) drops out, sorting **Zain 35** above **Tara 20**!",
+     "who": "trace"
+    },
+    {
+     "id": "agg",
+     "start": 535.467,
+     "end": 550.528,
+     "cap": "**Bit:** **Aggregate functions** summarise rows! Where **Club = 'Coding'**, **COUNT(MemberID)** = **2** rows, while **SUM(Fee)** = **40** (**20 + 20**) — like **SELECT SUM(Copies) FROM Books WHERE Genre = 'Science';**!",
+     "who": "bit"
+    },
+    {
+     "id": "traps",
+     "start": 550.868,
+     "end": 570.26,
+     "cap": "**Gate:** Three SQL rules: **(1)** single quotes on **'Text'** only, never numbers/booleans; **(2)** repeat field after **AND/OR** (**YearGroup = 10 OR YearGroup = 11**); **(3)** avoid lazy **SELECT** * · **>= 50** = at least 50!",
+     "who": "gate"
+    },
+    {
+     "id": "declar",
+     "start": 570.6,
+     "end": 583.976,
+     "cap": "**Priya:** SQL is **declarative** — state **what** you want, and the engine filters and sorts automatically, powering shopping queries like **Price < 30 AND InStock = TRUE ORDER BY Price DESC**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 584.876,
+   "end": 665.391,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 586.676,
+     "end": 595.039,
+     "cap": "**Mr Teo:** Three Paper 2 memory hooks and six Cambridge examiner traps — lock these in and Chapters 8 and 9 are yours.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 595.379,
+     "end": 610.888,
+     "cap": "**Priya:** **DIV Drops the decimal**, **MOD = Modulo reMainder** (**19 DIV 5 = 3**, **19 MOD 5 = 4**). **S-P-L**: String, Position from **1**, Length. **Some Frogs Wear Overcoats**: **SELECT → FROM → WHERE → ORDER BY**!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 611.228,
+     "end": 620.295,
+     "cap": "**Priya:** Trap 1: mixing **=** and **==** / **←**, or thinking Python **range(1, 5)** hits **5** (it stops at **4**; CIE **FOR 1 TO 5** includes **5**)!",
+     "who": "priya"
+    },
+    {
+     "id": "t2",
+     "start": 620.635,
+     "end": 626.736,
+     "cap": "**Gate:** Trap 2: stopping **REPEAT..UNTIL** on **FALSE** — it loops on **FALSE** and exits as soon as its condition turns **TRUE**!",
+     "who": "gate"
+    },
+    {
+     "id": "t3",
+     "start": 627.076,
+     "end": 634.372,
+     "cap": "**Trace:** Trap 3: starting **SUBSTRING** at **0** or treating argument three as stop index — or writing **CALL** before a **FUNCTION**!",
+     "who": "trace"
+    },
+    {
+     "id": "t4",
+     "start": 634.712,
+     "end": 645.165,
+     "cap": "**Bit:** Trap 4: putting **RowTotal ← 0** outside both nested loops, swapping **Grid[Row, Col]**, or miscounting **ARRAY[0:9]** as **9** instead of **10**!",
+     "who": "bit"
+    },
+    {
+     "id": "t5",
+     "start": 645.505,
+     "end": 655.212,
+     "cap": "**Mr Teo:** Trap 5: claiming arrays store data **permanently** (RAM is volatile!), forgetting **double quotes** on filenames, or skipping **CLOSEFILE**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t6",
+     "start": 655.552,
+     "end": 664.491,
+     "cap": "**Gate:** Trap 6: writing **WHERE House = 'Red' OR 'Blue'**, quoting numbers, confusing **COUNT** with **SUM**, or putting **ORDER BY** before **WHERE**!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 665.391,
+   "end": 816.672,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 667.191,
+     "end": 673.825,
+     "cap": "**Priya:** Season finale quick-fire quiz! Five Paper 2 questions — call out your answer before the ring closes.",
+     "who": "priya"
+    },
+    {
+     "id": "q1",
+     "start": 674.165,
+     "end": 684.171,
+     "cap": "**Bit:** Question 1: A bakery packs cupcakes in boxes of **12**. If **TotalCupcakes = 91**, what are **91 DIV 12** and **91 MOD 12**?",
+     "who": "bit"
+    },
+    {
+     "id": "a1",
+     "start": 688.511,
+     "end": 697.023,
+     "cap": "**Bit:** **7** full boxes and **7** leftover cupcakes — **7 × 12 = 84**, and **91 − 84 = 7**!",
+     "who": "bit"
+    },
+    {
+     "id": "q2",
+     "start": 697.363,
+     "end": 706.28,
+     "cap": "**Trace:** Question 2: For **Code = 'SINGAPORE'**, what does CIE **SUBSTRING(Code, 4, 3)** return — and what is the 0-indexed Python slice?",
+     "who": "trace"
+    },
+    {
+     "id": "a2",
+     "start": 710.62,
+     "end": 718.151,
+     "cap": "**Priya:** **'GAP'** (positions 4, 5, 6) — which in 0-indexed Python is **code[3:6]**!",
+     "who": "priya"
+    },
+    {
+     "id": "q3",
+     "start": 718.491,
+     "end": 727.045,
+     "cap": "**Mr Teo:** Question 3: How does a **FUNCTION** differ from a **PROCEDURE**, and why is **CALL CalcTotal(Price, Qty)** wrong for a function?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a3",
+     "start": 731.385,
+     "end": 739.364,
+     "cap": "**Mr Teo:** A **function returns a value** (**RETURN**) inside an expression (**Bill ← CalcTotal(Price, Qty)**); **CALL** is ONLY for a **procedure**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "q4",
+     "start": 739.704,
+     "end": 748.067,
+     "cap": "**Bit:** Question 4: How many items fit in **ARRAY[0:4, 1:6]**, and why must programs save to a file with **CLOSEFILE**?",
+     "who": "bit"
+    },
+    {
+     "id": "a4",
+     "start": 752.407,
+     "end": 762.54,
+     "cap": "**Trace:** **30 items** (**5 × 6**, since **0..4** is **5** rows!). RAM is **volatile**; files persist on **secondary storage**, and **CLOSEFILE** flushes and unlocks!",
+     "who": "trace"
+    },
+    {
+     "id": "q5",
+     "start": 762.88,
+     "end": 773.888,
+     "cap": "**Gate:** Question 5: On **ClubMembers** (Tara: Coding 20; Zain: Robotics 35; Chloe: Coding 20), what do **COUNT(MemberID)** and **SUM(Fee)** return **WHERE Club = 'Coding'**?",
+     "who": "gate"
+    },
+    {
+     "id": "a5",
+     "start": 778.228,
+     "end": 783.689,
+     "cap": "**Gate:** **COUNT** returns **2** (two rows: Tara and Chloe), while **SUM** returns **40** (**20 + 20**)!",
+     "who": "gate"
+    },
+    {
+     "id": "outro",
+     "start": 784.029,
+     "end": 793.8,
+     "cap": "**Mr Teo:** Outstanding finale. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 Paper 2 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 794.14,
+     "end": 805.447,
+     "cap": "**Priya:** Check my final Paper 2 mock, Mr Teo: **if score == 100**, **CLOSEFILE**, and zero **SELECT** * — did I finally break my single-equals curse?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 805.787,
+     "end": 815.472,
+     "cap": "**Mr Teo:** Not one single-equals bug in sight, Priya — **cursed == False** evaluates to **TRUE**. Room C3 is officially ready for Cambridge!",
+     "who": "mr_teo"
+    }
+   ]
+  }
+ ],
+ "total": 816.672
+}

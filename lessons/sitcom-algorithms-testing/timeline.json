@@ -1,0 +1,591 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Off-by-One Audit",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 72.129,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 9.219,
+     "cap": "Room C3, Singapore. Four weeks before CIE 0478 Paper 2 — Section 7, Algorithm Design.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 9.559,
+     "end": 21.932,
+     "cap": "**Priya:** Mr Teo! My Arctic finder prints **0 °C** for five sub-zero readings, my range check ignores **−5** and **120**, and you crossed out my validation definition!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 22.272,
+     "end": 34.005,
+     "cap": "**Mr Teo:** You set **MaxTemp ← 0** above every reading, wrote impossible **Mark < 0 AND Mark > 100**, and claimed validation checks if data is **correct**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "trace1",
+     "start": 34.345,
+     "end": 43.625,
+     "cap": "**Trace:** My starring episode! I am **Trace**, trace-table orb — catching **off-by-one** bugs, bad initialisations, and boundary mix-ups before the examiner does.",
+     "who": "trace"
+    },
+    {
+     "id": "gate1",
+     "start": 43.965,
+     "end": 50.493,
+     "cap": "**Gate:** I guard every decision diamond plus the **AND versus OR** range check, so impossible logic never slips past.",
+     "who": "gate"
+    },
+    {
+     "id": "bit1",
+     "start": 50.833,
+     "end": 58.471,
+     "cap": "**Bit:** And I track every **1-based CIE array slot** during Linear Search and Bubble Sort — swapping cleanly through **Temp**!",
+     "who": "bit"
+    },
+    {
+     "id": "priya2",
+     "start": 58.811,
+     "end": 66.128,
+     "cap": "**Priya:** From decomposition and flowcharts to Bubble Sort, test data, and trace tables — audit my Paper 2 brain now!",
+     "who": "priya"
+    },
+    {
+     "id": "title",
+     "start": 66.468,
+     "end": 70.329,
+     "cap": "**STACK OVERFLOWED** — Episode 7: The Off-by-One Audit.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "pdlc",
+   "title": "PDLC, flowcharts & loop gates",
+   "short": "PDLC & Flowcharts",
+   "card": true,
+   "start": 72.129,
+   "end": 186.52,
+   "lines": [
+    {
+     "id": "ct",
+     "start": 73.929,
+     "end": 84.98,
+     "cap": "**Mr Teo:** Before coding, **computational thinking** turns a problem into finite steps — like the **Singapore MRT map** drawing curved tracks as neat straight lines.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "absdec",
+     "start": 85.32,
+     "end": 95.923,
+     "cap": "**Trace:** **Abstraction** keeps essential details and drops distractions. **Decomposition** splits a complex system into smaller sub-systems, shown top-down in a **structure diagram**.",
+     "who": "trace"
+    },
+    {
+     "id": "pdlc4",
+     "start": 96.263,
+     "end": 108.935,
+     "cap": "**Mr Teo:** The **iterative PDLC** — Program Development Life Cycle — runs **Analysis**, **Design**, **Coding**, **Testing**. Hook: **Architects Design Before Carpenters Test** (**A-D-C-T**).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "stages",
+     "start": 109.275,
+     "end": 122.544,
+     "cap": "**Priya:** For a canteen app, defining needs and dropping table colours is **Analysis** (**abstraction**); **structure diagrams**, **flowcharts**, and **pseudocode** are **Design**; **Coding** and **Testing** loop back to fix bugs!",
+     "who": "priya"
+    },
+    {
+     "id": "shapes",
+     "start": 122.884,
+     "end": 135.321,
+     "cap": "**Gate:** Five CIE **flowchart** shapes! Rounded **Terminator** (START/STOP), slanted **Parallelogram** (INPUT/OUTPUT), **Rectangle** (Process), **Diamond** (Decision), **double-barred Rectangle** (Subroutine).",
+     "who": "gate"
+    },
+    {
+     "id": "diamond",
+     "start": 135.661,
+     "end": 146.349,
+     "cap": "**Gate:** Never put **INPUT** in a rectangle, draw arrowheads on flowlines, and ALWAYS label both **Decision diamond** exits **Yes/No** or **True/False** — an upward arrow marks a loop!",
+     "who": "gate"
+    },
+    {
+     "id": "pseudo",
+     "start": 146.689,
+     "end": 161.9,
+     "cap": "**Bit:** **Pseudocode** is language-independent notation: CIE uses **←** to assign, **=** for equals, **<>** for **not equal** (Python uses **!=**), uppercase **AND, OR, NOT**, and **1-based** arrays!",
+     "who": "bit"
+    },
+    {
+     "id": "loops",
+     "start": 162.24,
+     "end": 173.824,
+     "cap": "**Trace:** **CASE OF … OTHERWISE … ENDCASE** handles clean multi-way selection. **FOR … TO … NEXT** is **count-controlled** for an exact repeat count. Now compare the two **condition-controlled** loop gates!",
+     "who": "trace"
+    },
+    {
+     "id": "whilerep",
+     "start": 174.164,
+     "end": 185.62,
+     "cap": "**Trace:** **WHILE … DO … ENDWHILE** is **pre-condition** — tests at the top, running **0 or more times**. **REPEAT … UNTIL** is **post-condition** — tests at the bottom, running **at least once** until **TRUE**!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "title": "Standard algorithms & Bubble Sort",
+   "short": "Search & Sort",
+   "card": true,
+   "start": 186.52,
+   "end": 306.905,
+   "lines": [
+    {
+     "id": "totcnt",
+     "start": 188.32,
+     "end": 199.733,
+     "cap": "**Mr Teo:** For **totalling** and **counting**, set **Total ← 0** and **PassCount ← 0** **BEFORE** the loop, add **Total ← Total + Value** inside, and compute **Average ← Total / Count** **AFTER**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "arctic",
+     "start": 200.073,
+     "end": 214.879,
+     "cap": "**Priya:** On Arctic readings **−12, −5, −19, −8, −14**, setting **MaxTemp ← 0** meant nothing beat 0, printing a fake **0 °C**! And **Min ← 0** breaks positive scores too!",
+     "who": "priya"
+    },
+    {
+     "id": "minmax",
+     "start": 215.219,
+     "end": 226.717,
+     "cap": "**Trace:** Initialise both **Max** and **Min** to the **first item** (**Scores[1]**) and loop from index **2** — or use extreme opposites like **−9999** and **9999**!",
+     "who": "trace"
+    },
+    {
+     "id": "linear",
+     "start": 227.057,
+     "end": 239.047,
+     "cap": "**Bit:** **Linear Search** checks a 1D array sequentially from index **1** until **Found = TRUE** OR **Index > Length**. It works on **unsorted** lists and stops as soon as **Found** turns **TRUE**!",
+     "who": "bit"
+    },
+    {
+     "id": "swap3",
+     "start": 239.387,
+     "end": 251.931,
+     "cap": "**Mr Teo:** **Bubble Sort** compares adjacent items and swaps out-of-order pairs. Never write **A ← B; B ← A** or **A** is lost! Always use **Temp**: **Temp ← A**, **A ← B**, **B ← Temp**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "pass1",
+     "start": 252.271,
+     "end": 267.076,
+     "cap": "**Bit:** Watch **Pass 1** ascending on **[42, 17, 35, 9]**! **42** swaps past **17**, **35**, and **9** into **[17, 35, 9, 42]** — **3 comparisons, 3 swaps**, locking **42** at the end!",
+     "who": "bit"
+    },
+    {
+     "id": "opt2",
+     "start": 267.416,
+     "end": 277.933,
+     "cap": "**Trace:** Two CIE optimisations: shrink **Last ← Last − 1** each pass to skip the sorted tail, and reset **Swap ← FALSE** each pass so **UNTIL Swap = FALSE** exits early!",
+     "who": "trace"
+    },
+    {
+     "id": "workedbs",
+     "start": 278.273,
+     "end": 292.375,
+     "cap": "**Trace:** Trace **[15, 8, 22, 30]** (**Last ← 3**). Pass 1 swaps **(15, 8)** → **[8, 15, 22, 30]**, leaves next two pairs (**3 comparisons, 1 swap**, **Last ← 2**). Pass 2 checks two pairs (**0 swaps**), stops!",
+     "who": "trace"
+    },
+    {
+     "id": "bstotal",
+     "start": 292.715,
+     "end": 306.005,
+     "cap": "**Priya:** Total: **2 passes** (including that 0-swap check pass!), **5 comparisons** (**3 + 2**), and **1 swap**! Shrinking **Last** caps total comparisons at **n(n − 1) / 2**.",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "validation",
+   "title": "Validation vs verification",
+   "short": "Valid vs Verify",
+   "card": true,
+   "start": 306.905,
+   "end": 408.476,
+   "lines": [
+    {
+     "id": "nurse",
+     "start": 308.705,
+     "end": 320.225,
+     "cap": "Hospital desk: a chart reads age **28**, but the nurse's finger slips and types **82**. The range check (**0 to 120**) accepts **82** happily!",
+     "who": "narr"
+    },
+    {
+     "id": "valdef",
+     "start": 320.565,
+     "end": 331.893,
+     "cap": "**Mr Teo:** **Validation** is an **automated software check** that data is **reasonable or sensible** and obeys set rules — NEVER that it is **accurate**, and never circularly 'valid'!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sixhook",
+     "start": 332.233,
+     "end": 343.433,
+     "cap": "**Priya:** Six CIE validation checks — **R-L-T-P-F-C**, **Real Lions Take Pride Finding Cheetahs**: **Range**, **Length**, **Type**, **Presence**, **Format**, and **Check digit**!",
+     "who": "priya"
+    },
+    {
+     "id": "val123",
+     "start": 343.773,
+     "end": 356.296,
+     "cap": "**Gate:** First three! **Range**: between min and max (mark **0..100**, month **1..12**). **Length**: character count (password ≥ **8**). **Type**: right data type (INTEGER rejects **2.5** or **three**).",
+     "who": "gate"
+    },
+    {
+     "id": "val456",
+     "start": 356.636,
+     "end": 371.42,
+     "cap": "**Gate:** Next three! **Presence**: mandatory field not blank (**Input <> \"\"**). **Format**: letter-digit pattern like **DD/MM/YYYY** or **AB1234**. **Check digit**: calculated final digit (**ISBN-13**, **Modulo-11**) catching typos!",
+     "who": "gate"
+    },
+    {
+     "id": "verdef",
+     "start": 371.76,
+     "end": 383.451,
+     "cap": "**Trace:** What catches **28** mistyped as **82**? **Verification** — checking data was **accurately copied** from source without transcription errors, though it cannot judge source sensibility.",
+     "who": "trace"
+    },
+    {
+     "id": "ver2",
+     "start": 383.791,
+     "end": 397.039,
+     "cap": "**Mr Teo:** Two CIE verification methods: **Double entry** — typing data twice so software flags mismatches (**verification**, NOT validation!) — and **Visual check**, comparing screen to paper.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "combo",
+     "start": 397.379,
+     "end": 407.576,
+     "cap": "**Priya:** A banking password uses both! **Presence**, **Length** (12+ chars), and **Format** are **validation**, while Confirm Password is **Double entry verification**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "title": "Normal, abnormal, extreme & boundary",
+   "short": "Test Data",
+   "card": true,
+   "start": 408.476,
+   "end": 499.253,
+   "lines": [
+    {
+     "id": "setup",
+     "start": 410.276,
+     "end": 419.279,
+     "cap": "**Trace:** Suppose a program accepts whole-number marks from **1 to 100 inclusive**. CIE classifies test inputs into **four exact categories**.",
+     "who": "trace"
+    },
+    {
+     "id": "normab",
+     "start": 419.619,
+     "end": 432.803,
+     "cap": "**Bit:** **Normal** data sits safely inside — **45** or **73** — **accepted**. **Abnormal (erroneous)** data sits outside or has the wrong type — **−12**, **250**, or **Pass** — **rejected**.",
+     "who": "bit"
+    },
+    {
+     "id": "extreme",
+     "start": 433.143,
+     "end": 444.129,
+     "cap": "**Trace:** Danger zone! **Extreme data** is ONLY the smallest and largest **ACCEPTED** values right ON the limits: **1** and **100** ONLY! **0** and **101** are **NOT** extreme!",
+     "who": "trace"
+    },
+    {
+     "id": "boundary",
+     "start": 444.469,
+     "end": 457.568,
+     "cap": "**Trace:** **Boundary data** is ALWAYS a **PAIR** straddling a limit — one **accepted** plus one adjacent **rejected**! Lower pair: **0 (rejected) & 1 (accepted)**. Upper: **100 (accepted) & 101 (rejected)**!",
+     "who": "trace"
+    },
+    {
+     "id": "whyoff",
+     "start": 457.908,
+     "end": 474.847,
+     "cap": "**Mr Teo:** If code says **Mark > 1 AND Mark < 100** instead of **>=** and **<=**, Normal (**50**) and Abnormal (**200**) pass! Only **boundary pairs** catch off-by-one bugs — like avionics testing **9999** vs **10000 ft**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "tickets",
+     "start": 475.187,
+     "end": 489.565,
+     "cap": "**Priya:** Group tickets **2 to 20 inclusive**: Normal **10** (accepted); Abnormal **55** or **ten** (rejected); Extreme **2 & 20** (accepted); Upper boundary pair **20 (accepted) & 21 (rejected)**!",
+     "who": "priya"
+    },
+    {
+     "id": "hookeb",
+     "start": 489.905,
+     "end": 498.353,
+     "cap": "**Trace:** Hook: **Extreme = Edge ACCEPTED · Boundary = BOTH sides of the Border** — always give both numbers plus accepted or rejected!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "trace",
+   "title": "Trace tables & debugging logic",
+   "short": "Trace Tables",
+   "card": true,
+   "start": 499.253,
+   "end": 619.02,
+   "lines": [
+    {
+     "id": "rules",
+     "start": 501.053,
+     "end": 512.019,
+     "cap": "**Trace:** A **trace table** dry-runs every variable and output step by step. Rules: **initialisations** first, write **only changes**, **new row** per loop, and exact **OUTPUT** — no quotes!",
+     "who": "trace"
+    },
+    {
+     "id": "dry1a",
+     "start": 512.359,
+     "end": 524.348,
+     "cap": "**Trace:** Dry-run this max finder on **14, 29, 18**. Init: **Best ← 0**. **Count = 1**, **Num = 14**: **14 > 0** is TRUE → **Best = 14**. Cross **14** off your list!",
+     "who": "trace"
+    },
+    {
+     "id": "dry1b",
+     "start": 524.688,
+     "end": 536.784,
+     "cap": "**Trace:** **Count = 2**, **Num = 29**: **29 > 14** → **Best = 29**. **Count = 3**, **Num = 18**: **18 > 29** is FALSE — leave **Best** blank! Loop ends and **OUTPUT** prints **29**!",
+     "who": "trace"
+    },
+    {
+     "id": "dry2",
+     "start": 537.124,
+     "end": 549.775,
+     "cap": "**Bit:** Trace **WHILE X >= 4** on **X = 13, Count = 0**: subtract **4**, increment **Count**. Steps: **(9, 1)**, **(5, 2)**, **(1, 3)**. Now **1 >= 4** is FALSE — **OUTPUT Count** prints **3**!",
+     "who": "bit"
+    },
+    {
+     "id": "demorgan",
+     "start": 550.115,
+     "end": 559.779,
+     "cap": "**Gate:** Fix Priya's range bug! **Mark < 0 AND Mark > 100** is ALWAYS **FALSE** — no number is both negative AND over 100! Accept inside with **AND**; reject outside with **OR** (**< 0 OR > 100**)!",
+     "who": "gate"
+    },
+    {
+     "id": "buggy",
+     "start": 560.119,
+     "end": 574.455,
+     "cap": "**Mr Teo:** Find **three bugs** in code meant to input **50 positive weights** and output the **lightest**: Line 1 **Min ← 0**, Line 2 **Count ← 1**, Line 5 **IF Weight > Min**, Line 7 **UNTIL Count = 50**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "fix12",
+     "start": 574.795,
+     "end": 590.944,
+     "cap": "**Priya:** Bug 1, Line 1: **Min ← 0** beats every positive weight — set **Min ← 999999** or the first input! Bug 2, Line 5: **Weight > Min** finds the **heaviest** — flip to **Weight < Min**!",
+     "who": "priya"
+    },
+    {
+     "id": "fix3",
+     "start": 591.284,
+     "end": 602.719,
+     "cap": "**Trace:** Bug 3 — classic **off-by-one**! **Count ← 1** incrementing to **UNTIL Count = 50** loops only **49 times**! Fix: set **Count ← 0**, OR stop **UNTIL Count > 50**!",
+     "who": "trace"
+    },
+    {
+     "id": "suspects",
+     "start": 603.059,
+     "end": 618.12,
+     "cap": "**Mr Teo:** Check four suspects in order: **1) Initialisations**, **2) Off-by-one loop counts**, **3) < vs > and AND vs OR**, and **4) Inside vs Outside the loop** — like **Total ← 0** resetting inside!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 619.02,
+   "end": 715.3,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 620.82,
+     "end": 627.732,
+     "cap": "**Trace:** Three memory hooks and six CIE 0478 Paper 2 traps — lock these in for spotless marks.",
+     "who": "trace"
+    },
+    {
+     "id": "hooks",
+     "start": 628.072,
+     "end": 644.243,
+     "cap": "**Priya:** **PDLC**: **A-D-C-T** (Analysis, Design, Coding, Testing). **6 Checks**: **R-L-T-P-F-C** (Range, Length, Type, Presence, Format, Check digit). **Extreme = Edge ACCEPTED · Boundary = BOTH sides**!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 644.583,
+     "end": 656.892,
+     "cap": "**Mr Teo:** Trap 1: saying validation checks data is **correct** or **valid**. Write **reasonable or sensible** (automated); **Double entry** and **Visual check** are **verification** (accurate copying)!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t2",
+     "start": 657.232,
+     "end": 670.779,
+     "cap": "**Trace:** Trap 2: calling **0 and 101** extreme for **1..100**, or giving one number for boundary! **Extreme** = **1 & 100** (accepted); **Boundary** = a **pair** (**0 & 1**, or **100 & 101**)!",
+     "who": "trace"
+    },
+    {
+     "id": "t3",
+     "start": 671.119,
+     "end": 685.796,
+     "cap": "**Priya:** Trap 3: setting **Min ← 0** on positive data, or placing **Total ← 0** or **OUTPUT Average** inside the loop! Set **Min ← Arr[1]** (or **9999**), set up before, output after!",
+     "who": "priya"
+    },
+    {
+     "id": "t4",
+     "start": 686.136,
+     "end": 695.693,
+     "cap": "**Bit:** Trap 4: swapping without **Temp** (overwriting your first value!), or forgetting Bubble Sort's final **0-swap verification pass** when counting passes!",
+     "who": "bit"
+    },
+    {
+     "id": "t5",
+     "start": 696.033,
+     "end": 704.716,
+     "cap": "**Gate:** Trap 5: putting **INPUT/OUTPUT** in a Rectangle instead of a **Parallelogram**, or leaving **Decision diamond** exits unlabelled without **Yes/No**!",
+     "who": "gate"
+    },
+    {
+     "id": "t6",
+     "start": 705.056,
+     "end": 714.4,
+     "cap": "**Trace:** Trap 6: using **AND** to reject out-of-range inputs (**X < 0 AND X > 100** — use **OR**!), or writing quotes and working in a trace table's **OUTPUT** column!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 715.3,
+   "end": 847.317,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 717.1,
+     "end": 723.18,
+     "cap": "**Trace:** Five rapid CIE Paper 2 questions! Call out each answer before the timer ring closes.",
+     "who": "trace"
+    },
+    {
+     "id": "q1",
+     "start": 723.52,
+     "end": 729.685,
+     "cap": "**Mr Teo:** Question 1: How does **validation** differ from **verification** — and which one is **Double entry**?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a1",
+     "start": 734.025,
+     "end": 743.412,
+     "cap": "**Priya:** **Validation** checks data is **reasonable/sensible** automatically; **verification** checks **accurate copying** — so **Double entry** is **verification**!",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 743.752,
+     "end": 750.856,
+     "cap": "**Gate:** Question 2: For valid integers **1 to 100 inclusive**, state both **extreme** values and the **upper boundary** pair.",
+     "who": "gate"
+    },
+    {
+     "id": "a2",
+     "start": 755.196,
+     "end": 762.641,
+     "cap": "**Trace:** **Extreme**: **1** and **100** (both accepted). **Upper boundary pair**: **100** (accepted) and **101** (rejected)!",
+     "who": "trace"
+    },
+    {
+     "id": "q3",
+     "start": 762.981,
+     "end": 768.315,
+     "cap": "**Bit:** Question 3: What is the minimum run count of a **WHILE** loop versus a **REPEAT…UNTIL** loop?",
+     "who": "bit"
+    },
+    {
+     "id": "a3",
+     "start": 772.655,
+     "end": 779.759,
+     "cap": "**Bit:** **WHILE** (pre-condition) can run **0 times**; **REPEAT…UNTIL** (post-condition) ALWAYS runs **at least 1 time**!",
+     "who": "bit"
+    },
+    {
+     "id": "q4",
+     "start": 780.099,
+     "end": 788.717,
+     "cap": "**Trace:** Question 4: On **[15, 8, 22, 30]**, how many passes, comparisons, and swaps does optimised ascending **Bubble Sort** perform?",
+     "who": "trace"
+    },
+    {
+     "id": "a4",
+     "start": 793.057,
+     "end": 799.159,
+     "cap": "**Trace:** **2 passes** (including the 0-swap check pass), **5 comparisons** (**3 + 2**), and **1 swap**!",
+     "who": "trace"
+    },
+    {
+     "id": "q5",
+     "start": 799.499,
+     "end": 809.867,
+     "cap": "**Mr Teo:** Question 5: Trace **Count ← 0; WHILE X >= 4 DO X ← X − 4; Count ← Count + 1 ENDWHILE; OUTPUT Count** for **X = 13**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a5",
+     "start": 814.207,
+     "end": 821.417,
+     "cap": "**Priya:** **3**! **X** steps **13 → 9 → 5 → 1** as **Count** hits **3**, then **1 >= 4** is FALSE and **OUTPUT** prints **3**!",
+     "who": "priya"
+    },
+    {
+     "id": "outro",
+     "start": 821.757,
+     "end": 831.891,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 algorithm and trace-table questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 832.231,
+     "end": 839.441,
+     "cap": "**Priya:** I scored **100** on the re-test! Wait — checking the **upper boundary**, Mr Teo: can I get **101**?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 839.781,
+     "end": 846.117,
+     "cap": "**Trace:** **101** is **REJECTED**, Priya! Stick to **100** — the largest **accepted extreme** value!",
+     "who": "trace"
+    }
+   ]
+  }
+ ],
+ "total": 847.317
+}

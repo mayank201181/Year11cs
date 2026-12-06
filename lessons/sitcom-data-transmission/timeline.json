@@ -1,0 +1,556 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The COMINGPUT Incident",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 60.567,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 6.467,
+     "cap": "Room C3, Singapore. Two weeks before CIE 0478 Paper 1.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 6.807,
+     "end": 16.279,
+     "cap": "**Priya:** Mr Teo, the lab is cursed! I sent **COMPUTING** in three packets and it arrived as **COMINGPUT** — and my ten-metre parallel cable scrambled a byte!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 16.619,
+     "end": 27.947,
+     "cap": "**Mr Teo:** Not cursed — out-of-order packets and **data skew**. Just like your mock exam putting **CRC** in the header, calling **USB** parallel, and trusting one parity bit.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "priya2",
+     "start": 28.287,
+     "end": 34.921,
+     "cap": "**Priya:** How do packets, serial wires, USB, parity blocks, check digits, and ARQ all fit together?",
+     "who": "priya"
+    },
+    {
+     "id": "bit1",
+     "start": 35.261,
+     "end": 41.64,
+     "cap": "**Bit:** Enter **Bit**! I ride in packet payloads, march single-file down serial wires, and flip parity bits.",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 41.98,
+     "end": 46.844,
+     "cap": "**Gate:** I am **Gate** — directing routers, duplex lanes, and USB voltage handshakes.",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 47.184,
+     "end": 54.629,
+     "cap": "**Trace:** And I am **Trace** — auditing parity crosshairs, ISBN-13 sums, and ARQ timeouts before Cambridge does.",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 54.969,
+     "end": 58.767,
+     "cap": "**STACK OVERFLOWED** — Episode 3: The COMINGPUT Incident.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "packets",
+   "title": "Data packets & packet switching",
+   "short": "Packet Switching",
+   "card": true,
+   "start": 60.567,
+   "end": 163.887,
+   "lines": [
+    {
+     "id": "split",
+     "start": 62.367,
+     "end": 74.889,
+     "cap": "**Mr Teo:** Reserving one continuous wire blocks everyone — and one broken link restarts from zero. Networks instead slice files into **data packets** of around **64 KiB**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "header",
+     "start": 75.229,
+     "end": 85.491,
+     "cap": "**Bit:** Hook **H-P-T**: **Head, Pack, Tail**! The **Header** holds **sender IP**, **destination IP**, **packet sequence number**, **total packets**, and **hop counter (TTL)**.",
+     "who": "bit"
+    },
+    {
+     "id": "payload",
+     "start": 85.831,
+     "end": 98.588,
+     "cap": "**Gate:** The **Payload** carries the actual user data (~**64 KiB**). The **Trailer** holds the **end-of-packet marker** plus an error check like a **Cyclic Redundancy Check (CRC)** — NEVER put CRC in the header!",
+     "who": "gate"
+    },
+    {
+     "id": "count",
+     "start": 98.928,
+     "end": 116.08,
+     "cap": "**Trace:** How many **64 KiB** packets hold **2 MiB**? Since **1 MiB = 1024 KiB**, **2 × 1024 = 2048 KiB**. Divide **2048 ÷ 64 = 32 packets**! Shortcut: **16 per MiB**, so **3 MiB = 48**.",
+     "who": "trace"
+    },
+    {
+     "id": "switch1",
+     "start": 116.42,
+     "end": 127.172,
+     "cap": "**Gate:** In **packet switching**, **routers** — devices linking network paths — read each header's **destination IP** and forward packets independently along the **fastest, least congested route**.",
+     "who": "gate"
+    },
+    {
+     "id": "switch2",
+     "start": 127.512,
+     "end": 140.376,
+     "cap": "**Bit:** Each router decrements the **hop counter**; at **0**, lost zombie packets are discarded. Because routes vary, **Packet 1 (COM)** and **Packet 3 (ING)** beat busy **Packet 2 (PUT)**!",
+     "who": "bit"
+    },
+    {
+     "id": "reasm",
+     "start": 140.716,
+     "end": 150.679,
+     "cap": "**Priya:** So the receiver checks each trailer's **CRC**, buffers all three, and **reorders by sequence number 1, 2, 3** — rebuilding **COMPUTING**, not **COMINGPUT**!",
+     "who": "priya"
+    },
+    {
+     "id": "pros",
+     "start": 151.019,
+     "end": 162.987,
+     "cap": "**Mr Teo:** Pros: shared lines, automatic detours around failures, high bandwidth. Cons: packets can be lost and re-sent, plus reordering **latency and jitter** on live calls.",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Serial, parallel & direction modes",
+   "short": "Serial & Duplex",
+   "card": true,
+   "start": 163.887,
+   "end": 253.256,
+   "lines": [
+    {
+     "id": "choice",
+     "start": 165.687,
+     "end": 174.988,
+     "cap": "**Mr Teo:** Every CIE link combines two choices: **direction** (**Simplex**, **Half-Duplex**, **Full-Duplex**) and **method** (**Serial** or **Parallel**).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "dir",
+     "start": 175.328,
+     "end": 191.328,
+     "cap": "**Gate:** **Simplex** is a one-way street — **one direction only** (keyboard, radio). **Half-Duplex** is a single-lane bridge — **both ways, NOT at the same time** (walkie-talkies). **Full-Duplex** is a dual carriageway — **both ways simultaneously** (broadband, phone calls)!",
+     "who": "gate"
+    },
+    {
+     "id": "simtrap",
+     "start": 191.668,
+     "end": 201.14,
+     "cap": "**Priya:** Mark-scheme rule! Half-Duplex is NOT one-way — ALWAYS write **simultaneously** (or **at the same time**) to separate Half-Duplex from Full-Duplex!",
+     "who": "priya"
+    },
+    {
+     "id": "serial",
+     "start": 201.48,
+     "end": 211.4,
+     "cap": "**Bit:** **Serial** sends **one bit at a time** along a **single wire** — thinner, cheaper cables, **zero data skew**, minimal **crosstalk**, ideal over **long distances**!",
+     "who": "bit"
+    },
+    {
+     "id": "parallel",
+     "start": 211.74,
+     "end": 227.015,
+     "cap": "**Bit:** **Parallel** sends **multiple bits simultaneously** down several wires — fast over **short internal distances** like CPU buses. Over ten metres, wires deliver bits unsynchronised (**data skew**) and leak electromagnetic **crosstalk**!",
+     "who": "bit"
+    },
+    {
+     "id": "myth",
+     "start": 227.355,
+     "end": 238.448,
+     "cap": "**Gate:** Never say 'parallel is always faster' or 'wires get tangled'! Parallel wins **at the same clock speed over very short runs**; externally, **serial** runs faster cleanly with zero skew.",
+     "who": "gate"
+    },
+    {
+     "id": "classify",
+     "start": 238.788,
+     "end": 252.356,
+     "cap": "**Trace:** Two exam links! An internal **32-bit CPU-to-RAM bus** takes turns over millimetres: **Half-duplex parallel**. A **50 km subsea fibre-optic video call** talks both ways over oceans: **Full-duplex serial**!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "usb",
+   "title": "Universal Serial Bus (USB)",
+   "short": "USB Interface",
+   "card": true,
+   "start": 253.256,
+   "end": 339.021,
+   "lines": [
+    {
+     "id": "what",
+     "start": 255.056,
+     "end": 266.128,
+     "cap": "**Mr Teo:** **USB** means **Universal Serial Bus** — NEVER 'System Bus', NEVER parallel! It is an industry-standard **asynchronous serial** link sending one bit at a time.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "wires",
+     "start": 266.468,
+     "end": 282.596,
+     "cap": "**Bit:** Inside a **4-wire shielded USB cable**: **Red** is **+5V power (VBUS)**, **Black** is **Ground**, and twisted **White (D−)** and **Green (D+)** carry **serial data** while shielding blocks noise. **USB-C** adds a **symmetrical, reversible** plug!",
+     "who": "bit"
+    },
+    {
+     "id": "pnp1",
+     "start": 282.936,
+     "end": 292.899,
+     "cap": "**Gate:** Plug in a USB device — CIE's **3-step sequence**! Step 1: the computer **automatically detects** the device from a small **voltage change** on the data wires.",
+     "who": "gate"
+    },
+    {
+     "id": "pnp2",
+     "start": 293.239,
+     "end": 305.441,
+     "cap": "**Gate:** Step 2: the device is **automatically recognised** and the OS searches for its **device driver** (hardware translator software). Step 3: the **device driver loads**, or the user is prompted to install it!",
+     "who": "gate"
+    },
+    {
+     "id": "pros",
+     "start": 305.781,
+     "end": 324.747,
+     "cap": "**Priya:** Four **USB pros**: automatic plug-and-play, industry standard, **+5V power** for small devices, foolproof connectors (one-way USB-A; reversible USB-C), plus backward compatibility! Main drawback: passive cables cap at **~5 metres**!",
+     "who": "priya"
+    },
+    {
+     "id": "power",
+     "start": 325.087,
+     "end": 338.121,
+     "cap": "**Trace:** Beyond **5 metres**, signal loss needs a **powered USB hub or repeater** — so a **3.5 m** printer cable works cleanly! And +5V powers mice or phones, NOT a heavy laser-printer heater.",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "parity",
+   "title": "Parity, parity blocks, checksum & echo",
+   "short": "Parity & Checks",
+   "card": true,
+   "start": 339.021,
+   "end": 465.275,
+   "lines": [
+    {
+     "id": "noise",
+     "start": 340.821,
+     "end": 353.429,
+     "cap": "**Mr Teo:** Interference, crosstalk, or power surges can flip **0 to 1** or **1 to 0** in transit. Let's audit all four CIE transmission checks, starting with **parity bits**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "pcalc",
+     "start": 353.769,
+     "end": 372.073,
+     "cap": "**Bit:** **Even Parity** keeps total **1s** even; **Odd Parity** keeps total **1s** odd. Take 7 data bits **1011001** — **4 ones**. Even Parity adds MSB **0** → **01011001**; Odd Parity adds **1** → **11011001**!",
+     "who": "bit"
+    },
+    {
+     "id": "podd",
+     "start": 372.413,
+     "end": 387.432,
+     "cap": "**Priya:** My turn! Odd Parity on **1101000** — **3 ones**, already odd, so the parity bit is **0** → **01101000**! Always include the parity bit in your count!",
+     "who": "priya"
+    },
+    {
+     "id": "blind",
+     "start": 387.772,
+     "end": 405.201,
+     "cap": "**Gate:** Single parity's **blind spot**! If **2 bits** (or any **even number**) flip — or swap **01 to 10** — **01011001** becomes **01101001**, STILL 4 ones! Undetected — and even on 1 flip, it cannot say WHICH bit broke!",
+     "who": "gate"
+    },
+    {
+     "id": "block1",
+     "start": 405.541,
+     "end": 422.587,
+     "cap": "**Trace:** Enter the **2D Parity Block**! Every **row** byte has parity, PLUS a bottom **Parity Byte** checks every **column** (**Bit 1–8**). In this **Even Parity Block**, Bytes 1, 2, and 4 have **4 ones** (✓), but **Byte 3** (**1 1 0 0 1 0 0 0**) has **3 ones** (✗)!",
+     "who": "trace"
+    },
+    {
+     "id": "block2",
+     "start": 422.927,
+     "end": 437.753,
+     "cap": "**Trace:** Scan every column through the Parity Byte! Only **Bit Column 5** has **1 one** (odd ✗)! Crosshair = **(Byte 3, Bit 5)** — flip **1 to 0** to auto-correct! Always check whether exam columns start at Bit 1 or Bit 0!",
+     "who": "trace"
+    },
+    {
+     "id": "checksum",
+     "start": 438.093,
+     "end": 452.472,
+     "cap": "**Mr Teo:** Third: **Checksum**. Sender computes a mathematical summary value on a **block of bytes** and sends both. Receiver **recalculates** with the **exact same algorithm** and compares — mismatch requests retransmission.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "echo",
+     "start": 452.812,
+     "end": 464.375,
+     "cap": "**Priya:** Fourth: **Echo Check** — receiver sends a copy **back to the sender** to compare. Two drawbacks: it **doubles traffic**, and you **cannot tell if the error happened outward or on the return echo**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "checkarq",
+   "title": "Check digits (ISBN-13) & ARQ",
+   "short": "ISBN-13 & ARQ",
+   "card": true,
+   "start": 465.275,
+   "end": 600.019,
+   "lines": [
+    {
+     "id": "cdiff",
+     "start": 467.075,
+     "end": 483.245,
+     "cap": "**Mr Teo:** Crucial split! Parity, Checksums, and Echo Checks catch **network transmission errors**. A **check digit** is appended to **ISBN-13**, barcodes, bank accounts, or VINs to catch **human data-entry and scanning errors**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "fourerr",
+     "start": 483.585,
+     "end": 500.076,
+     "cap": "**Priya:** Check digits catch **four errors**: an **incorrect digit** (5327), **adjacent transposition** (5872 for 5827), **omitted or extra digits**, and **phonetic errors** like **13** for **30**!",
+     "who": "priya"
+    },
+    {
+     "id": "weights",
+     "start": 500.416,
+     "end": 513.664,
+     "cap": "**Bit:** Plain sums miss swaps since **8 + 0 = 0 + 8**! ISBN-13 weights odd positions **×1** and even positions **×3**, turning **8×1 + 0×3 = 8** into **0×1 + 8×3 = 24** — swap caught!",
+     "who": "bit"
+    },
+    {
+     "id": "isbn1",
+     "start": 514.004,
+     "end": 533.865,
+     "cap": "**Trace:** Calculate **ISBN-13** for **9 7 8 0 5 2 1 6 8 0 4 6**! Odd positions: **9 + 8 + 5 + 1 + 8 + 4 = 35**. Even positions: **7 + 0 + 2 + 6 + 0 + 6 = 21**, times **3 = 63**.",
+     "who": "trace"
+    },
+    {
+     "id": "isbn2",
+     "start": 534.205,
+     "end": 554.173,
+     "cap": "**Trace:** Total: **35 + 63 = 98**. **98 MOD 10 = 8**; **10 − 8 = 2** → **978-0-521-68046-2**! Trap: if remainder is **0**, check digit is **0**, NEVER **10**! (**Modulo-11** weights 2, 3, 4 right-to-left, writing **X** for 10.)",
+     "who": "trace"
+    },
+    {
+     "id": "arqdef",
+     "start": 554.513,
+     "end": 567.569,
+     "cap": "**Gate:** Finally, **Automatic Repeat Query (ARQ)** — NOT a bit sum, but an **error-control protocol** pairing **CRC or checksum** with **Positive/Negative Acknowledgements (ACK / NAK)** and a **Timeout** timer!",
+     "who": "gate"
+    },
+    {
+     "id": "arq1",
+     "start": 567.909,
+     "end": 582.245,
+     "cap": "**Gate:** Step 1: Sender transmits Packet 1 and starts a **timeout timer**. Step 2: Receiver runs **CRC** — if corrupted, it sends a **Negative ACK (NAK)**; if lost completely, **no ACK arrives before timeout expires**!",
+     "who": "gate"
+    },
+    {
+     "id": "arq2",
+     "start": 582.585,
+     "end": 599.119,
+     "cap": "**Bit:** Step 3: On a **NAK** or **timeout**, Sender **automatically retransmits** and resets the timer! Step 4: Clean arrival returns a **Positive ACK** — repeating until ACK arrives or a **preset retry limit** is hit! Hook: **A-T-R-L**!",
+     "who": "bit"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 600.019,
+   "end": 685.461,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 601.819,
+     "end": 608.645,
+     "cap": "**Mr Teo:** Three memory hooks and six CIE 0478 traps — lock these in for Paper 1.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 608.985,
+     "end": 621.572,
+     "cap": "**Priya:** **H-P-T** (Header, Payload, Trailer); **One-Way, Single-Lane Bridge, Dual Carriageway** (Simplex, Half, Full-Duplex); and **A-T-R-L** (**A**CK/NAK, **T**imeout, **R**etransmit, **L**imit)!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 621.912,
+     "end": 630.637,
+     "cap": "**Gate:** Trap 1: putting **CRC** in the **Header**. Header holds **IPs, sequence #, and hop count**; **Trailer** holds the **end marker and CRC**!",
+     "who": "gate"
+    },
+    {
+     "id": "t2",
+     "start": 630.977,
+     "end": 640.257,
+     "cap": "**Bit:** Trap 2: dropping **simultaneously** in Duplex or Parallel definitions — or saying wires 'get tangled' instead of **data skew** and **crosstalk**!",
+     "who": "bit"
+    },
+    {
+     "id": "t3",
+     "start": 640.597,
+     "end": 652.053,
+     "cap": "**Priya:** Trap 3: calling USB 'Universal System Bus' or parallel. **USB** is **Universal Serial Bus** (asynchronous serial, ~**5 m** passive limit)!",
+     "who": "priya"
+    },
+    {
+     "id": "t4",
+     "start": 652.393,
+     "end": 661.823,
+     "cap": "**Trace:** Trap 4: thinking one **parity bit** catches all errors. Any **even number** of flips (like 2 bits) slips past — use a **2D Parity Block** to pinpoint 1 flip!",
+     "who": "trace"
+    },
+    {
+     "id": "t5",
+     "start": 662.163,
+     "end": 675.773,
+     "cap": "**Mr Teo:** Trap 5: confusing **Check Digits** (human data-entry validation) with **Checksums** (network blocks) — or writing ISBN check digit **10** when remainder is **0** (write **0**!)!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t6",
+     "start": 676.113,
+     "end": 684.561,
+     "cap": "**Gate:** Trap 6: omitting **timeout** in **ARQ** (only timeout catches a vanished packet!) — and **Echo Check** cannot tell outward from return errors!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 685.461,
+   "end": 836.743,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 687.261,
+     "end": 694.664,
+     "cap": "**Bit:** Five rapid CIE 0478 questions! Call out each answer before the timer ring closes.",
+     "who": "bit"
+    },
+    {
+     "id": "q1",
+     "start": 695.004,
+     "end": 701.767,
+     "cap": "**Mr Teo:** Question 1: Which packet section holds the **sequence number**, and which holds the **CRC error check**?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a1",
+     "start": 706.107,
+     "end": 713.125,
+     "cap": "**Priya:** **Header** holds the **sequence number** (plus IPs and hop count); **Trailer** holds the **end marker** and **CRC**!",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 713.465,
+     "end": 722.127,
+     "cap": "**Gate:** Question 2: State direction and method for a **50 km subsea fibre-optic video call**, plus the sync fault long parallel cables suffer.",
+     "who": "gate"
+    },
+    {
+     "id": "a2",
+     "start": 726.467,
+     "end": 733.997,
+     "cap": "**Gate:** **Full-duplex serial** (both ways **simultaneously**, 1 bit at a time)! Long parallel cables suffer **data skew** (and **crosstalk**).",
+     "who": "gate"
+    },
+    {
+     "id": "q3",
+     "start": 734.337,
+     "end": 740.14,
+     "cap": "**Bit:** Question 3: Give the **3 USB plug-and-play steps**, plus the max passive cable length.",
+     "who": "bit"
+    },
+    {
+     "id": "a3",
+     "start": 744.48,
+     "end": 755.488,
+     "cap": "**Priya:** **Voltage change** detected → device **automatically recognised** → OS loads the **device driver** (or prompts user). Max passive length: **~5 metres**!",
+     "who": "priya"
+    },
+    {
+     "id": "q4",
+     "start": 755.828,
+     "end": 765.193,
+     "cap": "**Trace:** Question 4: Under **Even Parity**, what parity bit completes **1011001**, and why can single parity miss a **2-bit** flip?",
+     "who": "trace"
+    },
+    {
+     "id": "a4",
+     "start": 769.533,
+     "end": 780.584,
+     "cap": "**Trace:** **0** (**01011001**, since **1011001** already has **4** ones!). If **2** (or any even count of) bits flip, total **1s** stays even!",
+     "who": "trace"
+    },
+    {
+     "id": "q5",
+     "start": 780.924,
+     "end": 794.897,
+     "cap": "**Mr Teo:** Question 5: An ISBN-13 total is **110** (**110 MOD 10 = 0**). What is the check digit, and in **ARQ**, what resends a completely lost packet?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a5",
+     "start": 799.237,
+     "end": 808.581,
+     "cap": "**Bit:** Check digit **0** (NEVER 10!). In ARQ, when no ACK returns, the **timeout** expires and triggers **automatic retransmission**!",
+     "who": "bit"
+    },
+    {
+     "id": "outro",
+     "start": 808.921,
+     "end": 816.772,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 817.112,
+     "end": 825.944,
+     "cap": "**Priya:** Wait, Mr Teo — I sent my canteen lunch order in three packets and packet two hit congestion... it arrived as **CHICKEN PLEASE RICE**!",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 826.284,
+     "end": 835.543,
+     "cap": "**Mr Teo:** Sort by the **sequence numbers** in the headers, Priya — **1, 2, 3** — and unplug that ten-metre parallel cable before lunch skews too.",
+     "who": "mr_teo"
+    }
+   ]
+  }
+ ],
+ "total": 836.743
+}

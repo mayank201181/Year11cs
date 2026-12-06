@@ -1,0 +1,584 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Zero-Click Chaos",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 68.012,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 6.531,
+     "cap": "Room C3, Singapore. Three weeks before CIE 0478 Paper 1.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 6.871,
+     "end": 16.812,
+     "cap": "**Priya:** Mr Teo, chaos! I hit **Prettyprint** and got zero paper, my bank URL redirected with zero clicks, and this chatbot won't fetch my notes!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 17.152,
+     "end": 28.843,
+     "cap": "**Mr Teo:** Four exam traps before assembly: prettyprinting formats code on screen, zero-click redirection is **pharming**, cookies aren't viruses, and chatbots aren't robots.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "priya2",
+     "start": 29.183,
+     "end": 37.673,
+     "cap": "**Priya:** Wait — interrupts, compilers, DNS, HTTPS, asymmetric keys, and Expert Systems are ALL on Paper 1?!",
+     "who": "priya"
+    },
+    {
+     "id": "bit1",
+     "start": 38.013,
+     "end": 46.355,
+     "cap": "**Bit:** Relax! I'm **Bit** — booting operating systems from ROM, catching **ISR** interrupts, and racing compilers against interpreters.",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 46.695,
+     "end": 54.183,
+     "cap": "**Gate:** I'm **Gate** — guarding every **DNS** lookup, **SSL/TLS** padlock, firewall, proxy server, and **asymmetric** key pair.",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 54.523,
+     "end": 62.224,
+     "cap": "**Trace:** And I'm **Trace** — wiring sensor-to-actuator loops, testing the three robot traits, and separating **Expert Systems** from **Machine Learning**!",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 62.564,
+     "end": 66.212,
+     "cap": "**STACK OVERFLOWED** — Episode 5: Zero-Click Chaos.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "title": "Software, OS functions & interrupts",
+   "short": "OS & Interrupts",
+   "card": true,
+   "start": 68.012,
+   "end": 169.967,
+   "lines": [
+    {
+     "id": "stack",
+     "start": 69.812,
+     "end": 84.276,
+     "cap": "**Mr Teo:** **System software** manages hardware (OS, utilities, drivers, translators); **application software** handles user tasks (word processor, spreadsheet, browser — never write brand names!).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "boot",
+     "start": 84.616,
+     "end": 96.52,
+     "cap": "**Bit:** At switch-on, volatile **RAM** is empty. **Firmware** (BIOS or UEFI bootloader in non-volatile **ROM**) runs **POST** checks and loads the **OS kernel** from SSD into RAM.",
+     "who": "bit"
+    },
+    {
+     "id": "hci",
+     "start": 96.86,
+     "end": 111.815,
+     "cap": "**Priya:** First job: **Human–Computer Interface**. **GUI** uses **WIMP** (Windows, Icons, Menus, Pointers) — intuitive, more RAM. **CLI** takes typed commands — fast and low-memory!",
+     "who": "priya"
+    },
+    {
+     "id": "osjobs",
+     "start": 112.155,
+     "end": 124.912,
+     "cap": "**Mr Teo:** Five more OS jobs: **memory management** (RAM and virtual memory), **multitasking** (priority time slices), **peripheral drivers** and buffers, **file management**, and **user security**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "intdef",
+     "start": 125.252,
+     "end": 138.671,
+     "cap": "**Bit:** Press key **k** while streaming music: an **interrupt** pauses the CPU without constant polling. **Hardware** (key press, paper jam); **software** (division by zero, memory conflict).",
+     "who": "bit"
+    },
+    {
+     "id": "isr1",
+     "start": 139.011,
+     "end": 148.184,
+     "cap": "**Trace:** Follow the 5-step hook: **F-P-S-I-R**! First, **finish the current Fetch–Decode–Execute cycle** (never mid-instruction!). Second, check **priority**.",
+     "who": "trace"
+    },
+    {
+     "id": "isr2",
+     "start": 148.524,
+     "end": 158.871,
+     "cap": "**Trace:** Third, save registers (**PC**, **ACC**, **MAR**, **MDR**) onto a **RAM stack**. Fourth, run the **Interrupt Service Routine (ISR)**. Fifth, **restore** saved registers!",
+     "who": "trace"
+    },
+    {
+     "id": "nested",
+     "start": 159.211,
+     "end": 169.067,
+     "cap": "**Gate:** Because that RAM stack is Last-In-First-Out, **nested interrupts** work too: a critical power-fail pushes a second snapshot on top, runs first, and unwinds back!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "translators",
+   "title": "Languages, translators & IDEs",
+   "short": "Translators & IDE",
+   "card": true,
+   "start": 169.967,
+   "end": 265.18,
+   "lines": [
+    {
+     "id": "levels",
+     "start": 171.767,
+     "end": 184.396,
+     "cap": "**Gate:** A CPU executes only binary **machine code**. **High-level languages** are English-like, **portable**, and easy to debug; **assembly** uses CPU-specific **mnemonics** like LDA, ADD, STO.",
+     "who": "gate"
+    },
+    {
+     "id": "asm",
+     "start": 184.736,
+     "end": 197.131,
+     "cap": "**Mr Teo:** For a washing machine chip with **32 KiB of ROM**, use assembly! An **assembler** maps mnemonics **1-to-1** into compact binary with **direct hardware register control**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "studio",
+     "start": 197.471,
+     "end": 209.439,
+     "cap": "**Priya:** NovaGames codes a 50,000-line game: during coding, they want instant line-by-line error stops; at launch, fast speed and hidden source code. That takes **two** translators!",
+     "who": "priya"
+    },
+    {
+     "id": "comp",
+     "start": 209.779,
+     "end": 221.917,
+     "cap": "**Bit:** A **compiler** translates the **entire program** once into a standalone **executable file**. It prints a **full error report** at the end, hides source code, and runs fast without the compiler!",
+     "who": "bit"
+    },
+    {
+     "id": "interp",
+     "start": 222.257,
+     "end": 232.86,
+     "cap": "**Trace:** An **interpreter** translates and runs **line by line**, **halting at the first error** to pinpoint the bug. It produces **no executable** — source code and interpreter are needed every run!",
+     "who": "trace"
+    },
+    {
+     "id": "ide1",
+     "start": 233.2,
+     "end": 245.275,
+     "cap": "**Priya:** Programmers use an **IDE** (**Integrated Development Environment**) combining a **code editor**, **translators**, **syntax error diagnostics**, **auto-completion**, and **auto-correction**.",
+     "who": "priya"
+    },
+    {
+     "id": "ide2",
+     "start": 245.615,
+     "end": 253.828,
+     "cap": "**Trace:** Plus a **runtime environment with debugger** — offering **single-stepping**, **breakpoints**, and a **variable watch window** to inspect live values!",
+     "who": "trace"
+    },
+    {
+     "id": "pretty",
+     "start": 254.168,
+     "end": 264.28,
+     "cap": "**Mr Teo:** And feature seven, Priya: **prettyprinting** formats code **on screen** with colour-coding and automatic indentation — zero connection to paper printers!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "title": "Internet, WWW, DNS, HTTPS & cookies",
+   "short": "Internet & Web",
+   "card": true,
+   "start": 265.18,
+   "end": 361.14,
+   "lines": [
+    {
+     "id": "netwww",
+     "start": 266.98,
+     "end": 281.615,
+     "cap": "**Mr Teo:** Never confuse these! The **Internet** is the global **physical network** of routers, cables, and servers. The **World Wide Web (WWW)** is the **web pages** accessed over it via **HTTP/HTTPS**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "url",
+     "start": 281.955,
+     "end": 293.411,
+     "cap": "**Priya:** Split a **URL** like https://shop.tanglinbooks.sg/cart/checkout.html: **protocol** (https), **domain name** (shop.tanglinbooks.sg), and **file path** (/cart/checkout.html).",
+     "who": "priya"
+    },
+    {
+     "id": "browser",
+     "start": 293.751,
+     "end": 305.42,
+     "cap": "**Bit:** A **web browser** is **application software** that renders **HTML** (plus CSS and JavaScript), provides tabs, navigation, bookmarks, and history, and manages cookies.",
+     "who": "bit"
+    },
+    {
+     "id": "dns",
+     "start": 305.76,
+     "end": 319.328,
+     "cap": "**Gate:** Routers forward packets to numerical **IP addresses** like **203.0.113.42**. First, your browser asks a **DNS server** to look up the domain and return its **IP address**!",
+     "who": "gate"
+    },
+    {
+     "id": "tls",
+     "start": 319.668,
+     "end": 332.788,
+     "cap": "**Gate:** Next, your browser sends an **HTTPS** request. In the **SSL/TLS handshake**, the server sends its **digital certificate** and public key; once verified, both agree on **encrypted session keys**!",
+     "who": "gate"
+    },
+    {
+     "id": "render",
+     "start": 333.128,
+     "end": 342.067,
+     "cap": "**Bit:** The server sends **encrypted HTML, CSS, and media** back; your browser decrypts them and **renders the web page** under the padlock!",
+     "who": "bit"
+    },
+    {
+     "id": "cookie1",
+     "start": 342.407,
+     "end": 347.484,
+     "cap": "**Priya:** Wait — aren't **cookies** spyware programs that infect your hard drive like viruses?!",
+     "who": "priya"
+    },
+    {
+     "id": "cookie2",
+     "start": 347.824,
+     "end": 360.24,
+     "cap": "**Trace:** No! A **cookie** is a tiny **plain-text file**, never executable code! **Session cookies** live in **RAM** and vanish on browser close; **persistent cookies** stay on **SSD/HDD** until expiry.",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Cyber threats, defences & encryption",
+   "short": "Cyber Security",
+   "card": true,
+   "start": 361.14,
+   "end": 479.307,
+   "lines": [
+    {
+     "id": "phish",
+     "start": 362.94,
+     "end": 374.695,
+     "cap": "**Gate:** Classic contrast! **Phishing** sends a fake **email** with a **link** you must **click**. **Pharming** uses malware or a poisoned **DNS server** to redirect a genuine URL automatically — zero clicks!",
+     "who": "gate"
+    },
+    {
+     "id": "attacks",
+     "start": 375.035,
+     "end": 389.093,
+     "cap": "**Trace:** Four more threats: **brute-force attacks** guess passwords automatically (stop with lockouts and **2FA**); **packet sniffers** intercept data; **hacking** is unauthorised access; **social engineering** exploits human trust.",
+     "who": "trace"
+    },
+    {
+     "id": "ddos",
+     "start": 389.433,
+     "end": 399.993,
+     "cap": "**Bit:** In a **DDoS attack** (Distributed Denial of Service), a **botnet** floods one server so real users are blocked. A **proxy server** filters and absorbs the surge!",
+     "who": "bit"
+    },
+    {
+     "id": "mal1",
+     "start": 400.333,
+     "end": 415.416,
+     "cap": "**Mr Teo:** Separate malware! A **virus** attaches to a **host file** and needs **human action**. A **worm** is **standalone** and self-replicates **across networks**. A **Trojan** disguises itself as useful software and opens a backdoor.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "mal2",
+     "start": 415.756,
+     "end": 428.001,
+     "cap": "**Priya:** Plus **spyware keyloggers** recording keystrokes (beaten by **on-screen virtual keyboards**!), **ransomware** encrypting files (recover via **offline backups**!), and **adware** flooding pop-ups.",
+     "who": "priya"
+    },
+    {
+     "id": "defend",
+     "start": 428.341,
+     "end": 443.104,
+     "cap": "**Gate:** Stack defences: a **firewall** checks traffic against rules and blocklists; a **proxy server** caches pages, hides IPs, and screens DDoS; **2FA** adds a phone code or **biometrics**; **access levels** limit roles.",
+     "who": "gate"
+    },
+    {
+     "id": "encrule",
+     "start": 443.444,
+     "end": 455.881,
+     "cap": "**Mr Teo:** Crucial CIE rule: **encryption** scrambles **plaintext** into **ciphertext**. It does **NOT** stop interception or hacking — it makes stolen packets **meaningless** without the decryption key!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sym",
+     "start": 456.221,
+     "end": 467.357,
+     "cap": "**Bit:** **Symmetric encryption** uses **one shared secret key** to encrypt and decrypt. Fast for bulk data, but vulnerable to the **key-exchange problem** if Eve intercepts that key!",
+     "who": "bit"
+    },
+    {
+     "id": "asym",
+     "start": 467.697,
+     "end": 478.407,
+     "cap": "**Gate:** **Asymmetric encryption** pairs an open **Public Key** with a secret **Private Key**. Priya locks her report using **Dr Chen's Public Key**, so ONLY **Dr Chen's Private Key** can decrypt it!",
+     "who": "gate"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "Automated systems, robotics & AI",
+   "short": "Automation & AI",
+   "card": true,
+   "start": 479.307,
+   "end": 595.149,
+   "lines": [
+    {
+     "id": "auto",
+     "start": 481.107,
+     "end": 496.595,
+     "cap": "**Bit:** An **automated system** runs without constant human input — like train braking or greenhouse irrigation. **Sensors** read data, an **ADC** digitises it, a **microprocessor** checks rules, and **actuators** act in a **feedback loop**!",
+     "who": "bit"
+    },
+    {
+     "id": "autopro",
+     "start": 496.935,
+     "end": 511.569,
+     "cap": "**Priya:** Pros: faster reactions, **24/7** consistency, safety in hazardous zones, efficiency. Cons: high initial cost, specialist maintenance, cyber or sensor risks, and unforeseen situations.",
+     "who": "priya"
+    },
+    {
+     "id": "robot",
+     "start": 511.909,
+     "end": 526.672,
+     "cap": "**Mr Teo:** Every **robot** needs **three traits**: a **mechanical structure** with actuators, **electrical components** (sensors, microprocessor), and **programmability**. A software chatbot has no mechanical body — NOT a robot!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "indep",
+     "start": 527.012,
+     "end": 539.791,
+     "cap": "**Trace:** **Independent (autonomous) robots** act without direct human control (warehouse robot, Mars rover); **dependent robots** have a human directly guiding them (surgical arm, factory cobot).",
+     "who": "trace"
+    },
+    {
+     "id": "aitypes",
+     "start": 540.131,
+     "end": 551.011,
+     "cap": "**Gate:** **AI** simulates human reasoning and learning: **Narrow AI** masters one task (chess), **General AI** matches humans broadly, and **Strong AI** surpasses human intelligence.",
+     "who": "gate"
+    },
+    {
+     "id": "expert1",
+     "start": 551.351,
+     "end": 563.724,
+     "cap": "**Trace:** An **Expert System** mimics a specialist using **four parts** — hook **U-I-K-R**: a **User Interface** asks Yes/No prompts and shows diagnoses, while the **Inference Engine** is the **reasoning brain**!",
+     "who": "trace"
+    },
+    {
+     "id": "expert2",
+     "start": 564.064,
+     "end": 579.723,
+     "cap": "**Mr Teo:** In car-fault diagnosis, the Inference Engine applies IF–THEN rules from the **Rule Base** (IF battery under **11.5 V** AND starter clicks THEN faulty alternator) to facts in the **Knowledge Base** (**400** car specs)!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "ml",
+     "start": 580.063,
+     "end": 594.249,
+     "cap": "**Priya:** Contrast **Machine Learning**: trained on **500,000** X-rays, accuracy climbs from **78% to 97%** by **adapting its own models from data** — powering spam filters and fraud detection!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 595.149,
+   "end": 688.464,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 596.949,
+     "end": 602.283,
+     "cap": "**Mr Teo:** Three memory hooks and six high-tariff traps — lock these in for Paper 1.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 602.623,
+     "end": 616.553,
+     "cap": "**Priya:** **F-P-S-I-R** (Finish cycle, Priority, Stack, ISR, Restore). **Phishing** casts an email hook; **Pharming** poisons DNS soil. And **U-I-K-R** (User, Inference, Knowledge, Rules)!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 616.893,
+     "end": 629.011,
+     "cap": "**Mr Teo:** Trap 1: naming **brands** like Microsoft Word, or pausing mid-instruction. Use generic software types, and always finish the **current FDE cycle** first!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t2",
+     "start": 629.351,
+     "end": 641.895,
+     "cap": "**Bit:** Trap 2: calling **prettyprinting** a paper printer feature, or mixing translators. Prettyprinting indents and colour-codes on screen; **compilers** make executables, **interpreters** halt at error one!",
+     "who": "bit"
+    },
+    {
+     "id": "t3",
+     "start": 642.235,
+     "end": 653.328,
+     "cap": "**Gate:** Trap 3: equating the **Internet** with the **WWW**, or calling **cookies** viruses. Internet = physical network; WWW = web pages; cookies = plain-text data!",
+     "who": "gate"
+    },
+    {
+     "id": "t4",
+     "start": 653.668,
+     "end": 664.868,
+     "cap": "**Trace:** Trap 4: mixing **phishing** (email click) with **pharming** (auto-redirect via DNS/malware), or confusing a **virus** (host file + human) with a **worm** (standalone network spreader)!",
+     "who": "trace"
+    },
+    {
+     "id": "t5",
+     "start": 665.208,
+     "end": 676.173,
+     "cap": "**Gate:** Trap 5: claiming **encryption** prevents interception, or flipping keys! Encryption makes stolen data **unreadable**; encrypt with the **recipient's Public Key**, decrypt with their **Private Key**!",
+     "who": "gate"
+    },
+    {
+     "id": "t6",
+     "start": 676.513,
+     "end": 687.564,
+     "cap": "**Priya:** Trap 6: a software chatbot is **NOT a robot**, because it lacks a mechanical body! And never confuse **Knowledge Base** facts, **Rule Base** rules, and the **Inference Engine**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 688.464,
+   "end": 812.545,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 690.264,
+     "end": 695.512,
+     "cap": "**Gate:** Five rapid Paper 1 questions! Call out each answer before the timer ring closes.",
+     "who": "gate"
+    },
+    {
+     "id": "q1",
+     "start": 695.852,
+     "end": 702.167,
+     "cap": "**Trace:** Question 1: When an interrupt arrives, does the CPU stop mid-instruction, and what routine handles it?",
+     "who": "trace"
+    },
+    {
+     "id": "a1",
+     "start": 706.507,
+     "end": 716.277,
+     "cap": "**Trace:** **No!** It finishes its **current FDE cycle**, checks priority, saves registers to a **RAM stack**, and runs the **ISR** (**Interrupt Service Routine**)!",
+     "who": "trace"
+    },
+    {
+     "id": "q2",
+     "start": 716.617,
+     "end": 723.06,
+     "cap": "**Bit:** Question 2: Which translator runs high-level code line by line and halts on the first syntax error?",
+     "who": "bit"
+    },
+    {
+     "id": "a2",
+     "start": 727.4,
+     "end": 732.669,
+     "cap": "**Priya:** An **interpreter**! Then a **compiler** builds the fast standalone executable for release.",
+     "who": "priya"
+    },
+    {
+     "id": "q3",
+     "start": 733.009,
+     "end": 739.729,
+     "cap": "**Gate:** Question 3: Which threat redirects a genuine typed URL to a fake site automatically — with zero clicks?",
+     "who": "gate"
+    },
+    {
+     "id": "a3",
+     "start": 744.069,
+     "end": 750.704,
+     "cap": "**Gate:** **Pharming**! Malicious code on your device or a poisoned **DNS server** auto-redirects — unlike email **phishing**.",
+     "who": "gate"
+    },
+    {
+     "id": "q4",
+     "start": 751.044,
+     "end": 759.236,
+     "cap": "**Mr Teo:** Question 4: Priya emails Dr Chen using asymmetric encryption. Whose exact key encrypts, and whose decrypts?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a4",
+     "start": 763.576,
+     "end": 768.525,
+     "cap": "**Priya:** Encrypt with **Dr Chen's Public Key**, and decrypt with **Dr Chen's Private Key**!",
+     "who": "priya"
+    },
+    {
+     "id": "q5",
+     "start": 768.865,
+     "end": 774.54,
+     "cap": "**Trace:** Question 5: Name the **four** parts of an Expert System — and why a chatbot is NOT a robot.",
+     "who": "trace"
+    },
+    {
+     "id": "a5",
+     "start": 778.88,
+     "end": 787.307,
+     "cap": "**Mr Teo:** **User Interface**, **Inference Engine**, **Knowledge Base**, and **Rule Base** (**U-I-K-R**)! A chatbot lacks a **mechanical structure**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "outro",
+     "start": 787.647,
+     "end": 795.497,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 795.837,
+     "end": 802.195,
+     "cap": "**Priya:** Wait — when Room C3's printer runs out of paper before my mock, is that a **DDoS** cyberattack?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 802.535,
+     "end": 811.345,
+     "cap": "**Mr Teo:** No, Priya. That is a **hardware interrupt** with higher priority than your excuses. And **Prettyprint** still will not print on paper.",
+     "who": "mr_teo"
+    }
+   ]
+  }
+ ],
+ "total": 812.545
+}

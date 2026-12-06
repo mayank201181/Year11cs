@@ -1,0 +1,521 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "The Thrashing Laptop",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 67.841,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 7.491,
+     "cap": "Room C3, Singapore. One week before CIE 0478 Paper 1, Chapter 3: Hardware.",
+     "who": "narr"
+    },
+    {
+     "id": "priya1",
+     "start": 7.831,
+     "end": 18.732,
+     "cap": "**Priya:** Mr Teo, my laptop is crawling! OS **3 GiB**, editor **4**, browser **3** — **10 GiB** on **8 GiB** of RAM, and my screen ignores my wool ski gloves!",
+     "who": "priya"
+    },
+    {
+     "id": "teo1",
+     "start": 19.072,
+     "end": 30.805,
+     "cap": "**Mr Teo:** That is **disk thrashing** plus a **capacitive** screen — and your mock claimed PC counts instructions, smartphones are embedded, RAM saves photos, and farms use a 'water sensor'.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "priya2",
+     "start": 31.145,
+     "end": 39.7,
+     "cap": "**Priya:** Registers, buses, sensors, lasers, floating gates, virtual memory, MAC and IP — how does one machine stay alive?",
+     "who": "priya"
+    },
+    {
+     "id": "bit1",
+     "start": 40.04,
+     "end": 48.083,
+     "cap": "**Bit:** Enter **Bit**! I fire addresses down buses, trap electrons in flash cells, and audit 32-, 48-, and 128-bit IDs!",
+     "who": "bit"
+    },
+    {
+     "id": "gate1",
+     "start": 48.423,
+     "end": 54.545,
+     "cap": "**Gate:** I am **Gate** — guarding the Control Unit, ALU, embedded microcontrollers, and closed-loop actuators.",
+     "who": "gate"
+    },
+    {
+     "id": "trace1",
+     "start": 54.885,
+     "end": 62.096,
+     "cap": "**Trace:** And I am **Trace**, stepping through every register of the Fetch–Decode–Execute cycle before Cambridge takes a mark.",
+     "who": "trace"
+    },
+    {
+     "id": "title",
+     "start": 62.436,
+     "end": 66.041,
+     "cap": "**STACK OVERFLOWED** — Episode 4: The Thrashing Laptop.",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "cpu",
+   "title": "Von Neumann CPU & the FDE cycle",
+   "short": "Von Neumann & FDE",
+   "card": true,
+   "start": 67.841,
+   "end": 163.783,
+   "lines": [
+    {
+     "id": "stored",
+     "start": 69.641,
+     "end": 81.78,
+     "cap": "**Mr Teo:** 1940s ENIAC took days to rewire. In 1945, John von Neumann proposed the **stored-program concept**: **Von Neumann architecture** stores **both instructions and data in the same RAM**.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "regs",
+     "start": 82.12,
+     "end": 98.333,
+     "cap": "**Trace:** Inside sit the **CU** (decodes, sends control signals, clock), **ALU** (maths and logic), and five fast **registers**: **PC** (next address), **MAR** (current address), **MDR** (fetched/written data), **CIR** (current instruction), and **ACC** (ALU results).",
+     "who": "trace"
+    },
+    {
+     "id": "buses",
+     "start": 98.673,
+     "end": 113.585,
+     "cap": "**Bit:** Wire pathways called **buses** link CPU, RAM, and I/O. Hook: **A-One, D-Two, C-Two**! Only the **Address Bus** is **unidirectional** (16 wires = **2¹⁶ = 65,536 bytes = 64 KiB**). **Data** and **Control** are **bidirectional**!",
+     "who": "bit"
+    },
+    {
+     "id": "fde1",
+     "start": 113.925,
+     "end": 128.688,
+     "cap": "**Trace:** Hook: **Please Make My Coffee Immediately**! Copy **PC** to **MAR**; send **MAR** on **Address Bus** + CU **read signal** on **Control Bus**; RAM sends the instruction on **Data Bus** to **MDR**; copy to **CIR** and **increment PC**!",
+     "who": "trace"
+    },
+    {
+     "id": "fde2",
+     "start": 129.028,
+     "end": 142.575,
+     "cap": "**Gate:** **Decode**: **CU** splits **CIR** into **opcode** (operation) and **operand** (data/address) via the **instruction set** (x86/ARM). **Execute**: fetch any operand via **MAR/MDR**, run **ALU**, save to **ACC**, repeat!",
+     "who": "gate"
+    },
+    {
+     "id": "traceex",
+     "start": 142.915,
+     "end": 162.883,
+     "cap": "**Priya:** Live trace! **PC = 200**, **ACC = 15**; **200: ADD 205**, **205: 9**. Fetch sets **MAR = 200**, **CIR = ADD 205**, **PC = 201**. Execute sets **MAR = 205**, **MDR = 9**, and ALU puts **15 + 9 = 24** in **ACC**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "perf",
+   "title": "Performance, embedded & I/O sensors",
+   "short": "Perf, I/O & Sensors",
+   "card": true,
+   "start": 163.783,
+   "end": 274.827,
+   "lines": [
+    {
+     "id": "clock",
+     "start": 165.583,
+     "end": 177.7,
+     "cap": "**Bit:** **Clock speed** counts FDE pulses per second in GHz — **1 GHz = 1 billion**, **3.5 GHz = 3.5 billion**. **Overclocking** risks **unsynchronised crashes** and **severe overheating**!",
+     "who": "bit"
+    },
+    {
+     "id": "cores",
+     "start": 178.04,
+     "end": 190.989,
+     "cap": "**Gate:** Multiple **cores** run tasks in parallel, while on-die **SRAM cache** (L1–L3) boosts **cache hits**. Doubling cores does **NOT** double speed: cores spend overhead **communicating**, and **sequential code** cannot split!",
+     "who": "gate"
+    },
+    {
+     "id": "embed",
+     "start": 191.329,
+     "end": 205.388,
+     "cap": "**Mr Teo:** An **embedded system** pairs a microcontroller and firmware for **one specific task** inside a larger device — car ABS brakes (50+ per car!), washing machines, microwaves. Low power, hard to upgrade — **NEVER** laptops or smartphones!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "touch",
+     "start": 205.728,
+     "end": 223.477,
+     "cap": "**Priya:** **Barcodes** reflect off white spaces; **QR** holds thousands of chars with error correction; **2D** uses **OCR**, **3D** builds CAD models. **Capacitive** screens need bare fingers (**fail with wool gloves!**); **Resistive** presses two layers; **Infrared** breaks an X-Y beam grid!",
+     "who": "priya"
+    },
+    {
+     "id": "outdev",
+     "start": 223.817,
+     "end": 242.505,
+     "cap": "**Gate:** **Inkjet** sprays droplets (thermal bubble/piezoelectric) for photos; **Laser** fuses **toner** on a charged drum and **fuser rollers** for fast pages; **3D** adds layers. **DLP** tilts micro-mirrors + RGB wheel; **LCD** uses dichroic mirrors + prism; OLED self-emits; speakers use a **DAC**!",
+     "who": "gate"
+    },
+    {
+     "id": "monctrl",
+     "start": 242.845,
+     "end": 257.416,
+     "cap": "**Trace:** **Monitoring vs Control**! An ICU monitor (< **50 bpm**) or **humidity** logger only records and warns. A **24 °C** greenhouse or **30%** soil **moisture** farm (never 'water' or 'heat' sensor!) drives an **actuator** in a **closed feedback loop**!",
+     "who": "trace"
+    },
+    {
+     "id": "loop6",
+     "start": 257.756,
+     "end": 273.927,
+     "cap": "**Mr Teo:** Six-step CIE control loop: **(1)** named sensor reads **analogue** input → **(2)** **ADC** converts to digital → **(3)** microprocessor checks **stored preset** → **(4)** signals **actuator** → **(5)** alters environment → **(6)** **continuous feedback**!",
+     "who": "mr_teo"
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "title": "Primary RAM/ROM & secondary storage",
+   "short": "Memory & Storage",
+   "card": true,
+   "start": 274.827,
+   "end": 382.884,
+   "lines": [
+    {
+     "id": "primary",
+     "start": 276.627,
+     "end": 287.763,
+     "cap": "**Mr Teo:** **Primary memory** (**RAM** and **ROM**) is the ONLY storage **directly CPU-accessible**. **Volatile** loses data without power; **non-volatile** keeps it.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "ramrom",
+     "start": 288.103,
+     "end": 302.673,
+     "cap": "**Priya:** **RAM** is **volatile**, read/write (8–64 GiB), holding the **currently running OS, programs, and data in use** — NEVER saved files! **ROM** is **non-volatile**, read-only, storing the **bootstrap loader / BIOS** for start-up POST.",
+     "who": "priya"
+    },
+    {
+     "id": "dramsram",
+     "start": 303.013,
+     "end": 315.429,
+     "cap": "**Gate:** **DRAM** uses **1 capacitor + 1 transistor** and **must be constantly refreshed** — cheaper, denser for **main RAM**. **SRAM** uses **4–6 transistor flip-flops**, **needs no refresh**, and is faster for **CPU cache**!",
+     "who": "gate"
+    },
+    {
+     "id": "hdd",
+     "start": 315.769,
+     "end": 330.831,
+     "cap": "**Bit:** **Secondary storage** is non-volatile and **not CPU-addressable**. **Magnetic HDDs** spin platters with **concentric tracks**, **sectors**, and **electromagnet heads** — cheap per TiB, but **moving parts** mean fragile, noisy, slower.",
+     "who": "bit"
+    },
+    {
+     "id": "optical",
+     "start": 331.171,
+     "end": 347.341,
+     "cap": "**Trace:** **Optical discs** use a **single spiral track** of **pits** (scatter laser) and **lands** (reflect). **CD** holds 700 MiB, **DVD** 4.7 GiB (650 nm red), and **Blu-ray** 25 GiB via a shorter **405 nm blue-violet laser** packing tighter pits!",
+     "who": "trace"
+    },
+    {
+     "id": "ssd",
+     "start": 347.681,
+     "end": 364.065,
+     "cap": "**Bit:** **Solid-State drives** (SSD, USB, SD) use **NAND** flash with **ZERO moving parts**! Voltage traps **electrons on an insulated Floating Gate** under a **Control Gate** without power. Silent, shockproof, ultra-fast — finite write/erase cycles.",
+     "who": "bit"
+    },
+    {
+     "id": "iec",
+     "start": 364.405,
+     "end": 381.984,
+     "cap": "**Priya:** IEC check! **128** photos × **32 MiB** = **4,096 MiB** ÷ **1,024** = **4 GiB** (gibb-ee-bytes)! Solid-state USB beats a 4.7 GiB DVD on a field trip: zero moving parts, scratch-proof, faster!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "virtcloud",
+   "title": "Virtual memory & cloud storage",
+   "short": "Virtual & Cloud",
+   "card": true,
+   "start": 382.884,
+   "end": 463.529,
+   "lines": [
+    {
+     "id": "vm1",
+     "start": 384.684,
+     "end": 400.279,
+     "cap": "**Priya:** My OS (**3 GiB**), editor (**4**), and browser (**3**) total **10 GiB** on **8 GiB** RAM — yet no crash! **Virtual memory** moves fixed-size **inactive pages** out of full RAM into **swap space** on HDD or SSD.",
+     "who": "priya"
+    },
+    {
+     "id": "vm2",
+     "start": 400.619,
+     "end": 412.651,
+     "cap": "**Trace:** State **BOTH directions**! Swapping inactive pages out frees RAM; when needed again, the OS loads them **back into RAM** — the CPU **NEVER executes directly from secondary storage**!",
+     "who": "trace"
+    },
+    {
+     "id": "thrash",
+     "start": 412.991,
+     "end": 424.617,
+     "cap": "**Mr Teo:** Overload RAM further and **disk thrashing** hits: constant swapping stalls execution and wears drives. Fix: **install more physical RAM** (or swap on SSD).",
+     "who": "mr_teo"
+    },
+    {
+     "id": "cloud1",
+     "start": 424.957,
+     "end": 436.264,
+     "cap": "**Gate:** **Cloud storage** is NOT files in the sky! It writes onto **remote physical servers** — arrays of HDDs and SSDs in third-party data centres mirrored for **data redundancy** — over the Internet.",
+     "who": "gate"
+    },
+    {
+     "id": "cloud2",
+     "start": 436.604,
+     "end": 449.34,
+     "cap": "**Bit:** Three cloud models! **Public** shares provider servers (Google Drive, iCloud, Dropbox); **Private** dedicates servers behind one firm's firewall; **Hybrid** splits sensitive private and scalable public workloads.",
+     "who": "bit"
+    },
+    {
+     "id": "cloudpros",
+     "start": 449.68,
+     "end": 462.629,
+     "cap": "**Priya:** **Pros**: access anywhere, collaboration, no upfront servers, scalable capacity, off-site backups. **Cons**: needs Internet, recurring fees, and third-party security, privacy, or closure risks!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "title": "NIC, MAC, IPv4, IPv6 & Routers",
+   "short": "MAC, IP & Routers",
+   "card": true,
+   "start": 463.529,
+   "end": 554.223,
+   "lines": [
+    {
+     "id": "nicmac",
+     "start": 465.329,
+     "end": 480.199,
+     "cap": "**Bit:** A **NIC** (or wireless **WNIC**) carries a hardcoded **MAC** address: **48 bits** (6 hex pairs, e.g. **00:1C:B3:4F:2A:09**) — **24-bit Manufacturer ID (OUI)** + **24-bit unique serial**, physical and static on the LAN!",
+     "who": "bit"
+    },
+    {
+     "id": "ipdef",
+     "start": 480.539,
+     "end": 493.253,
+     "cap": "**Mr Teo:** An **IP** address is a **logical** network location assigned by the network or ISP (via **DHCP**). Post-office rule: **IP** is your **street address** (changes if you move); **MAC** is your **passport**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "ipv4v6",
+     "start": 493.593,
+     "end": 507.247,
+     "cap": "**Trace:** **IPv4** is **32 bits** (~**4.3 billion** — exhausted!) as **4 denary octets (0–255)** with dots (**192.168.1.254**). **IPv6** is **128 bits** (**3.4 × 10³⁸**!) as **8 groups of 4 hex digits** with colons!",
+     "who": "trace"
+    },
+    {
+     "id": "statdyn",
+     "start": 507.587,
+     "end": 521.155,
+     "cap": "**Gate:** **Static IP** never changes — vital for web, DNS, and FTP servers, though easier to DDoS. **Dynamic IP** is leased by **DHCP** per session — better privacy and reuses scarce IPv4 pools!",
+     "who": "gate"
+    },
+    {
+     "id": "router",
+     "start": 521.495,
+     "end": 535.041,
+     "cap": "**Bit:** A **Router** links **different networks** (home LAN to WAN/Internet). It reads the **destination IP** in each **packet header**, checks its **routing table** for the fastest hop, and runs local DHCP and NAT!",
+     "who": "bit"
+    },
+    {
+     "id": "validate",
+     "start": 535.381,
+     "end": 553.323,
+     "cap": "**Priya:** Check **IPv4 = 32 · MAC = 48 · IPv6 = 128**: **192.168.300.12** is **INVALID** (**300 > 255**); **A4:83:E7:19:0B:5C** is **valid MAC**; **2001:0db8:0000:0042:0000:8a2e:0370:7334** is **valid IPv6**!",
+     "who": "priya"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 554.223,
+   "end": 634.012,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 556.023,
+     "end": 562.465,
+     "cap": "**Mr Teo:** Three Chapter 3 memory hooks and six CIE 0478 traps — lock these in before Paper 1.",
+     "who": "mr_teo"
+    },
+    {
+     "id": "hooks",
+     "start": 562.805,
+     "end": 577.696,
+     "cap": "**Priya:** **Please Make My Coffee Immediately** (**PC → MAR → MDR → CIR** + PC+1). **A-One, D-Two, C-Two**. And **IPv4 = 32 · MAC = 48 · IPv6 = 128**!",
+     "who": "priya"
+    },
+    {
+     "id": "t1",
+     "start": 578.036,
+     "end": 584.863,
+     "cap": "**Trace:** Trap 1: **PC** holds the **NEXT** address (never current instruction — that is **CIR**), and **Control Bus** is **bidirectional**!",
+     "who": "trace"
+    },
+    {
+     "id": "t2",
+     "start": 585.203,
+     "end": 590.536,
+     "cap": "**Gate:** Trap 2: calling **laptops or smartphones** embedded, or claiming 4 cores run **twice as fast** as 2 (inter-core overhead + sequential code)!",
+     "who": "gate"
+    },
+    {
+     "id": "t3",
+     "start": 590.876,
+     "end": 600.241,
+     "cap": "**Mr Teo:** Trap 3: writing 'water' or 'heat' sensor — name **moisture**, **humidity**, or **temperature**, plus **ADC**, **preset**, **actuator**, and **feedback**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "t4",
+     "start": 600.581,
+     "end": 611.184,
+     "cap": "**Priya:** Trap 4: claiming **RAM stores saved files**! Volatile **RAM** holds the **running OS, programs, and data in use**; non-volatile **ROM** holds **BIOS / bootstrap**!",
+     "who": "priya"
+    },
+    {
+     "id": "t5",
+     "start": 611.524,
+     "end": 622.468,
+     "cap": "**Bit:** Trap 5: mixing **concentric** HDD tracks with optical **spiral**, or saying 'fewer moving parts' — SSDs have **NO moving parts** with **control and floating gates**!",
+     "who": "bit"
+    },
+    {
+     "id": "t6",
+     "start": 622.808,
+     "end": 633.112,
+     "cap": "**Trace:** Trap 6: saying CPU runs from HDD in **virtual memory** (must swap **back to RAM**!), cloud has no drives (remote servers!), or forgetting a **router's** **destination IP** routing table!",
+     "who": "trace"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 634.012,
+   "end": 771.597,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 635.812,
+     "end": 640.697,
+     "cap": "**Trace:** Five rapid Chapter 3 questions! Call out your answer before the timer ring closes.",
+     "who": "trace"
+    },
+    {
+     "id": "q1",
+     "start": 641.037,
+     "end": 647.672,
+     "cap": "**Trace:** Question 1: Which CPU register holds the **address of the next instruction**, and which system bus is **unidirectional**?",
+     "who": "trace"
+    },
+    {
+     "id": "a1",
+     "start": 652.012,
+     "end": 658.135,
+     "cap": "**Priya:** **PC** (Program Counter) holds the next address, and ONLY the **Address Bus** is unidirectional!",
+     "who": "priya"
+    },
+    {
+     "id": "q2",
+     "start": 658.475,
+     "end": 668.373,
+     "cap": "**Mr Teo:** Question 2: A greenhouse opens roof vents at 24 °C using motors. Is it **monitoring** or **control**, and what converts the analogue sensor signal?",
+     "who": "mr_teo"
+    },
+    {
+     "id": "a2",
+     "start": 672.713,
+     "end": 678.921,
+     "cap": "**Gate:** **Control** (actuators alter conditions in a closed feedback loop), using an **ADC** (Analogue-to-Digital Converter)!",
+     "who": "gate"
+    },
+    {
+     "id": "q3",
+     "start": 679.261,
+     "end": 687.24,
+     "cap": "**Bit:** Question 3: Contrast **DRAM** and **SRAM**, and name the **two transistor gates** an SSD uses to trap electrons.",
+     "who": "bit"
+    },
+    {
+     "id": "a3",
+     "start": 691.58,
+     "end": 702.588,
+     "cap": "**Bit:** **DRAM** uses capacitors and needs constant refresh (main RAM); **SRAM** uses flip-flops, no refresh (cache). SSDs use **Control Gate and Floating Gate** transistors!",
+     "who": "bit"
+    },
+    {
+     "id": "q4",
+     "start": 702.928,
+     "end": 709.904,
+     "cap": "**Priya:** Question 4: When RAM is full, what does **virtual memory** swap to HDD/SSD, and what happens when swapping becomes excessive?",
+     "who": "priya"
+    },
+    {
+     "id": "a4",
+     "start": 714.244,
+     "end": 720.367,
+     "cap": "**Trace:** **Inactive pages** (swapped back into RAM for the CPU); excessive swapping causes **disk thrashing**!",
+     "who": "trace"
+    },
+    {
+     "id": "q5",
+     "start": 720.707,
+     "end": 729.752,
+     "cap": "**Gate:** Question 5: Classify **192.168.300.12** and state the bit lengths of **IPv4**, **MAC**, and **IPv6**.",
+     "who": "gate"
+    },
+    {
+     "id": "a5",
+     "start": 734.092,
+     "end": 743.052,
+     "cap": "**Mr Teo:** **Invalid** (**300 > 255**)! Bit lengths: **IPv4 = 32**, **MAC = 48**, **IPv6 = 128**!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "outro",
+     "start": 743.392,
+     "end": 751.179,
+     "cap": "**Mr Teo:** Sharp work. Now open **Practise** for the Quick check, drills, and AI-marked CIE 0478 questions!",
+     "who": "mr_teo"
+    },
+    {
+     "id": "sting1",
+     "start": 751.519,
+     "end": 760.585,
+     "cap": "**Priya:** If I remove these wool ski gloves so my **capacitive touchscreen** responds, can I close twenty browser tabs and stop the **disk thrashing**?",
+     "who": "priya"
+    },
+    {
+     "id": "sting2",
+     "start": 760.925,
+     "end": 770.397,
+     "cap": "**Mr Teo:** Yes, Priya — that frees **3 GiB of RAM** immediately. Though those gloves did stop you clicking 'Overclock CPU' five minutes ago!",
+     "who": "mr_teo"
+    }
+   ]
+  }
+ ],
+ "total": 771.597
+}
