@@ -8,6 +8,7 @@ export interface SitcomInfo {
   dek: string;
   minutes: number;
   chapters: number;
+  youtubeId?: string;
 }
 
 export const SITCOMS: Record<string, SitcomInfo> = {
@@ -17,7 +18,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Ninth Bit",
     "dek": "A hawker queue counter wraps from 260 straight to 4, Priya's mock insists hex saves RAM, and Bit leads a non-calculator rescue mission — eight scenes.",
     "minutes": 13,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "_oX4wo5-bmk"
   },
   "data-media-compression": {
     "href": "/lessons/sitcom-data-media-compression.html",
@@ -25,7 +27,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Missing 69 GiB",
     "dek": "Priya reports 69 GiB missing from her new 1 TB drive and tries lossy compression on Python code, triggering a full Room C3 binary audit — eight scenes.",
     "minutes": 14,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "blmA6XF6Cmg"
   },
   "data-transmission": {
     "href": "/lessons/sitcom-data-transmission.html",
@@ -33,7 +36,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The COMINGPUT Incident",
     "dek": "Priya's message COMPUTING arrives as COMINGPUT, her long parallel cable skews a byte, and Room C3 launches a packet-switching, USB, parity-block and ARQ rescue — eight scenes.",
     "minutes": 14,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "mXUQ9S28vww"
   },
   "hardware-architecture": {
     "href": "/lessons/sitcom-hardware-architecture.html",
@@ -41,7 +45,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Thrashing Laptop",
     "dek": "Priya's 8 GiB laptop hits disk thrashing while thick wool ski gloves baffle her capacitive touchscreen, and Room C3 unpacks Von Neumann CPUs, sensors, storage physics, and MAC-versus-IP routing — eight scenes.",
     "minutes": 13,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "2STRFpTE9-k"
   },
   "software-security-ai": {
     "href": "/lessons/sitcom-software-security-ai.html",
@@ -49,7 +54,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "Zero-Click Chaos",
     "dek": "Priya clicks Prettyprint expecting paper, gets pharmed with zero clicks, and calls a chatbot a robot — so Bit, Gate and Trace run a Paper 1 rescue across OS interrupts, DNS, encryption and AI — eight scenes.",
     "minutes": 14,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "tH7WYQnAN7Q"
   },
   "logic-gates": {
     "href": "/lessons/sitcom-logic-gates.html",
@@ -57,7 +63,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Missing Bubble",
     "dek": "Priya drops the inversion bubble off a NOT gate, claims 1 OR 1 equals 0 like canteen drinks, and Gate leads Room C3 through all six CIE 0478 logic gates, 3-input truth tables, and safety controllers — eight scenes.",
     "minutes": 12,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "raBDvsnQuMc"
   },
   "algorithms-testing": {
     "href": "/lessons/sitcom-algorithms-testing.html",
@@ -65,7 +72,8 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Off-by-One Audit",
     "dek": "Priya's Arctic weather algorithm prints 0 degrees for five sub-zero readings, her range check rejects nothing, and Trace leads Room C3 through PDLC, flowcharts, Bubble Sort, validation, boundary testing, and dry-run trace tables — eight scenes.",
     "minutes": 14,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "d6wE0NlfHUQ"
   },
   "python-arrays-sql": {
     "href": "/lessons/sitcom-python-arrays-sql.html",
@@ -73,6 +81,7 @@ export const SITCOMS: Record<string, SitcomInfo> = {
     "title": "The Double-Equals Finale",
     "dek": "Priya crashes the Room C3 club app with a single equals sign, wipes scores.txt in WRITE mode, and triggers an SQL riot — before breaking her curse across data types, loops, strings, subroutines, 2D arrays, files, and SQL — eight scenes.",
     "minutes": 14,
-    "chapters": 8
+    "chapters": 8,
+    "youtubeId": "23EAUAOI3Qw"
   }
 };
